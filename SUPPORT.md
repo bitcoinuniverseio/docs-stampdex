@@ -21,6 +21,7 @@ Most questions are answered on the documentation site.
 | A mistake, a gap, or a broken link in the documentation | [Issues in this repository](https://github.com/bitcoinuniverseio/docs-stampdex/issues) |
 | A bug in the product, or a stuck order | [Issues in the application repository](https://github.com/bitcoinuniverseio/stampdex/issues) |
 | A suspected security problem | `legal@bitcoinuniverse.io`, never a public issue. See [SECURITY.md](SECURITY.md) |
+| Community help and ecosystem links | [Discord](https://discord.gg/Tza3V9aNBx), [Telegram](https://t.me/bitcoinunified), [X](https://x.com/bitcoinunified), and [bitcoinuniverse.io/links/](https://bitcoinuniverse.io/links/) |
 
 ## What to include for a stuck order
 
