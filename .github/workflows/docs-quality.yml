@@ -39,7 +39,7 @@ jobs:
       ARTIFACT_SHA256: ${{ inputs.artifact_sha256 || vars.DOCS_VERIFIED_ARTIFACT_SHA256 }}
     steps:
       - uses: actions/checkout@v4
-      - uses: bitcoinuniverseio/universe-ci-actions/universe-host-tools@ca7d5a2893fd27f41c26f6b62549ccad8b3c46cb
+      - uses: bitcoinuniverseio/universe-ci-actions/universe-host-tools@49c5ceb7e97bd33b567513b3135e0eb5525d89e5
       - uses: bitcoinuniverseio/universe-ci-actions/universe-node-env@8e24bc760556caa5ec8c7c497baaad2e9adcc912 # v1
 
         with:
@@ -135,6 +135,7 @@ jobs:
 
       - name: Save the checked site
         if: env.ARTIFACT_TAG == ''
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: verified-site
@@ -144,6 +145,7 @@ jobs:
 
       - name: Upload visual baselines for review and commit
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: visual-baselines-${{ github.run_id }}
