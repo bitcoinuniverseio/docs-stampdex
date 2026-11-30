@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/emit-catalog.mjs",
+    "build": "astro build && node scripts/build-social-cards.mjs && node scripts/emit-catalog.mjs",
     "preview": "astro preview",
     "check:runners": "node scripts/check-runners.mjs",
     "check:copy": "node scripts/check-docs.mjs",
