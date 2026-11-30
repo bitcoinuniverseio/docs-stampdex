@@ -65,6 +65,21 @@ export default defineConfig({
       },
       social: [
         {
+          icon: 'discord',
+          label: 'Discord',
+          href: 'https://discord.gg/Tza3V9aNBx',
+        },
+        {
+          icon: 'x.com',
+          label: 'X',
+          href: 'https://x.com/bitcoinunified',
+        },
+        {
+          icon: 'telegram',
+          label: 'Telegram',
+          href: 'https://t.me/bitcoinunified',
+        },
+        {
           icon: 'github',
           label: 'GitHub',
           href: 'https://github.com/bitcoinuniverseio/docs-stampdex',
