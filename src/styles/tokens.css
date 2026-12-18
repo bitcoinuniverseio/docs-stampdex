@@ -15,24 +15,24 @@
 
 :root {
   /* ------------------------------------------------------------- surfaces */
-  --sd-bg: #f6f8fb; /* page canvas, light */
-  --sd-bg-deep: #07090d; /* deepest background: hero band, page footer */
-  --sd-nav: #0b0e13; /* navigation surface, dark in both themes */
+  --sd-bg: #f4f2ed; /* page canvas, light: StampDEX paper */
+  --sd-bg-deep: #0e0e12; /* deepest background: hero band, page footer */
+  --sd-nav: #0e0e12; /* navigation surface: StampDEX ink, dark in both themes */
   --sd-panel: #ffffff; /* raised surface, light */
-  --sd-panel-2: #f2f5f8; /* secondary surface, light */
-  --sd-inset: #eef2f6; /* inset surface, light */
+  --sd-panel-2: #f7f6f2; /* secondary surface, light */
+  --sd-inset: #eceae3; /* inset surface, light */
   --sd-code-bg: #0d1117; /* code surface, dark in both themes */
   --sd-code-ink: #e2e8f1;
   --sd-code-rule: #2a323e;
 
   /* ----------------------------------------------------------------- text */
-  --sd-ink: #131820;
+  --sd-ink: #0e0e12;
   --sd-muted: #4f5b6b;
   --sd-ink-inverse: #e2e8f1;
   --sd-muted-inverse: #9aa7b8;
 
   /* ---------------------------------------------------------------- rules */
-  --sd-rule: #d3dae3;
+  --sd-rule: #dcd9d0;
   --sd-rule-strong: #b9c3d0;
   --sd-grid: rgba(19, 24, 32, 0.08); /* diagram grid lines */
 
@@ -51,9 +51,10 @@
   --sd-chain-wash: #dff0e2;
 
   /* ---------------------------------------------------------------- brand */
-  --sd-brand: #f7931a; /* Bitcoin orange: fills, marks, never body text */
-  --sd-brand-text: #9c3e00; /* accessible orange on light surfaces */
-  --sd-brand-accent: #ffb15c; /* accessible orange on dark surfaces */
+  --sd-brand: #3540f5; /* StampDEX indigo: fills, marks */
+  --sd-on-brand: #ffffff; /* text on indigo fills, 6.4:1 */
+  --sd-brand-text: #3540f5; /* indigo text on light surfaces */
+  --sd-brand-accent: #c6f24e; /* lime on dark surfaces */
 
   /* --------------------------------------------------------------- status */
   --sd-ok: #1f5d2f;
@@ -66,7 +67,7 @@
   --sd-info-wash: #e3edf8;
 
   /* ---------------------------------------------------------------- focus */
-  --sd-focus: #2b5f9e;
+  --sd-focus: #3540f5;
 
   /* ----------------------------------------------------------------- type */
   --sd-sans:
@@ -94,10 +95,10 @@
 }
 
 :root[data-theme='dark'] {
-  --sd-bg: #07090d;
-  --sd-bg-deep: #050608;
-  --sd-nav: #0b0e13;
-  --sd-panel: #12161d;
+  --sd-bg: #0b0b0e;
+  --sd-bg-deep: #070709;
+  --sd-nav: #0e0e12;
+  --sd-panel: #16161c;
   --sd-panel-2: #0d1117;
   --sd-inset: #161b24;
   --sd-code-bg: #0d1117;
@@ -126,8 +127,8 @@
   --sd-chain-ink: #b6e7bf;
   --sd-chain-wash: #102a16;
 
-  --sd-brand-text: #ffb15c;
-  --sd-brand-accent: #ffb15c;
+  --sd-brand-text: #c6f24e;
+  --sd-brand-accent: #c6f24e;
 
   --sd-ok: #a4ddb0;
   --sd-ok-wash: #122716;
@@ -138,7 +139,7 @@
   --sd-info: #a9c9ee;
   --sd-info-wash: #12233a;
 
-  --sd-focus: #7fb2e8;
+  --sd-focus: #c6f24e;
 
   --sd-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --sd-shadow-2:
