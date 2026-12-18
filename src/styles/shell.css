@@ -163,3 +163,18 @@ starlight-toc a[aria-current='true'] { color: var(--sl-color-text-accent); }
   :root { --sl-nav-height: 6.65rem; }
   .sd-header-sections { display: flex !important; }
 }
+
+/* The drawer button matches the search button: outlined on the dark header,
+ * not a bright disc that outweighs the logo. */
+starlight-menu-button button {
+  background: var(--sd-nav);
+  color: var(--sd-ink-inverse);
+  border: 1px solid var(--sd-muted-inverse);
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+starlight-menu-button button:hover,
+starlight-menu-button[aria-expanded='true'] button {
+  background: var(--sd-nav);
+  border-color: var(--sd-brand-accent);
+}

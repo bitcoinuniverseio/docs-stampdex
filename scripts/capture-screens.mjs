@@ -140,7 +140,22 @@ async function settle(page, capture) {
     undefined,
     { timeout: 30000 },
   );
-  await page.waitForTimeout(700);
+  // Artwork tiles render a placeholder until their image arrives, and live
+  // figures show a skeleton until their source answers. A capture must show
+  // the settled screen: network quiet, every image loaded, no skeleton or
+  // busy region left, and entrance animations finished.
+  await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+  await page
+    .waitForFunction(
+      () =>
+        [...document.images].every((img) => img.complete) &&
+        !document.querySelector('[aria-busy="true"], [class*="skeleton" i], [class*="shimmer" i]') &&
+        document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getTiming?.().iterations === Infinity),
+      undefined,
+      { timeout: 30000, polling: 250 },
+    )
+    .catch(() => {});
+  await page.waitForTimeout(1500);
 }
 
 // ---------------------------------------------------------------------- main
@@ -187,6 +202,7 @@ for (const capture of captures) {
       try {
         localStorage.setItem('theme', theme);
         localStorage.setItem('starlight-theme', theme);
+        localStorage.setItem('src20Theme_pro_v3', theme);
       } catch {}
     }, capture.theme);
     const page = await context.newPage();
@@ -206,11 +222,11 @@ for (const capture of captures) {
     await settle(page, capture);
 
     // A cookie consent overlay is a legal notice, not product state. The
-    // runner accepts it so the capture shows the interface. The consent
-    // lives and dies with this throwaway browser context.
+    // runner declines optional cookies so the capture shows the interface.
+    // The choice lives and dies with this throwaway browser context.
     await page
-      .locator('button, a')
-      .filter({ hasText: /accept all/i })
+      .locator('button')
+      .filter({ hasText: /^\s*reject( all)?\s*$/i })
       .first()
       .click({ timeout: 4000 })
       .catch(() => {});

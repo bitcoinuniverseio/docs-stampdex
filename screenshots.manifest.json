@@ -6,17 +6,17 @@
   },
   "captures": [
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
-      "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
+      "docsCommit": "7d551d2",
+      "capturedAt": "2026-12-18T22:56:00Z",
       "locale": "en",
       "authenticated": false,
-      "lifecycle": "historical",
+      "lifecycle": "current",
       "id": "market-desktop-dark",
       "page": "guides/browse-the-market",
       "guideLink": "/docs-stampdex/guides/browse-the-market/",
       "productRoute": "/",
-      "expectedHeading": "SRC-20 markets",
+      "expectedHeading": "Trade SRC-20",
       "source": "production",
       "theme": "dark",
       "viewport": {
@@ -27,30 +27,22 @@
       },
       "maxAgeDays": 30,
       "category": "markets",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 7,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "The StampDEX market board in the dark theme: the SRC-20 token table with floor prices in sats, 24 hour change, volume, holders, and a source label per figure.",
-      "caption": "The market board. Every row carries the deployment transaction that identifies the token, and a source label for each figure. The rolling price ticker is masked because it never stops moving."
+      "mask": [],
+      "alt": "The StampDEX home in the dark theme: the headline \"Trade SRC-20 on Bitcoin\", Connect wallet and Mint a token buttons, the supported wallets, token count, network fee and BTC price, six featured stamps, and the three steps to a first trade.",
+      "caption": "The StampDEX home and market board. Browsing needs no wallet. The figures are live, so yours will differ."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
-      "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
+      "docsCommit": "7d551d2",
+      "capturedAt": "2026-12-18T22:56:00Z",
       "locale": "en",
       "authenticated": false,
-      "lifecycle": "historical",
+      "lifecycle": "current",
       "id": "market-desktop-light",
       "page": "guides/browse-the-market",
       "guideLink": "/docs-stampdex/guides/browse-the-market/",
       "productRoute": "/",
-      "expectedHeading": "SRC-20 markets",
+      "expectedHeading": "Trade SRC-20",
       "source": "production",
       "theme": "light",
       "viewport": {
@@ -61,30 +53,22 @@
       },
       "maxAgeDays": 30,
       "category": "themes",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 7,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "The StampDEX market board in the light theme, same table of SRC-20 tokens with source labels and floor prices.",
-      "caption": "The same market board in the light theme. Theme is a preference, not a different venue."
+      "mask": [],
+      "alt": "The StampDEX home in the light theme, with the same headline, buttons, live figures and featured stamps.",
+      "caption": "The same home in the light theme. Theme is a preference, not a different venue."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
-      "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
+      "docsCommit": "7d551d2",
+      "capturedAt": "2026-12-18T22:56:00Z",
       "locale": "en",
       "authenticated": false,
-      "lifecycle": "historical",
+      "lifecycle": "current",
       "id": "market-mobile-dark",
       "page": "guides/browse-the-market",
       "guideLink": "/docs-stampdex/guides/browse-the-market/",
       "productRoute": "/",
-      "expectedHeading": "SRC-20 markets",
+      "expectedHeading": "Trade SRC-20",
       "source": "production",
       "theme": "dark",
       "viewport": {
@@ -95,17 +79,9 @@
       },
       "maxAgeDays": 30,
       "category": "mobile",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 9,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "The StampDEX market board on a phone in the dark theme, with the token table and the bottom navigation bar.",
-      "caption": "The market board on a phone. Browsing needs no wallet and no account."
+      "mask": [],
+      "alt": "The StampDEX home on a phone in the dark theme: headline, Connect wallet and Mint a token buttons, featured stamps, live figures, the market tabs and the bottom navigation bar.",
+      "caption": "The home on a phone. Browsing needs no wallet and no account."
     },
     {
       "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
@@ -278,12 +254,12 @@
       "caption": "The desk: chain and fee conditions, active markets, and collections in one view."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
-      "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
+      "docsCommit": "7d551d2",
+      "capturedAt": "2026-12-18T22:56:00Z",
       "locale": "en",
       "authenticated": false,
-      "lifecycle": "historical",
+      "lifecycle": "current",
       "id": "vault-desktop-dark",
       "page": "guides/portfolio",
       "guideLink": "/docs-stampdex/guides/portfolio/",
@@ -299,17 +275,9 @@
       },
       "maxAgeDays": 30,
       "category": "portfolio",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 7,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "The StampDEX vault page in the dark theme with no wallet connected, showing the empty state that asks you to connect a wallet.",
-      "caption": "The vault with no wallet connected. Holdings appear only after you connect; browsing never requires one."
+      "mask": [],
+      "alt": "The StampDEX vault page in the dark theme with no wallet connected: the supported wallet logos, a Connect Wallet button, and a field to view any address.",
+      "caption": "The vault with no wallet connected. Connect one, or paste any address to view it read-only."
     },
     {
       "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
