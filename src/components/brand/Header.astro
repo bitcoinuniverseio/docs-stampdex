@@ -79,7 +79,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
 <script>
   import { releaseStatus } from '../../data/release-status.mjs';
   // Live API health: read-only, quick timeout, never blocks rendering,
-  // shows Unknown on any failure, and sleeps while the tab is hidden.
+  // stays hidden on any failure, and sleeps while the tab is hidden.
   const el = document.querySelector("[data-release-live]");
   if (el) {
     const set = (t, cls) => { el.hidden = false; el.textContent = t; el.className = "sd-release-live " + cls; };
@@ -90,13 +90,14 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
         if (!res.ok) throw new Error(res.status);
         const body = await res.json();
         const status = releaseStatus(body.gitCommit, el.getAttribute('data-expected-commit'));
+        if (status === 'Unknown') { el.hidden = true; return; }
         set(status, status === 'Matches' ? 'is-ok' : status === 'Differs' ? 'is-drift' : '');
         el.title = status === 'Matches' ? 'The running release matches this docs snapshot.'
           : status === 'Differs' ? 'The running release differs from this docs snapshot.'
           : 'The running release could not be verified.';
       } catch {
-        set('Unknown', '');
-        el.title = 'The running release could not be read.';
+        // An unreadable status is noise in the header: stay hidden.
+        el.hidden = true;
       }
     };
     check();
