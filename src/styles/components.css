@@ -348,7 +348,7 @@
 
 .sd-btn-primary {
   background: var(--sd-brand);
-  color: #07090d;
+  color: var(--sd-on-brand);
 }
 
 .sd-btn-primary:hover {

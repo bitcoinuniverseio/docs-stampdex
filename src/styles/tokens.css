@@ -52,6 +52,7 @@
 
   /* ---------------------------------------------------------------- brand */
   --sd-brand: #3540f5; /* StampDEX indigo: fills, marks */
+  --sd-on-brand: #ffffff; /* text on indigo fills, 6.4:1 */
   --sd-brand-text: #3540f5; /* indigo text on light surfaces */
   --sd-brand-accent: #c6f24e; /* lime on dark surfaces */
 
