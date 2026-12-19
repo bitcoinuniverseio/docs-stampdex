@@ -178,3 +178,9 @@ starlight-menu-button[aria-expanded='true'] button {
   background: var(--sd-nav);
   border-color: var(--sd-brand-accent);
 }
+
+/* Phones: the theme and language pickers live in the menu, so the header
+ * keeps only the logo, search and menu button. */
+@media (max-width: 49.999rem) {
+  .sd-header-tools { display: none !important; }
+}

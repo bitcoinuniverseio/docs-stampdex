@@ -2,7 +2,9 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-const SITE = 'https://bitcoinuniverseio.github.io';
+// DOCS_SITE lets the same build publish on the StampDEX domain when GitHub
+// Pages cannot deploy; the base path and every internal link stay the same.
+const SITE = process.env.DOCS_SITE || 'https://bitcoinuniverseio.github.io';
 const BASE = '/docs-stampdex';
 
 export default defineConfig({
