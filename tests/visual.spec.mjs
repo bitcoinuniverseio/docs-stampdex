@@ -197,12 +197,29 @@ test('search results keep the component visual system', async ({ page }) => {
   await expect(citation).toHaveCSS('text-decoration-line', 'none');
 });
 
+// The theme control lives in the header on wide screens and in the menu
+// footer on phones, so pick whichever copy the reader can see. When neither
+// is visible (the phone menu is closed), set the stored preference the same
+// way the control does.
+async function chooseTheme(page, theme) {
+  const visible = page.locator('starlight-theme-select select:visible');
+  if (await visible.count()) {
+    await visible.first().selectOption(theme);
+  } else {
+    await page.evaluate((value) => {
+      localStorage.setItem('starlight-theme', value);
+      document.documentElement.dataset.theme = value;
+    }, theme);
+  }
+  await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+}
+
 for (const theme of ['light', 'dark']) {
   for (const width of [320, 390, 800, 960, 1024, 1280]) {
     test(`navigation contrast and controls: ${theme} ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`http://localhost:${boundPort}${BASE}/project/release-evidence/`, { waitUntil: 'networkidle' });
-      await page.locator('starlight-theme-select select').selectOption(theme);
+      await chooseTheme(page, theme);
       const menu = page.locator('starlight-menu-button button');
       if (width < 960) {
         const box = await menu.boundingBox();
@@ -272,7 +289,7 @@ for (const theme of ['light', 'dark']) {
     test(`search dialog remains readable: ${theme} ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`http://localhost:${boundPort}${BASE}/`, { waitUntil: 'networkidle' });
-      await page.locator('starlight-theme-select select').selectOption(theme);
+      await chooseTheme(page, theme);
       await page.locator('[data-open-modal]').click();
       await page.locator('.sd-search-input').fill('wallet');
       await expect(page.locator('.sd-result-item').first()).toBeVisible();
