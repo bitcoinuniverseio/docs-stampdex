@@ -20,14 +20,27 @@ const CUSTOM_PAGES = new Set([
 const cleanId = id === 'zh-cn' ? 'zh-cn/index' : (id === '' ? 'index' : id);
 const markdownPath = `/docs-stampdex/markdown/${cleanId}`;
 const showActions = !CUSTOM_PAGES.has(id);
+const zh = id === 'zh-cn' || id.startsWith('zh-cn/');
+const text = zh
+  ? { view: '以 Markdown 查看本页', copy: '复制本页 Markdown', copied: '已复制', failed: '复制失败，请改用查看' }
+  : {
+      view: 'View page as Markdown',
+      copy: 'Copy page as Markdown',
+      copied: 'Copied',
+      failed: 'Copy failed - use View as Markdown',
+    };
 ---
 
 {
   showActions && (
     <div class="sd-page-actions">
-      <a href={markdownPath}>View page as Markdown</a>
-      <button type="button" data-sd-copy-md data-markdown-path={markdownPath}>
-        Copy page as Markdown
+      <a href={markdownPath}>{text.view}</a>
+      <button type="button" data-sd-copy-md data-markdown-path={markdownPath}
+        data-copy={text.copy}
+        data-copied={text.copied}
+        data-failed={text.failed}
+      >
+        {text.copy}
       </button>
     </div>
   )
@@ -71,12 +84,12 @@ const showActions = !CUSTOM_PAGES.has(id);
       try {
         const text = await (await fetch(path)).text();
         await navigator.clipboard.writeText(text);
-        btn.textContent = 'Copied';
+        btn.textContent = btn.dataset.copied ?? 'Copied';
         setTimeout(() => {
-          btn.textContent = 'Copy page as Markdown';
+          btn.textContent = btn.dataset.copy ?? 'Copy page as Markdown';
         }, 2000);
       } catch {
-        btn.textContent = 'Copy failed - use View as Markdown';
+        btn.textContent = btn.dataset.failed ?? 'Copy failed - use View as Markdown';
       }
     });
   });

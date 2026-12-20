@@ -1,5 +1,6 @@
 ---
 import registry from '../../data/registry.json';
+import { isZh } from '../locale';
 
 /**
  * Two protocol cards. What each protocol can do on StampDEX still comes from
@@ -9,8 +10,8 @@ import registry from '../../data/registry.json';
 interface Props {
   lang?: 'en' | 'zh-cn';
 }
-const { lang = 'en' } = Astro.props;
-const zh = lang === 'zh-cn';
+const { lang } = Astro.props;
+const zh = lang ? lang === 'zh-cn' : isZh(Astro.url);
 const prefix = zh ? '/docs-stampdex/zh-cn' : '/docs-stampdex';
 
 const verbs: Record<string, [string, string]> = {

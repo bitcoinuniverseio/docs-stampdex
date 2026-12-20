@@ -17,8 +17,9 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-> [!NOTE]
-> **简体中文官方文档**：深入介绍 StampDEX 产生背景、架构设计、技术原理以及与传统中心化交易所的区别。 核心交易规则为非托管模式，买卖双方按标准费率收取服务费，并于比特币主网进行原子结算。
+:::note
+本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/what-is-stampdex/)
+:::
 
 
 

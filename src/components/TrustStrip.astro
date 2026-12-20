@@ -1,4 +1,6 @@
 ---
+import { isZh } from './locale';
+
 /**
  * The page trust strip: a visible, compact record of where this page's facts
  * come from and how fresh they are, rendered under the page title. The
@@ -27,9 +29,37 @@ interface Props {
     verified?: string;
   };
   pageId: string;
+  editUrl?: string;
 }
 
-const { source, pageId } = Astro.props;
+const { source, pageId: rawId, editUrl } = Astro.props;
+const pageId = rawId.replace(/^zh-cn\/?/, '');
+const zh = isZh(Astro.url);
+const L = zh
+  ? {
+      section: '页面来源与核验',
+      state: '状态',
+      lifecycle: '阶段',
+      applies: '适用版本',
+      verified: '最近核验',
+      chain: '链',
+      more: '来源与审核',
+      owning: '来源',
+      repo: '仓库',
+      window: '审核周期',
+      page: '本页',
+      edit: '在 GitHub 上编辑',
+      platform: 'Bitcoin Universe 平台',
+      days: (n: number) => `${n} 天`,
+      states: {
+        unknown: '未知',
+        historical: '历史',
+        'release-pending': '待发布',
+        'needs-review': '待复核',
+        verified: '已核验',
+      } as Record<string, string>,
+    }
+  : null;
 
 const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
 const NINETY_DAYS = 90 * 24 * 60 * 60 * 1000;
@@ -81,6 +111,9 @@ function deriveState(
 const hasSource = Boolean(source);
 const win = windowFor(pageId);
 const state = deriveState(source, win);
+const stateLabel = L ? L.states[state.key] ?? state.label : state.label;
+const windowLabel = L ? L.days(win.days) : win.label;
+const T = (key: keyof NonNullable<typeof L>, en: string) => (L ? (L[key] as string) : en);
 
 const lifecycle = source?.lifecycle ?? 'unknown';
 const release = source?.release ?? 'unknown';
@@ -91,44 +124,61 @@ const verified = source?.verified ?? 'unknown';
 
 {
   hasSource && (
-    <section class="sd-trust" aria-label="Page source and verification">
+    <section class="sd-trust" aria-label={T('section', 'Page source and verification')}>
       <dl class="sd-trust-item">
-        <dt>State</dt>
+        <dt>{T('state', 'State')}</dt>
         <dd>
           <span class="sd-trust-state" data-state={state.key}>
-            {state.label}
+            {stateLabel}
           </span>
         </dd>
       </dl>
       <dl class="sd-trust-item">
-        <dt>Lifecycle</dt>
+        <dt>{T('lifecycle', 'Lifecycle')}</dt>
         <dd>{lifecycle}</dd>
       </dl>
       <dl class="sd-trust-item">
-        <dt>Applies to</dt>
+        <dt>{T('applies', 'Applies to')}</dt>
         <dd class="sd-trust-release">{release}</dd>
       </dl>
       <dl class="sd-trust-item">
-        <dt>Last verified</dt>
+        <dt>{T('verified', 'Last verified')}</dt>
         <dd class="sd-num">{verified}</dd>
       </dl>
       <dl class="sd-trust-item">
-        <dt>Chain</dt>
+        <dt>{T('chain', 'Chain')}</dt>
         <dd>
           {chainNetwork}
         </dd>
       </dl>
       <details class="sd-trust-details">
-        <summary>Source and review</summary>
+        <summary>{T('more', 'Source and review')}</summary>
         <dl>
           <div>
-            <dt>Owning source</dt>
+            <dt>{T('owning', 'Owning source')}</dt>
             <dd>{owning}</dd>
           </div>
           <div>
-            <dt>Review window</dt>
-            <dd>{win.label}</dd>
+            <dt>{T('window', 'Review window')}</dt>
+            <dd>{windowLabel}</dd>
           </div>
+          {source?.path && source?.repo && (
+            <div>
+              <dt>{T('repo', 'Repository')}</dt>
+              <dd>{source.repo}</dd>
+            </div>
+          )}
+          {editUrl && (
+            <div>
+              <dt>{T('page', 'This page')}</dt>
+              <dd>
+                <a href={editUrl}>{T('edit', 'Edit on GitHub')}</a> &middot;{' '}
+                <a href="https://docs.bitcoinuniverse.io/products/stampdex/">
+                  {T('platform', 'Bitcoin Universe platform')}
+                </a>
+              </dd>
+            </div>
+          )}
         </dl>
       </details>
     </section>
