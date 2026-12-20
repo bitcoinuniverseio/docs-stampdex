@@ -2,61 +2,146 @@
 import registry from '../../data/registry.json';
 
 /**
- * The protocol map, generated from the capability registry so the homepage
- * cannot drift from the platform record. Actions shown are the ones the
- * registry records for the StampDEX surface of each protocol.
+ * Two protocol cards. What each protocol can do on StampDEX still comes from
+ * the capability registry, so the homepage cannot drift from the platform
+ * record; the registry action names are shown as plain verbs.
  */
+interface Props {
+  lang?: 'en' | 'zh-cn';
+}
+const { lang = 'en' } = Astro.props;
+const zh = lang === 'zh-cn';
+const prefix = zh ? '/docs-stampdex/zh-cn' : '/docs-stampdex';
+
+const verbs: Record<string, [string, string]> = {
+  discover: ['Browse', '浏览'],
+  list: ['List', '挂单'],
+  unlist: ['Cancel a listing', '撤单'],
+  buy: ['Buy', '购买'],
+  'cancel-offer': ['Cancel an offer', '取消报价'],
+  settle: ['Settle', '结算'],
+};
+
+const copy: Record<string, { en: string; zh: string }> = {
+  stamps: {
+    en: 'Artwork written into Bitcoin. Each stamp is one of a kind.',
+    zh: '写入比特币的艺术品，每枚 Stamp 独一无二。',
+  },
+  src20: {
+    en: 'Tokens built the same way. You hold an amount, not an item.',
+    zh: '以相同方式构建的代币，您持有的是数量而非单件。',
+  },
+};
+
 const protocols = Object.values(registry.protocols as Record<string, any>).map((entry) => ({
-  id: entry.id,
-  name: entry.displayName,
-  chain: entry.chain,
-  ownership: entry.ownershipModel,
-  stampdexActions: entry.surfaces.stampdex.actions,
-  mode: entry.marketplace?.mode ?? entry.marketplace?.execution ?? 'external execution',
+  id: entry.id as string,
+  name: entry.displayName as string,
+  line: zh ? copy[entry.id]?.zh : copy[entry.id]?.en,
+  actions: (entry.surfaces.stampdex.actions as string[])
+    .filter((a) => verbs[a])
+    .map((a) => verbs[a][zh ? 1 : 0]),
   href:
     entry.id === 'stamps'
-      ? '/docs-stampdex/concepts/bitcoin-stamps/'
-      : '/docs-stampdex/concepts/src20/',
+      ? `${prefix}/concepts/bitcoin-stamps/`
+      : `${prefix}/concepts/src20/`,
 }));
 ---
 
-<div class="sd-scroll">
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Protocol</th>
-        <th scope="col">What it is</th>
-        <th scope="col">On StampDEX</th>
-        <th scope="col">Execution</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        protocols.map((p) => (
-          <tr>
-            <th scope="row">
-              <a href={p.href}>{p.name}</a>
-            </th>
-            <td>
-              {p.chain}, {p.ownership} ownership
-            </td>
-            <td>
-              {p.stampdexActions.map((a) => (
-                <span class="sd-chip" data-side="none">
-                  {a}
-                </span>
-              ))}
-            </td>
-            <td>{p.mode}</td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
-</div>
+<ul class="sd-protocols">
+  {
+    protocols.map((p) => (
+      <li>
+        <a href={p.href} data-protocol={p.id}>
+          <span class="sd-protocol-art" aria-hidden="true">
+            {p.id === 'stamps' ? (
+              <svg viewBox="0 0 64 64" width="56" height="56">
+                <rect x="6" y="6" width="52" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 3" />
+                <rect x="16" y="16" width="10" height="10" fill="currentColor" />
+                <rect x="26" y="26" width="10" height="10" fill="currentColor" opacity=".6" />
+                <rect x="36" y="16" width="10" height="10" fill="currentColor" opacity=".35" />
+                <rect x="16" y="36" width="10" height="10" fill="currentColor" opacity=".35" />
+                <rect x="36" y="36" width="10" height="10" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 64 64" width="56" height="56">
+                <ellipse cx="32" cy="46" rx="20" ry="7" fill="none" stroke="currentColor" stroke-width="3" />
+                <ellipse cx="32" cy="34" rx="20" ry="7" fill="none" stroke="currentColor" stroke-width="3" opacity=".7" />
+                <ellipse cx="32" cy="22" rx="20" ry="7" fill="currentColor" opacity=".35" stroke="currentColor" stroke-width="3" />
+              </svg>
+            )}
+          </span>
+          <span class="sd-protocol-name">{p.name}</span>
+          <span class="sd-protocol-line">{p.line}</span>
+          <span class="sd-protocol-actions">
+            {p.actions.map((a) => (
+              <span class="sd-chip" data-side="none">
+                {a}
+              </span>
+            ))}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
 
 <style>
-  td .sd-chip {
-    margin: 0.1rem 0.15rem 0.1rem 0;
+  .sd-protocols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sd-protocols li {
+    margin: 0;
+  }
+  .sd-protocols a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'art name' 'art line' 'acts acts';
+    column-gap: 0.9rem;
+    row-gap: 0.25rem;
+    height: 100%;
+    border: 1px solid var(--sd-rule);
+    border-radius: var(--sd-r-md);
+    background: var(--sd-panel);
+    padding: 1rem;
+    text-decoration: none;
+    box-shadow: var(--sd-shadow-1);
+  }
+  .sd-protocols a:hover {
+    border-color: var(--sd-rule-strong);
+    box-shadow: var(--sd-shadow-2);
+  }
+  .sd-protocols a:focus-visible {
+    outline: 2px solid var(--sd-focus);
+    outline-offset: 2px;
+  }
+  .sd-protocol-art {
+    grid-area: art;
+    color: var(--sd-brand-text);
+    display: flex;
+    align-items: center;
+  }
+  .sd-protocol-name {
+    grid-area: name;
+    font-weight: 660;
+    font-size: 1.05rem;
+    color: var(--sd-ink);
+    align-self: end;
+  }
+  .sd-protocol-line {
+    grid-area: line;
+    font-size: 0.88rem;
+    color: var(--sd-muted);
+  }
+  .sd-protocol-actions {
+    grid-area: acts;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
   }
 </style>

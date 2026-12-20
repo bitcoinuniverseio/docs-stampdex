@@ -32,11 +32,9 @@ lastReviewedBy: docs-stampdex maintainers
 
 import ProductShot from '../../components/screens/ProductShot.astro';
 import TaskLauncher from '../../components/home/TaskLauncher.astro';
-import AudiencePaths from '../../components/home/AudiencePaths.astro';
 import ProtocolMap from '../../components/home/ProtocolMap.astro';
 import CustodySummary from '../../components/home/CustodySummary.astro';
 import QuickstartTeaser from '../../components/home/QuickstartTeaser.astro';
-import ReleaseState from '../../components/home/ReleaseState.astro';
 import LatestChanges from '../../components/home/LatestChanges.astro';
 
 <div class="sd-home-lede">
@@ -69,17 +67,9 @@ what the venue cannot do.
 
 <TaskLauncher />
 
-## Paths by reader
-
-<AudiencePaths />
-
 ## The two protocols
 
 <ProtocolMap />
-
-Trades are executed at StampDEX, not inside other Bitcoin Universe products. Other
-Universe surfaces can show you a stamp or a token, but the order book, the matching,
-and the settlement happen at StampDEX.
 
 ## Where your funds are, in one screen
 
@@ -89,37 +79,13 @@ and the settlement happen at StampDEX.
 
 <QuickstartTeaser />
 
-## Which build this is
-
-<ReleaseState />
-
-## Where readers usually need to go
-
-| I want to | Read |
-| --- | --- |
-| Understand the venue in five minutes | [Start here](/docs-stampdex/start-here/) |
-| Know exactly which actions work | [What you can and cannot do](/docs-stampdex/capabilities/) |
-| Follow a stuck order | [Order lifecycle](/docs-stampdex/concepts/order-lifecycle/) and [Recovery](/docs-stampdex/concepts/recovery/) |
-| Know what it costs | [Fees](/docs-stampdex/reference/fees/) |
-| Check a number's source | [Data provenance](/docs-stampdex/concepts/data-provenance/) |
-| See what each wallet can do here | [Wallets](/docs-stampdex/reference/wallets/) |
-| See every screenshot with its evidence | [Visual product atlas](/docs-stampdex/product-atlas/) |
-
 ## What changed recently
 
 <LatestChanges />
 
-## Source, status, and support
-
-| | |
-| --- | --- |
-| Product | [stampdex.fun](https://stampdex.fun) |
-| Documentation source | [github.com/bitcoinuniverseio/docs-stampdex](https://github.com/bitcoinuniverseio/docs-stampdex) |
-| Application issues | [github.com/bitcoinuniverseio/stampdex/issues](https://github.com/bitcoinuniverseio/stampdex/issues) |
-| Live status | [`GET /api/v1/indexer/status`](/docs-stampdex/api/status/) |
-| Changelog | [Changelog](/docs-stampdex/project/changelog/) |
-| Security reports | `legal@bitcoinuniverse.io`, never a public issue. See [Safety](/docs-stampdex/safety/) |
-| Central platform | [docs.bitcoinuniverse.io](https://docs.bitcoinuniverse.io) |
+<p class="sd-footnote">
+Security reports go to `legal@bitcoinuniverse.io`, never a public issue. See [Safety](/docs-stampdex/safety/), the [Changelog](/docs-stampdex/project/changelog/), or the [source](https://github.com/bitcoinuniverseio/docs-stampdex).
+</p>
 
 <p class="sd-footnote">
 Nothing on this site is financial advice. StampDEX shows identity and market facts and
