@@ -34,10 +34,16 @@ main {
   text-wrap: balance;
 }
 
-.sl-markdown-content h2 {
+/* Starlight renders a heading inline inside its anchor wrapper, so a border
+   on the h2 itself repeats on every wrapped line and strikes through the line
+   above. The rule belongs to the wrapper (or to a bare h2 with no wrapper). */
+.sl-markdown-content :is(.sl-heading-wrapper.level-h2, h2:not(.sl-heading-wrapper > h2)) {
   margin-top: 2.2rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--sd-rule);
+}
+
+.sl-markdown-content h2 {
   font-size: 1.34rem;
 }
 
