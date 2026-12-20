@@ -1,16 +1,25 @@
 ---
+import { isZh } from './locale';
+
 /** The four meanings any colour on this site is allowed to carry. */
 interface Props {
   sides?: Array<'bid' | 'ask' | 'venue' | 'chain'>;
 }
 const { sides = ['bid', 'ask', 'venue', 'chain'] } = Astro.props;
 
-const text: Record<string, string> = {
-  bid: 'Buyer side: held by the buyer, or delivered to the buyer',
-  ask: 'Seller side: held by the seller, or delivered to the seller',
-  venue: 'Held by StampDEX for the length of one trade',
-  chain: 'Settled on Bitcoin, final',
-};
+const text: Record<string, string> = isZh(Astro.url)
+  ? {
+      bid: '买方：由买方持有，或交付给买方',
+      ask: '卖方：由卖方持有，或交付给卖方',
+      venue: '在单笔交易期间由 StampDEX 托管',
+      chain: '已在比特币上结算，不可撤销',
+    }
+  : {
+      bid: 'Buyer side: held by the buyer, or delivered to the buyer',
+      ask: 'Seller side: held by the seller, or delivered to the seller',
+      venue: 'Held by StampDEX for the length of one trade',
+      chain: 'Settled on Bitcoin, final',
+    };
 ---
 
 <ul class="sd-legend">

@@ -1,37 +1,49 @@
 ---
+import { isZh, docsBase } from '../locale';
+
 /** The task launcher: six things a reader actually came here to do. */
+const zh = isZh(Astro.url);
+const base = docsBase(zh);
+const zhText = [
+  ['购买 SRC-20', '每一步、费用，以及您签名的内容。'],
+  ['出售 SRC-20', '挂单、托管，以及 BTC 何时到账。'],
+  ['收藏 Stamps', '不只看图片，先确认身份再购买。'],
+  ['跟踪订单', '每个订单状态的含义，以及资金所在位置。'],
+  ['从失败状态恢复', '卡住的交易、超时，以及资产归属。'],
+  ['使用 API 开发', '公开读取，无需密钥，无需账户。'],
+];
 const tasks = [
   {
     title: 'Buy SRC-20',
     sub: 'Every step, the fees, and what you are signing.',
-    href: '/docs-stampdex/guides/buy-src20/',
+    href: `${base}/guides/buy-src20/`,
   },
   {
     title: 'Sell SRC-20',
     sub: 'Listing, escrow, and when your BTC arrives.',
-    href: '/docs-stampdex/guides/sell-src20/',
+    href: `${base}/guides/sell-src20/`,
   },
   {
     title: 'Collect Stamps',
     sub: 'Identify a stamp beyond its picture, then buy it.',
-    href: '/docs-stampdex/guides/collect-stamps/',
+    href: `${base}/guides/collect-stamps/`,
   },
   {
     title: 'Track an order',
     sub: 'What each order state means and where your funds are.',
-    href: '/docs-stampdex/concepts/order-lifecycle/',
+    href: `${base}/concepts/order-lifecycle/`,
   },
   {
     title: 'Recover from a failed state',
     sub: 'Stuck trades, timeouts, and who owns what.',
-    href: '/docs-stampdex/concepts/recovery/',
+    href: `${base}/concepts/recovery/`,
   },
   {
     title: 'Build with the API',
     sub: 'Public reads, no key, no account.',
-    href: '/docs-stampdex/api/quickstart/',
+    href: `${base}/api/quickstart/`,
   },
-];
+].map((task, i) => (zh ? { ...task, title: zhText[i][0], sub: zhText[i][1] } : task));
 ---
 
 <ul class="sd-tasks">

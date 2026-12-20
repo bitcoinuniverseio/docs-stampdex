@@ -1,4 +1,6 @@
 ---
+import { isZh } from './locale';
+
 /**
  * First-party documentation feedback panel.
  * Collects page helpfulness ratings and privacy-scrubbed comments, submitting
@@ -9,50 +11,89 @@ interface Props {
 }
 
 const { pageId } = Astro.props;
+const zh = isZh(Astro.url);
+const t = zh
+  ? {
+      question: '这一页有帮助吗？',
+      yes: '有',
+      no: '没有',
+      yesLabel: '有帮助',
+      noLabel: '没有帮助',
+      improve: '我们可以如何改进？',
+      inaccurate: '内容不准确或已过时',
+      missing: '缺少信息',
+      code: '示例代码无法运行',
+      hard: '难以理解',
+      other: '其他',
+      placeholder: '可选说明（最多 500 字）。比特币地址、密钥和令牌会在本地被删除。',
+      comments: '反馈说明',
+      send: '发送反馈',
+      skip: '跳过',
+      thanks: '感谢您帮助改进 StampDEX 文档！',
+    }
+  : {
+      question: 'Was this page helpful?',
+      yes: 'Yes',
+      no: 'No',
+      yesLabel: 'Yes, this page was helpful',
+      noLabel: 'No, this page was not helpful',
+      improve: 'How can we improve it?',
+      inaccurate: 'Inaccurate or outdated',
+      missing: 'Missing information',
+      code: 'Code example does not work',
+      hard: 'Hard to follow',
+      other: 'Other',
+      placeholder:
+        'Optional details (max 500 chars). Bitcoin addresses, keys, and tokens are scrubbed client-side.',
+      comments: 'Feedback comments',
+      send: 'Send feedback',
+      skip: 'Skip',
+      thanks: 'Thank you for helping improve StampDEX documentation!',
+    };
 ---
 
 <div class="sd-feedback-widget" data-page-id={pageId}>
   <div class="sd-feedback-prompt" id="sdFeedbackPrompt">
-    <span class="sd-feedback-question">Was this page helpful?</span>
+    <span class="sd-feedback-question">{t.question}</span>
     <div class="sd-feedback-buttons">
-      <button type="button" class="sd-feedback-btn" data-rating="yes" aria-label="Yes, this page was helpful">
+      <button type="button" class="sd-feedback-btn" data-rating="yes" aria-label={t.yesLabel}>
         <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
           <path d="M8 12.5a.75.75 0 0 1-.53-.22l-4-4a.75.75 0 0 1 1.06-1.06L8 10.69l3.47-3.47a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-.53.22Z" transform="rotate(180 8 8)"/>
         </svg>
-        Yes
+        {t.yes}
       </button>
-      <button type="button" class="sd-feedback-btn" data-rating="no" aria-label="No, this page was not helpful">
+      <button type="button" class="sd-feedback-btn" data-rating="no" aria-label={t.noLabel}>
         <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
           <path d="M8 12.5a.75.75 0 0 1-.53-.22l-4-4a.75.75 0 0 1 1.06-1.06L8 10.69l3.47-3.47a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-.53.22Z"/>
         </svg>
-        No
+        {t.no}
       </button>
     </div>
   </div>
 
   <div class="sd-feedback-form sl-hidden" id="sdFeedbackForm">
     <div class="sd-feedback-reason-group">
-      <span class="sd-reason-title">How can we improve it?</span>
+      <span class="sd-reason-title">{t.improve}</span>
       <div class="sd-reason-chips">
         <label class="sd-reason-chip">
           <input type="radio" name="reason" value="inaccurate" />
-          <span>Inaccurate or outdated</span>
+          <span>{t.inaccurate}</span>
         </label>
         <label class="sd-reason-chip">
           <input type="radio" name="reason" value="missing_info" />
-          <span>Missing information</span>
+          <span>{t.missing}</span>
         </label>
         <label class="sd-reason-chip">
           <input type="radio" name="reason" value="code_broken" />
-          <span>Code example does not work</span>
+          <span>{t.code}</span>
         </label>
         <label class="sd-reason-chip">
           <input type="radio" name="reason" value="hard_to_follow" />
-          <span>Hard to follow</span>
+          <span>{t.hard}</span>
         </label>
         <label class="sd-reason-chip">
           <input type="radio" name="reason" value="other" />
-          <span>Other</span>
+          <span>{t.other}</span>
         </label>
       </div>
     </div>
@@ -60,23 +101,23 @@ const { pageId } = Astro.props;
     <div class="sd-comment-wrap">
       <textarea
         class="sd-feedback-textarea"
-        placeholder="Optional details (max 500 chars). Bitcoin addresses, keys, and tokens are scrubbed client-side."
+        placeholder={t.placeholder}
         maxlength="500"
         rows="3"
-        aria-label="Feedback comments"
+        aria-label={t.comments}
       ></textarea>
       <div class="sd-char-count"><span id="sdCharCount">0</span>/500</div>
     </div>
 
     <div class="sd-form-actions">
-      <button type="button" class="sd-btn-submit" id="sdSubmitFeedback">Send feedback</button>
-      <button type="button" class="sd-btn-cancel" id="sdCancelFeedback">Skip</button>
+      <button type="button" class="sd-btn-submit" id="sdSubmitFeedback">{t.send}</button>
+      <button type="button" class="sd-btn-cancel" id="sdCancelFeedback">{t.skip}</button>
     </div>
   </div>
 
   <div class="sd-feedback-thanks sl-hidden" id="sdFeedbackThanks">
     <span class="sd-thanks-icon">&check;</span>
-    <span>Thank you for helping improve StampDEX documentation!</span>
+    <span>{t.thanks}</span>
   </div>
 </div>
 

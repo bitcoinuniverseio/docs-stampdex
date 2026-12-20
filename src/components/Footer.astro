@@ -1,9 +1,11 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import FeedbackPanel from './FeedbackPanel.astro';
+import { isZh } from './locale';
 
 const route = Astro.locals.starlightRoute;
 const id = route?.id;
+const zh = isZh(Astro.url);
 ---
 
 <Default><slot /></Default>
@@ -13,15 +15,18 @@ const id = route?.id;
 <div class="sd-site-footer">
   <p>
     <a href="https://stampdex.fun">StampDEX</a> &middot;
-    <a href="https://docs.bitcoinuniverse.io">Bitcoin Universe documentation</a> &middot;
-    <a href="https://github.com/bitcoinuniverseio/docs-stampdex">This repository</a> &middot;
+    <a href="https://docs.bitcoinuniverse.io">{zh ? 'Bitcoin Universe 文档' : 'Bitcoin Universe documentation'}</a> &middot;
+    <a href="https://github.com/bitcoinuniverseio/docs-stampdex">{zh ? '本文档仓库' : 'This repository'}</a> &middot;
     <a href="https://github.com/bitcoinuniverseio/docs-stampdex/blob/main/SECURITY.md"
-      >Report a security problem</a
+      >{zh ? '报告安全问题' : 'Report a security problem'}</a
     >
   </p>
   <p class="sd-footnote">
-    Documentation for a live trading venue. It describes what works today. Nothing
-    here is financial advice.
+    {
+      zh
+        ? '这是一个在线交易平台的文档，描述目前可用的功能。本站内容不构成财务建议。'
+        : 'Documentation for a live trading venue. It describes what works today. Nothing here is financial advice.'
+    }
   </p>
 </div>
 

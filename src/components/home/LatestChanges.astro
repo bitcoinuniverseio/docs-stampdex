@@ -1,11 +1,14 @@
 ---
 import { getEntry } from 'astro:content';
+import { isZh, docsBase } from '../locale';
+
+const zh = isZh(Astro.url);
 
 /**
  * The newest changelog entry, read from the changelog page itself at build
  * time so the homepage cannot drift from it.
  */
-const changelog = await getEntry('docs', 'project/changelog');
+const changelog = await getEntry('docs', zh ? 'zh-cn/project/changelog' : 'project/changelog');
 const raw = changelog?.body ?? '';
 
 // The changelog is organised as `## date` sections, newest first. Take the
@@ -13,14 +16,33 @@ const raw = changelog?.body ?? '';
 const sections = raw.split(/^## /m).slice(1);
 const first = (sections[0] ?? '').trim();
 const heading = first.split('\n')[0].trim();
-const bodyLines = first
-  .split('\n')
-  .slice(1)
-  .map((line) => line.trim())
-  .filter(Boolean);
-const summaryLine =
-  bodyLines.find((line) => !line.startsWith('#')) ?? 'See the changelog for details.';
-const summary = summaryLine.length > 240 ? `${summaryLine.slice(0, 237)}...` : summaryLine;
+// The first paragraph under that heading, with its wrapped lines joined and
+// markdown links reduced to their text, cut at a sentence end.
+const paragraph: string[] = [];
+for (const line of first.split('\n').slice(1).map((l) => l.trim())) {
+  if (!line) {
+    if (paragraph.length) break;
+    continue;
+  }
+  if (/^(#|\||<|import )/.test(line)) {
+    if (paragraph.length) break;
+    continue;
+  }
+  paragraph.push(line.replace(/^[-*]\s+/, ''));
+}
+const plain = paragraph
+  .join(zh ? '' : ' ')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/`([^`]+)`/g, '$1')
+  .trim();
+const sentences = plain.match(zh ? /[^。！？]+[。！？]?/g : /[^.!?]+[.!?]?(\s|$)/g) ?? [];
+let summary = '';
+for (const sentence of sentences) {
+  if (summary && (summary + sentence).length > (zh ? 90 : 200)) break;
+  summary += sentence;
+}
+summary = summary.trim() || (zh ? '详情请见变更日志。' : 'See the changelog for details.');
+const changelogHref = `${docsBase(zh)}/project/changelog/`;
 
 const entries = [
   { date: heading, summary },
@@ -28,7 +50,7 @@ const entries = [
     ? [
         {
           date: (sections[1] ?? '').trim().split('\n')[0].trim(),
-          summary: 'Previous entry, with the corrections it recorded.',
+          summary: zh ? '上一条记录，以及其中的更正。' : 'Previous entry, with the corrections it recorded.',
         },
       ]
     : []),
@@ -40,7 +62,7 @@ const entries = [
     entries.map((entry) => (
       <li>
         <h3>
-          <a href="/docs-stampdex/project/changelog/">{entry.date}</a>
+          <a href={changelogHref}>{entry.date}</a>
         </h3>
         <p>{entry.summary}</p>
       </li>

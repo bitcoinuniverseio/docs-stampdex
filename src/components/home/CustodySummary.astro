@@ -1,5 +1,14 @@
 ---
 import Legend from '../Legend.astro';
+import { isZh, docsBase } from '../locale';
+
+const zh = isZh(Astro.url);
+const zhStages = [
+  ['挂单', '在任何人付款之前，卖方的代币已进入托管，不能挪作他用。'],
+  ['您签名', '您的 BTC 进入该挂单的托管地址。StampDEX 仅在这一笔交易期间控制该地址。'],
+  ['结算确认', '代币转账已广播，等待两次确认。确认之前，您的 BTC 一直留在托管中。'],
+  ['卖方收款', '托管将 BTC 扣除服务费后释放给卖方。任何一方都不会同时持有交易的两端。'],
+];
 
 /**
  * The custody summary on the homepage: the four colours and one sentence per
@@ -23,7 +32,7 @@ const stages = [
     name: 'The seller is paid',
     body: 'Escrow releases the BTC to the seller, minus the service fee. Neither side ever held both sides of the trade.',
   },
-];
+].map((stage, i) => (zh ? { name: zhStages[i][0], body: zhStages[i][1] } : stage));
 ---
 
 <Legend />
@@ -39,10 +48,19 @@ const stages = [
   }
 </ol>
 
-<p>
-  The stage-by-stage ledger, including what happens when a trade fails, is in{' '}
-  <a href="/docs-stampdex/concepts/custody/">Where your funds are</a>.
-</p>
+{
+  zh ? (
+    <p>
+      逐阶段的资金记录，包括交易失败时会发生什么，请见{' '}
+      <a href={`${docsBase(zh)}/concepts/custody/`}>资金在哪里</a>。
+    </p>
+  ) : (
+    <p>
+      The stage-by-stage ledger, including what happens when a trade fails, is in{' '}
+      <a href="/docs-stampdex/concepts/custody/">Where your funds are</a>.
+    </p>
+  )
+}
 
 <style>
   .sd-custody-stages {

@@ -6,6 +6,7 @@ import {
   shortCommit,
   type Capture,
 } from '../../lib/screens';
+import { isZh } from '../locale';
 
 /**
  * The core product screenshot: a manifest-declared capture served through
@@ -60,6 +61,13 @@ const sourceHeight = capture.crop?.height ?? capture.viewport.height;
 const imageHeight = Math.round((largest * sourceHeight) / sourceWidth);
 
 const isFixture = capture.source === 'controlled-fixture';
+const zh = isZh(Astro.url);
+const sourceLabel =
+  capture.lifecycle === 'historical'
+    ? zh ? '历史生产界面' : 'Historical production screen'
+    : isFixture
+      ? zh ? '受控录制状态' : 'Controlled recorded state'
+      : zh ? '截取自生产环境' : 'Captured from production';
 ---
 
 {
@@ -89,7 +97,7 @@ const isFixture = capture.source === 'controlled-fixture';
           data-sd-lightbox-trigger
           data-fullsrc={src}
           data-alt={alt ?? capture.alt}
-          aria-label="Open this screenshot larger"
+          aria-label={zh ? '放大查看截图' : 'Open this screenshot larger'}
         >
           <picture>
             {srcsetAvif && <source srcset={srcsetAvif} sizes={sizes} type="image/avif" />}
@@ -122,9 +130,9 @@ const isFixture = capture.source === 'controlled-fixture';
         {caption ?? capture.caption}
         {evidence && (
           <span class="sd-shot-meta">
-            {capture.lifecycle === 'historical' ? 'Historical production screen' : isFixture ? 'Controlled recorded state' : 'Captured from production'}
-            {', '}
-            {captureDate(capture)} · app {shortCommit(capture.appCommit)} ·{' '}
+            {sourceLabel}
+            {zh ? '，' : ', '}
+            {captureDate(capture)} · {zh ? '应用' : 'app'} {shortCommit(capture.appCommit)} ·{' '}
             {capture.theme} {capture.viewport.name}
           </span>
         )}
