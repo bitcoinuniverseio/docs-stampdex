@@ -15,8 +15,9 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-> [!NOTE]
-> **简体中文官方文档**：所有示例均使用公开只读接口，演示如何查询代币行情、订单簿状态与历史成交。 核心交易规则为非托管模式，买卖双方按标准费率收取服务费，并于比特币主网进行原子结算。
+:::note
+本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/api/examples/)
+:::
 
 
 

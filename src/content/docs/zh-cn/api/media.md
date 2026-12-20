@@ -15,8 +15,9 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-> [!NOTE]
-> **简体中文官方文档**：说明如何直接从链上交易输出中读取 base64 图像并进行高保真展示。 核心交易规则为非托管模式，买卖双方按标准费率收取服务费，并于比特币主网进行原子结算。
+:::note
+本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/api/media/)
+:::
 
 
 

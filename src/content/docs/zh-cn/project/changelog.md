@@ -17,8 +17,9 @@ lastReviewedBy: docs-stampdex maintainers
 
 ---
 
-> [!NOTE]
-> **简体中文官方文档**：所有发布记录均附带对应的 Git 提交哈希与链上验证证明。 核心交易规则为非托管模式，买卖双方按标准费率收取服务费，并于比特币主网进行原子结算。
+:::note
+本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/project/changelog/)
+:::
 
 
 

@@ -322,8 +322,9 @@ for (const file of files) {
     // Replace description
     translated = translated.replace(/^description:\s*.+$/m, `description: ${meta.desc}`);
 
-    // Insert localized note right after frontmatter
-    const noteBlock = `\n\n> [!NOTE]\n> **简体中文官方文档**：${meta.note} 核心交易规则为非托管模式，买卖双方按标准费率收取服务费，并于比特币主网进行原子结算。\n\n`;
+    // Say plainly that the body is not fully translated, and link the English page.
+    const enHref = `/docs-stampdex/${rel.replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '')}/`.replace(/\/\/$/, '/');
+    const noteBlock = `\n\n:::note\n本页尚未完整翻译，部分内容仍为英文。[查看英文原文](${enHref})\n:::\n\n`;
     translated = translated.replace(/^---\r?\n([\s\S]*?)\r?\n---/m, `---\n$1\n---${noteBlock}`);
   }
 
