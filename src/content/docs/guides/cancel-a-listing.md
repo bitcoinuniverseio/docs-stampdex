@@ -17,7 +17,6 @@ lastReviewedBy: docs-stampdex maintainers
 
 **For:** a seller with a live listing.
 **Goal:** the listing off the book, tokens back under your sole control.
-**Chain and network:** Bitcoin mainnet. **Version:** continuous.
 
 **Safety:** cancelling requires your signature. Nobody else can cancel your listing,
 and StampDEX cannot cancel it for you without one.

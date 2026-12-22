@@ -17,7 +17,6 @@ lastReviewedBy: docs-stampdex maintainers
 
 **For:** a holder with a supported wallet.
 **Goal:** a live listing on the book at your exact price.
-**Chain and network:** Bitcoin mainnet. **Version:** continuous.
 
 **Safety:** signing a listing commits those tokens to the listing escrow for as long as
 the listing lives. It does not lock the rest of your wallet. Cancelling needs your
