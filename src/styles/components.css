@@ -608,8 +608,16 @@
   font-size: 0.9rem;
 }
 
+.sd-facts dd {
+  min-width: 0;
+}
+
 .sd-facts .sd-chip {
   margin: 0.1rem 0.2rem 0.1rem 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: var(--sd-r-md);
 }
 
 /* Hero perforation strip (decorative, aria-hidden where used). */

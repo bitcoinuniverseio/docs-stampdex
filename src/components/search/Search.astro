@@ -245,8 +245,16 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     } catch {}
   }
 
+  function escapeHtml(text: string): string {
+    const holder = document.createElement('div');
+    holder.textContent = text;
+    return holder.innerHTML;
+  }
+
   class SiteSearch extends HTMLElement {
     private pagefind: any = null;
+    private loading: Promise<void> | null = null;
+    private latestQuery = '';
     private activeFilter: string = 'all';
 
     constructor() {
@@ -350,8 +358,12 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       });
     }
 
-    private async initPagefind() {
-      if (this.pagefind) return;
+    private initPagefind(): Promise<void> {
+      this.loading ??= this.loadPagefind();
+      return this.loading;
+    }
+
+    private async loadPagefind() {
       try {
         const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
         // @ts-ignore
@@ -359,11 +371,14 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
         await pf.init();
         this.pagefind = pf;
       } catch (err) {
-        // Pagefind may not exist in dev server; graceful fallback
+        // Pagefind may not exist in dev server; the next search tries again.
+        this.loading = null;
       }
     }
 
     private async handleSearch(query: string) {
+      this.latestQuery = query;
+      const shown = escapeHtml(query);
       const askCard = this.querySelector<HTMLDivElement>('#sdAskCard')!;
       const askBody = this.querySelector<HTMLDivElement>('#sdAskBody')!;
       const askCitations = this.querySelector<HTMLDivElement>('#sdAskCitations')!;
@@ -385,7 +400,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
         resultsContainer.innerHTML = `
           <div class="sd-alias-hit">
             <span class="sd-hit-badge">Shortcut match</span>
-            <h3><a href="${ALIASES[lower]}">${query} &rarr; Direct navigation</a></h3>
+            <h3><a href="${ALIASES[lower]}">${shown} &rarr; Direct navigation</a></h3>
             <p>Press Enter to visit <span class="sd-code">${ALIASES[lower]}</span></p>
           </div>
         `;
@@ -426,11 +441,14 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
         askCard.classList.add('sl-hidden');
       }
 
-      // Perform Pagefind search
+      // The index may still be loading when the first word is typed.
+      await this.initPagefind();
+      if (this.latestQuery !== query) return;
       if (this.pagefind) {
         try {
           const searchRes = await this.pagefind.search(query);
           const rawResults = await Promise.all(searchRes.results.slice(0, 10).map((r: any) => r.data()));
+          if (this.latestQuery !== query) return;
 
           // Apply active filter
           const filtered = rawResults.filter((r: any) => {
@@ -443,7 +461,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
           if (filtered.length === 0) {
             resultsContainer.innerHTML = `
               <div class="sd-no-results">
-                <p class="sd-no-res-title">No direct matches found for &ldquo;${query}&rdquo;.</p>
+                <p class="sd-no-res-title">No direct matches found for &ldquo;${shown}&rdquo;.</p>
                 <div class="sd-zero-suggestions">
                   <p>Suggested alternatives:</p>
                   <ul>
@@ -452,7 +470,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
                     <li><a href="/docs-stampdex/reference/fees/">Reference: Complete fee schedule</a></li>
                     <li><a href="/docs-stampdex/api/reference/">Interactive OpenAPI Reference</a></li>
                   </ul>
-                  <p class="sd-feedback-prompt">Could not find what you were looking for? <a href="/docs-stampdex/contributing/">Let us know in documentation feedback</a>.</p>
+                  <p class="sd-feedback-prompt">Could not find what you were looking for? <a href="https://github.com/bitcoinuniverseio/docs-stampdex/issues/new">Tell us on GitHub</a>.</p>
                 </div>
               </div>
             `;
@@ -483,17 +501,17 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
             })
             .join('');
         } catch {
-          this.renderStaticFallback(query, resultsContainer);
+          this.renderStaticFallback(resultsContainer);
         }
       } else {
-        this.renderStaticFallback(query, resultsContainer);
+        this.renderStaticFallback(resultsContainer);
       }
     }
 
-    private renderStaticFallback(query: string, container: HTMLElement) {
+    private renderStaticFallback(container: HTMLElement) {
       container.innerHTML = `
         <div class="sd-static-hit">
-          <p>Results for <strong>&ldquo;${query}&rdquo;</strong>:</p>
+          <p>Search is not available right now. Try one of these pages:</p>
           <ul>
             <li><a href="/docs-stampdex/start-here/">Start here: Getting started with StampDEX</a></li>
             <li><a href="/docs-stampdex/guides/buy-src20/">Buy SRC-20 tokens tutorial</a></li>

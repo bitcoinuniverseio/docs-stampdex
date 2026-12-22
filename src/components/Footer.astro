@@ -1,22 +1,20 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
-import FeedbackPanel from './FeedbackPanel.astro';
 import { isZh } from './locale';
 
 const route = Astro.locals.starlightRoute;
-const id = route?.id;
 const zh = isZh(Astro.url);
+const report = `https://github.com/bitcoinuniverseio/docs-stampdex/issues/new?title=${encodeURIComponent(`Docs: ${route?.id || 'home'}`)}`;
 ---
 
 <Default><slot /></Default>
-
-<FeedbackPanel pageId={id} />
 
 <div class="sd-site-footer">
   <p>
     <a href="https://stampdex.fun">StampDEX</a> &middot;
     <a href="https://docs.bitcoinuniverse.io">{zh ? 'Bitcoin Universe 文档' : 'Bitcoin Universe documentation'}</a> &middot;
     <a href="https://github.com/bitcoinuniverseio/docs-stampdex">{zh ? '本文档仓库' : 'This repository'}</a> &middot;
+    <a class="sd-report" href={report}>{zh ? '报告本页错误' : 'Report a mistake on this page'}</a> &middot;
     <a href="https://github.com/bitcoinuniverseio/docs-stampdex/blob/main/SECURITY.md"
       >{zh ? '报告安全问题' : 'Report a security problem'}</a
     >
@@ -36,6 +34,9 @@ const zh = isZh(Astro.url);
     padding-top: 1rem;
     border-top: 1px solid var(--sd-rule);
     font-size: 0.85rem;
+  }
+  .sd-site-footer a {
+    color: var(--sl-color-text-accent);
   }
   .sd-site-footer p {
     margin: 0 0 0.4rem;

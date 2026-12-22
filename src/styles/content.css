@@ -161,6 +161,11 @@ table kbd,
   color: var(--sd-code-ink);
 }
 
+/* The code surface is dark in both themes, so both use the dark syntax colors. */
+:root[data-theme='light'] .expressive-code .ec-line span[style^='--0'] {
+  color: var(--0);
+}
+
 .expressive-code .copy button {
   border-radius: var(--sd-r-sm);
 }
