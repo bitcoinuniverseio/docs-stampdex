@@ -167,6 +167,48 @@ test('titleless command blocks omit terminal chrome', async ({ page }) => {
   expect(hasCompleteTopEdge).toBe(true);
 });
 
+for (const theme of ['light', 'dark']) {
+  test(`code is readable in the ${theme} theme`, async ({ page }) => {
+    await page.goto(`http://localhost:${boundPort}${BASE}/guides/token-pages/`, { waitUntil: 'networkidle' });
+    await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
+    const lowest = await page.evaluate(() => {
+      const luminance = (color) => {
+        const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map((part) => {
+          const c = part / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const spans = [...document.querySelectorAll('.expressive-code .ec-line span[style]')];
+      return Math.min(...spans.map((span) => {
+        const pair = [getComputedStyle(span).color, getComputedStyle(span.closest('pre')).backgroundColor]
+          .map(luminance).sort((a, b) => b - a);
+        return (pair[0] + 0.05) / (pair[1] + 0.05);
+      }));
+    });
+    expect(lowest).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+test('a word typed before the search index loads still finds pages', async ({ page }) => {
+  await page.route('**/pagefind/pagefind.js', async (route) => {
+    await new Promise((done) => setTimeout(done, 1500));
+    await route.continue();
+  });
+  await page.goto(`http://localhost:${boundPort}${BASE}/`, { waitUntil: 'load' });
+  await page.locator('[data-open-modal]').click();
+  await page.locator('.sd-search-input').fill('wallet');
+  await expect(page.locator('.sd-result-item').first()).toBeVisible();
+});
+
+test('search says so when its index cannot load', async ({ page }) => {
+  await page.route('**/pagefind/**', (route) => route.abort());
+  await page.goto(`http://localhost:${boundPort}${BASE}/`, { waitUntil: 'load' });
+  await page.locator('[data-open-modal]').click();
+  await page.locator('.sd-search-input').fill('wallet');
+  await expect(page.locator('.sd-static-hit')).toContainText('Search is not available right now');
+});
+
 test('search results keep the component visual system', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 800 });
   await page.goto(`http://localhost:${boundPort}${BASE}/`, { waitUntil: 'networkidle' });

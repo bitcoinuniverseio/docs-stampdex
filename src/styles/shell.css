@@ -80,6 +80,14 @@
   --sl-color-accent-high: #123b6b;
 }
 
+/* Starlight paints secondary text with grays 1 to 3, which must be light on a
+ * dark page: Previous, Next, Edit page. */
+:root[data-theme='dark'] {
+  --sl-color-gray-1: var(--sd-ink);
+  --sl-color-gray-2: var(--sd-muted);
+  --sl-color-gray-3: var(--sd-muted-inverse);
+}
+
 @media (min-width: 70rem) {
   :root {
     --sl-nav-height: 6.65rem;
