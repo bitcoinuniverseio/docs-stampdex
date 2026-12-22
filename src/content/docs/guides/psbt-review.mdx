@@ -44,7 +44,7 @@ and the wallet screen must agree, and if they do not, the correct action is to r
 | Check | Why |
 | --- | --- |
 | The total amount leaving your wallet | It should equal the listing total plus your service fee plus the network fee |
-| The destination address | It should match the payment address on the review panel |
+| The destination address | It should match `temp2Address` on the order, read from `GET /api/v1/orders/ORDER_ID` |
 | The fee rate | You chose it. A rate you did not choose is a reason to stop |
 | Nothing else is being spent | A buy should not touch unrelated outputs |
 

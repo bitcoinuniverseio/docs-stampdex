@@ -3,7 +3,7 @@ title: 购买 SRC-20 代币指南
 description: 从选定价格、连接钱包、审查部分签名的比特币交易 (PSBT) 到完成支付的全流程。
 source:
   path: orders module, src20 marketplace service, buy panel
-  verified: "2026-09-01"
+  verified: "2026-12-22"
 contentType: reference
 audiences: [traders, collectors, developers]
 products: [src20]
@@ -50,12 +50,10 @@ important thing to understand about buying here.
    transaction and block match the token you researched.
 2. **Pick a listing.** The book shows real signed listings with amount, unit price in
    sats per token, and total. Unit price times amount always equals the total.
-3. **Review the trade.** Before your wallet opens, StampDEX shows the token, the
-   amount, the unit price, the total, the 服务费, the 网络费用 rate, and the
-   payment address. The same panel states that your BTC goes to a trade address
-   StampDEX controls and is released to the seller only when the tokens reach you. That
-   line is on the buy panel whether or not you use the review step, so quick trade does
-   not hide it.
+3. **核对交易。** 钱包打开之前，StampDEX 会显示数量、价格、合并为一行的全部费用
+   （包括服务费和网络费用），以及您需支付的总额，三者相加一致。您的 BTC 会进入由
+   StampDEX 控制的交易地址，只有代币到达您的地址后才会释放给卖家。连接钱包窗口的
+   **主网 · 私钥始终在你的钱包中** 一栏有同样的说明；付款步骤不会重复显示。
 4. **Sign in your wallet.** Your wallet displays the same transaction. Check it against
    the review panel. See
    [Review a 部分签名的比特币交易 (PSBT) before signing](/docs-stampdex/zh-cn/guides/psbt-review/). If the numbers

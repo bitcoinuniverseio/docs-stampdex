@@ -23,6 +23,17 @@ lastReviewedBy: docs-stampdex maintainers
 
 
 
+## 2026-12-22
+
+更简洁的 StampDEX 已在 [stampdex.fun](https://stampdex.fun) 上线。
+
+- 首页以代币、代币图像和实时价格为主。
+- 代币页将价格、图表、活动和交易面板放在同一屏。
+- 付款步骤列出价格、全部费用和您需支付的总额，三者始终相加一致。
+- Stamps、Names、Loans、Auctions、Atomic、Swap 和交易台使用同样简短的表单。
+- 数据源不可用时，页面用一行文字说明并提供重试，同时继续显示仍可用的内容。
+- 名称可以带或不带 `.btc` 打开。
+
 ## 2026-09-23
 
 StampDEX 现在只支持 Bitcoin Stamps 与 SRC-20。Counterparty 仅作为 stamps 所依赖的底层保留。

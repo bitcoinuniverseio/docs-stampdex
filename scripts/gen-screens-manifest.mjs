@@ -4,7 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
-const APP_COMMIT = '38bc2a0e1d7f76f805ca505d53b131ec03fc46f6';
+const APP_COMMIT = 'd3cacbcae3e1dee6f06163ac4500c6e43adc794f';
 const DOCS_COMMIT = execSync('git rev-parse --short=7 origin/develop').toString().trim();
 const CAPTURED_AT = '2026-09-02T18:40:00Z';
 
