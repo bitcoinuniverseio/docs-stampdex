@@ -3,7 +3,7 @@ title: Buy SRC-20
 description: Every step of buying an SRC-20 token on StampDEX, what to check before you sign, and what each thing that can go wrong actually means.
 source:
   path: orders module, src20 marketplace service, buy panel
-  verified: "2026-09-01"
+  verified: "2026-12-22"
 contentType: reference
 audiences: [traders, collectors, developers]
 products: [src20]
@@ -44,12 +44,11 @@ important thing to understand about buying here.
    transaction and block match the token you researched.
 2. **Pick a listing.** The book shows real signed listings with amount, unit price in
    sats per token, and total. Unit price times amount always equals the total.
-3. **Review the trade.** Before your wallet opens, StampDEX shows the token, the
-   amount, the unit price, the total, the service fee, the network fee rate, and the
-   payment address. The same panel states that your BTC goes to a trade address
-   StampDEX controls and is released to the seller only when the tokens reach you. That
-   line is on the buy panel whether or not you use the review step, so quick trade does
-   not hide it.
+3. **Review the trade.** Before your wallet opens, StampDEX shows the amount, the
+   price, all fees on one line, and what you pay. The three add up. Your BTC goes to a
+   trade address StampDEX controls and is released to the seller only when the tokens
+   reach you. The connect wallet window says so under
+   **Mainnet · your keys stay in your wallet**; the payment step does not repeat it.
 4. **Sign in your wallet.** Your wallet displays the same transaction. Check it against
    the review panel. See
    [Review a PSBT before signing](/docs-stampdex/guides/psbt-review/). If the numbers

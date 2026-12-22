@@ -3,7 +3,7 @@ title: 如何浏览市场行情
 description: 搜索代币、查看历史成交图表、筛选稀缺 Stamps 与分析订单簿深度。
 source:
   path: market aggregation, src20 hub map, market controller
-  verified: "2026-09-01"
+  verified: "2026-12-22"
 contentType: reference
 audiences: [traders, collectors, developers]
 products: [src20, stamps]
@@ -34,8 +34,8 @@ import ProductShot from '../../../../components/screens/ProductShot.astro';
 same view.
 <ProductShot
   id="market-desktop-light"
-  alt="浅色主题下的 StampDEX 市场看板：标题区显示实时代币数量、网络费用和 BTC 价格，以及精选 Stamps；下方是 SRC-20、Pools、Loans、Names、Auctions、Atomic 和 Swap 标签页，再往下是代币表。"
-  caption="市场看板。代币表位于标题区下方；表中的短横线表示没有数据源应答，而不是零。"
+  alt="浅色主题下的 StampDEX 首页：标题、钱包图标、实时数据和六张代币邮票，下方是 SRC-20、Pools、Loans、Names、Auctions、Atomic 和 Swap 标签页以及代币表。"
+  caption="浅色主题下的市场。每一行显示代币图像、价格、供应量和持有人数。"
 />
 
 
@@ -43,16 +43,14 @@ same view.
 
 | Column | What it is | When it is unknown |
 | --- | --- | --- |
-| Ticker | The short name | Never |
-| Deployment transaction | The transaction that created the token, in its own column beside the ticker | When no source reported a deployment. The ticker is never used in its place |
-| Floor | The lowest live listing price, in sats per token | When no source priced it. Not shown as 0 |
-| Volume | Traded value over the stated window | When no source answered |
+| Asset | The token artwork and ticker. Open the row to see its deployment transaction | Never |
+| Price | Sats per token, with dollars below. A live listing is marked Ask; anything else is a reference price | When no source priced it. Not shown as 0 |
+| Supply | The token's supply | When supply figures are missing |
 | Holders | Addresses holding a balance | When no source answered. A genuine 0 is shown as 0 |
-| Mint progress | Minted supply against max supply | When supply figures are missing |
-| Market cap | Price times supply, from the stated source | When no price exists, or when the computed cap exceeds the total supply of Bitcoin |
+| 24h change, 24h volume, market cap | Shown as extra columns only while a source reports them | The whole column is hidden rather than filled with dashes |
 
-That last rule is not hypothetical. A token declaring an absurd max supply once
-produced a market cap above 200 million BTC. StampDEX reports a cap larger than
+A market cap also has a sanity limit. A token declaring an absurd max supply once
+produced one above 200 million BTC. StampDEX reports a cap larger than
 21,000,000 BTC as unknown rather than repeating it.
 
 ## Every number names its source
@@ -72,15 +70,17 @@ and the field renders as unknown. See
 
 ## Totals name their coverage
 
-The board's volume total sums only the tokens a source could answer for, and the chip
-says how many that is. `0.037 BTC (3/106)` means three of the one hundred and six
-tokens on the board had a volume reading. It is not the volume of the whole board.
+A total sums only the tokens a source could answer for. Volume from three of one
+hundred and six tokens is not the volume of the whole market, so read it with the
+coverage the API returns beside it.
 
-Underneath the counts, the page says the same thing in words: how many tokens have a
-listing you can fill on StampDEX, and how many carry a price read from the index with
-no order behind it.
+To see only tokens with a listing you can fill now, choose **Buyable** above the table.
 
 ## Sorting and filtering
+
+**All**, **Buyable** and **Watchlist** sit above the table. The filter button beside
+them opens ranges for market cap, 24h volume, floor, holders, 24h change and listed
+count. Click a column heading to sort. The star on a row adds it to your watchlist.
 
 A token nobody has priced does not sort as though its price were zero, and a price
 range filter does not return it as a match. An unknown is excluded from a comparison

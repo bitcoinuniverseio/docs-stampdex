@@ -8,7 +8,7 @@
     {
       "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "7d551d2",
-      "capturedAt": "2026-12-18T22:56:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "current",
@@ -28,13 +28,13 @@
       "maxAgeDays": 30,
       "category": "markets",
       "mask": [],
-      "alt": "The StampDEX home in the dark theme: the headline \"Trade SRC-20 on Bitcoin\", Connect wallet and Mint a token buttons, the supported wallets, token count, network fee and BTC price, six featured stamps, and the three steps to a first trade.",
-      "caption": "The StampDEX home and market board. Browsing needs no wallet. The figures are live, so yours will differ."
+      "alt": "The StampDEX home in the dark theme: the headline Trade SRC-20 on Bitcoin, supported wallet logos, live token count, network fee and Bitcoin price, six tokens as stamps, then the market tabs and token table.",
+      "caption": "The home and the market in one page. Browsing needs no wallet. Figures are live, so yours will differ."
     },
     {
       "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "7d551d2",
-      "capturedAt": "2026-12-18T22:56:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "current",
@@ -54,13 +54,13 @@
       "maxAgeDays": 30,
       "category": "themes",
       "mask": [],
-      "alt": "The StampDEX home in the light theme, with the same headline, buttons, live figures and featured stamps.",
-      "caption": "The same home in the light theme. Theme is a preference, not a different venue."
+      "alt": "The StampDEX home in the light theme: headline, wallet logos, live figures and six token stamps above the SRC-20, Pools, Loans, Names, Auctions, Atomic and Swap tabs and the token table.",
+      "caption": "The market in the light theme. Each row shows the token artwork, price, supply and holders."
     },
     {
       "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "7d551d2",
-      "capturedAt": "2026-12-18T22:56:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "current",
@@ -80,13 +80,13 @@
       "maxAgeDays": 30,
       "category": "mobile",
       "mask": [],
-      "alt": "The StampDEX home on a phone in the dark theme: headline, Connect wallet and Mint a token buttons, featured stamps, live figures, the market tabs and the bottom navigation bar.",
+      "alt": "The StampDEX home on a phone in the dark theme: headline, Connect wallet button, live figures, market tabs and the bottom navigation bar.",
       "caption": "The home on a phone. Browsing needs no wallet and no account."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "historical",
@@ -105,22 +105,14 @@
       },
       "maxAgeDays": 30,
       "category": "trade",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 7,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "An SRC-20 token trading page for DOGE in the dark theme: what the token is, its reference price with its source, and the order book of signed listings.",
-      "caption": "A token page for DOGE. The deployment transaction in the URL names the token exactly; the order book shows signed listings with amount, unit price, and total."
+      "mask": [],
+      "alt": "The DOGE token page in the dark theme: token artwork, reference price, holders, listings and supply across the top, a price history chart, market activity, and a Buy or Sell panel on the right.",
+      "caption": "A token page. Price and facts on top, the chart and activity on the left, the trade on the right."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "historical",
@@ -139,22 +131,14 @@
       },
       "maxAgeDays": 30,
       "category": "themes",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 7,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "The DOGE token trading page in the light theme.",
-      "caption": "The token page in the light theme. The trade panel states where the BTC goes before the wallet opens."
+      "mask": [],
+      "alt": "The DOGE token page in the light theme, with the price chart, market activity and the Buy or Sell panel.",
+      "caption": "The token page in the light theme."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "historical",
@@ -173,22 +157,14 @@
       },
       "maxAgeDays": 30,
       "category": "mobile",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 9,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "The DOGE token page on a phone in the dark theme, with the trade panel and order book stacked vertically.",
-      "caption": "The token page on a phone. Review a trade with the same fields as on desktop."
+      "mask": [],
+      "alt": "The DOGE token page on a phone in the dark theme: artwork, reference price and key facts, then the price chart and the Buy or Sell panel stacked below.",
+      "caption": "The token page on a phone, with the same facts and the same trade panel."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "historical",
@@ -196,7 +172,7 @@
       "page": "guides/collect-stamps",
       "guideLink": "/docs-stampdex/guides/collect-stamps/",
       "productRoute": "/stamps",
-      "expectedHeading": "Stamps Collections",
+      "expectedHeading": "Stamps",
       "source": "production",
       "theme": "dark",
       "viewport": {
@@ -207,22 +183,14 @@
       },
       "maxAgeDays": 30,
       "category": "stamps",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 7,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "The StampDEX stamps gallery in the dark theme: a grid of Bitcoin Stamp collections with floor prices.",
-      "caption": "The stamps gallery. Collections are what you browse; the stamp detail names the transaction behind each piece."
+      "mask": [],
+      "alt": "The StampDEX Stamps page in the dark theme: tabs for Collections, Listings, Offers, Deals and Recursive, a search field, and a wall of stamp artwork with stamp numbers.",
+      "caption": "The Stamps page. While the stamp index reconnects, the page says so and shows the latest artwork instead of an empty screen."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
-      "capturedAt": "2026-09-02T18:40:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "historical",
@@ -241,22 +209,14 @@
       },
       "maxAgeDays": 30,
       "category": "desk",
-      "mask": [
-        {
-          "x": 0,
-          "y": 0,
-          "width": 100,
-          "height": 7,
-          "reason": "live-price"
-        }
-      ],
-      "alt": "The StampDEX trading desk in the light theme: chain and fee conditions, active SRC-20 markets, and stamp collections on one screen.",
-      "caption": "The desk: chain and fee conditions, active markets, and collections in one view."
+      "mask": [],
+      "alt": "The StampDEX trading desk in the light theme: the current Bitcoin block and fee rates, popular tokens with artwork and prices, and stamp collections.",
+      "caption": "The desk: Bitcoin now, popular tokens, and stamp collections in one view."
     },
     {
       "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "7d551d2",
-      "capturedAt": "2026-12-18T22:56:00Z",
+      "capturedAt": "2026-12-22T21:05:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "current",
@@ -264,7 +224,7 @@
       "page": "guides/portfolio",
       "guideLink": "/docs-stampdex/guides/portfolio/",
       "productRoute": "/portfolio",
-      "expectedHeading": "My Vault",
+      "expectedHeading": "Portfolio",
       "source": "production",
       "theme": "dark",
       "viewport": {
@@ -276,11 +236,11 @@
       "maxAgeDays": 30,
       "category": "portfolio",
       "mask": [],
-      "alt": "The StampDEX vault page in the dark theme with no wallet connected: the supported wallet logos, a Connect Wallet button, and a field to view any address.",
-      "caption": "The vault with no wallet connected. Connect one, or paste any address to view it read-only."
+      "alt": "The StampDEX portfolio in the dark theme with no wallet connected: five wallet logos, a Connect wallet button, a field to view any address, and a sample portfolio marked Sample.",
+      "caption": "The portfolio with no wallet connected. Connect one, or paste any address to view it read-only. The card on the right is a marked sample."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
       "capturedAt": "2026-09-02T18:40:00Z",
       "locale": "en",
@@ -310,7 +270,7 @@
       "caption": "The buy review, reproduced as a controlled recorded state with deterministic example numbers. Read the review panel in production before you sign; these numbers are not live."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
       "capturedAt": "2026-09-02T18:40:00Z",
       "locale": "en",
@@ -340,7 +300,7 @@
       "caption": "A failed order, reproduced as a controlled recorded state. Failed does not mean lost: escrow released nothing, and recovery returns each side its own value."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
       "capturedAt": "2026-09-02T18:40:00Z",
       "locale": "en",
@@ -370,7 +330,7 @@
       "caption": "Unknown is not zero, reproduced as a controlled recorded state. A dash means the venue has no number it can prove, and the sources are named per figure."
     },
     {
-      "appCommit": "38bc2a0e1d7f76f805ca505d53b131ec03fc46f6",
+      "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
       "docsCommit": "21b30ab",
       "capturedAt": "2026-09-02T18:40:00Z",
       "locale": "en",
