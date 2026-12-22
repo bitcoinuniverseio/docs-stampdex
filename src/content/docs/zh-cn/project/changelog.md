@@ -33,6 +33,9 @@ lastReviewedBy: docs-stampdex maintainers
 - Stamps、Names、Loans、Auctions、Atomic、Swap 和交易台使用同样简短的表单。
 - 数据源不可用时，页面用一行文字说明并提供重试，同时继续显示仍可用的内容。
 - 名称可以带或不带 `.btc` 打开。
+- 搜索可直接回答问题（例如“我的退款在哪里？”），也可用日常词语打开页面。
+- 付款步骤说明：代币到账前，您的 BTC 由 StampDEX 保管。
+- 暂无内容的 Loans、Auctions、Atomic、Launches、Pools 和 Swap 页面用三步图示说明用法。
 
 ## 2026-09-23
 
