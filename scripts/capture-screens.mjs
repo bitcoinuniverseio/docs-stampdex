@@ -237,16 +237,7 @@ for (const capture of captures) {
     const shot = {
       type: 'png',
       fullPage: false,
-      ...(capture.crop
-        ? {
-            clip: {
-              x: capture.crop.x,
-              y: capture.crop.y,
-              width: capture.crop.width,
-              height: capture.crop.height,
-            },
-          }
-        : {}),
+      // The master keeps the full page. make-responsive-screens applies the crop.
     };
     const buffer = await page.screenshot(shot);
     const file = join(OUT, `${capture.id}.png`);

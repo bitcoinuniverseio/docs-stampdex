@@ -28,6 +28,11 @@ A simpler StampDEX, live on [stampdex.fun](https://stampdex.fun).
 - When a data source is away, the page says so in one line, offers Try again, and keeps
   showing what is still available.
 - Names open with or without `.btc`.
+- Search answers questions such as "Where is my refund?" and opens pages by plain words
+  such as "borrow" or "airdrop".
+- The payment step says StampDEX holds your BTC until delivery.
+- Empty Loans, Auctions, Atomic, Launches, Pools, and Swap pages show how each one works
+  in three steps.
 
 ## 2026-09-23
 
