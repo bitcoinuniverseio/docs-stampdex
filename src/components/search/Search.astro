@@ -11,6 +11,8 @@ const pagefindTranslations = {
   ),
 };
 
+const home = Astro.url.pathname.includes('/zh-cn/') ? '/docs-stampdex/zh-cn/' : '/docs-stampdex/';
+
 const dataAttributes: Record<string, string> = {
   'data-translations': JSON.stringify(pagefindTranslations),
   'data-base': import.meta.env.BASE_URL.replace(/\/$/, ''),
@@ -58,11 +60,11 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       <!-- Quick filters -->
       <div class="sd-filter-bar">
         <span class="sd-filter-label">Filter:</span>
-        <button type="button" class="sd-filter-chip active" data-filter="all">All</button>
-        <button type="button" class="sd-filter-chip" data-filter="guide">Guides</button>
-        <button type="button" class="sd-filter-chip" data-filter="concept">Concepts</button>
-        <button type="button" class="sd-filter-chip" data-filter="api">API</button>
-        <button type="button" class="sd-filter-chip" data-filter="reference">Reference</button>
+        <button type="button" class="sd-filter-chip active" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" class="sd-filter-chip" aria-pressed="false" data-filter="guide">Guides</button>
+        <button type="button" class="sd-filter-chip" aria-pressed="false" data-filter="concept">Concepts</button>
+        <button type="button" class="sd-filter-chip" aria-pressed="false" data-filter="api">API</button>
+        <button type="button" class="sd-filter-chip" aria-pressed="false" data-filter="reference">Reference</button>
       </div>
 
       <!-- Quick aliases strip -->
@@ -97,7 +99,6 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
         <div class="sd-footer-hint">
           <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to navigate</span>
           <span><kbd>&crarr;</kbd> to select</span>
-          <span><kbd>Esc</kbd> to close</span>
         </div>
         <div class="sd-footer-telemetry">
           <label class="sd-telemetry-toggle" title="Help improve search relevance (anonymous)">
@@ -106,11 +107,9 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
           </label>
         </div>
         <div class="sd-footer-links">
-          <a href="/docs-stampdex/api/reference/">API Reference</a>
-          &middot;
-          <a href="/docs-stampdex/product-atlas/">Product Atlas</a>
-          &middot;
-          <a href="/docs-stampdex/agents/">Agent Access</a>
+          <a href={`${home}api/reference/`}>API Reference</a>
+          <a href={`${home}product-atlas/`}>Product Atlas</a>
+          <a href={`${home}agents/`}>Agent Access</a>
         </div>
       </div>
     </div>
@@ -328,6 +327,30 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
         }
       });
 
+      // Arrow keys move through the results, Enter opens one, Escape closes.
+      dialog.addEventListener('keydown', (e) => {
+        // While someone composes Chinese characters, these keys belong to the input method.
+        if (e.isComposing) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+        const inInput = document.activeElement === searchInput;
+        const links = [...dialog.querySelectorAll<HTMLAnchorElement>('#sdResultsContainer a')];
+        const at = links.indexOf(document.activeElement as HTMLAnchorElement);
+        if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (inInput || at !== -1)) {
+          e.preventDefault();
+          const next = at + (e.key === 'ArrowDown' ? 1 : -1);
+          if (next < 0) searchInput.focus();
+          else links[Math.min(next, links.length - 1)]?.focus();
+        } else if (e.key === 'Enter' && inInput) {
+          const alias = ALIASES[searchInput.value.trim().toLowerCase()];
+          if (alias) window.location.href = local(alias);
+          else links[0]?.click();
+        }
+      });
+
       // Search input listener
       searchInput.addEventListener('input', () => {
         const val = searchInput.value.trim();
@@ -345,8 +368,10 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       // Filter chips
       filterChips.forEach((chip) => {
         chip.addEventListener('click', () => {
-          filterChips.forEach((c) => c.classList.remove('active'));
-          chip.classList.add('active');
+          filterChips.forEach((c) => {
+            c.classList.toggle('active', c === chip);
+            c.setAttribute('aria-pressed', String(c === chip));
+          });
           this.activeFilter = chip.dataset.filter || 'all';
           this.handleSearch(searchInput.value.trim());
         });
@@ -603,8 +628,21 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     gap: 0.5rem;
     min-width: 0;
   }
-  .sd-search-input-wrap:focus-within {
+  /* The whole field shows focus, so the input inside does not draw a second box. */
+  .sd-search-input-wrap:has(.sd-search-input:focus-visible) {
     border-color: var(--sd-brand);
+    box-shadow: 0 0 0 1px var(--sd-brand);
+  }
+  :root[data-theme='dark'] .sd-search-input-wrap:has(.sd-search-input:focus-visible) {
+    border-color: var(--sd-brand-accent);
+    box-shadow: 0 0 0 1px var(--sd-brand-accent);
+  }
+  .sd-search-input-wrap .sd-search-input:focus-visible {
+    outline: none;
+  }
+  /* The clear button beside it has a full-size touch target. */
+  .sd-search-input::-webkit-search-cancel-button {
+    display: none;
   }
   .sd-search-input {
     flex: 1;
@@ -616,12 +654,19 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     min-width: 0;
   }
   .sd-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-inline-end: -0.5rem;
     background: none;
     border: none;
     color: var(--sd-muted);
     cursor: pointer;
     min-width: 2.75rem;
     min-height: 2.75rem;
+  }
+  .sd-search-clear.sl-hidden {
+    display: none;
   }
   .sd-search-close {
     background: none;
@@ -898,6 +943,16 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     border-radius: var(--sd-r-sm);
     padding: 0.1rem 0.3rem;
   }
+  .sd-telemetry-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .sd-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
   .sd-footer-links a {
     color: var(--sd-muted);
   }
@@ -909,7 +964,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     .sd-aliases-strip,
     .sd-footer-hint { display: none; }
     .sd-dialog-footer { flex-wrap: wrap; gap: 0.75rem; }
-    .sd-telemetry-toggle { display: inline-flex; align-items: center; min-height: 2.75rem; }
-    .sd-footer-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .sd-telemetry-toggle { min-height: 2.75rem; }
+    .sd-footer-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   }
 </style>
