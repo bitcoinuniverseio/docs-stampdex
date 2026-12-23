@@ -108,7 +108,7 @@ export default defineConfig({
             { label: 'What StampDEX is', slug: 'what-is-stampdex' },
             { label: 'What you can and cannot do', slug: 'capabilities' },
             { label: 'Learning paths', slug: 'tutorials/learning-paths' },
-            { label: 'Visual product atlas', link: '/product-atlas/' },
+            { label: 'Screenshots', link: '/product-atlas/' },
           ],
         },
         {

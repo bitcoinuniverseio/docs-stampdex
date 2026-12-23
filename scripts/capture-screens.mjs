@@ -6,10 +6,8 @@
 //                       pixel is taken the runner fetches the production
 //                       version endpoint and refuses to continue unless the
 //                       commit matches the one the manifest expects.
-//   controlled-fixture  deterministic local pages under scripts/fixtures.
-//                       Never presented as production capture: the fixture
-//                       page itself carries a visible banner, and the
-//                       manifest records the fixture id.
+//   controlled-fixture  the real interface with example numbers, captured by
+//                       scripts/capture-examples.mjs instead of this runner.
 //
 // Masters are written to assets/screens/<id>.png and committed. Run
 // `npm run make:responsive-screens` afterwards to produce the served
@@ -19,7 +17,6 @@
 //   node scripts/capture-screens.mjs                # every capture
 //   node scripts/capture-screens.mjs id1 id2 ...    # just these ids
 //   STAMPDEX_ORIGIN=https://stampdex.fun node scripts/capture-screens.mjs
-import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, existsSync, writeFile } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,11 +37,11 @@ const VERSION_URL =
   (ORIGIN === 'https://stampdex.fun'
     ? 'https://stamp.api.bitcoinuniverse.io/api/version'
     : `${ORIGIN.replace(/\/$/, '')}/api/version`);
-const FIXTURE_PORT = 4653;
 
+const production = manifest.captures.filter((c) => c.source === 'production');
 const captures = only.length
-  ? manifest.captures.filter((c) => only.includes(c.id))
-  : manifest.captures;
+  ? production.filter((c) => only.includes(c.id))
+  : production;
 
 if (captures.length === 0) {
   console.error('No matching captures in screenshots.manifest.json.');
@@ -52,31 +49,6 @@ if (captures.length === 0) {
 }
 
 mkdirSync(OUT, { recursive: true });
-
-// ------------------------------------------------------------ fixture server
-
-function startFixtureServer() {
-  return new Promise((done) => {
-    const server = createServer((req, res) => {
-      const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-      const name = path.replace(/^\//, '').replace(/\.html$/, '');
-      const file = join(ROOT, 'scripts', 'fixtures', `${name}.html`);
-      const cssFile = join(ROOT, 'scripts', 'fixtures', name);
-      if (path.endsWith('.css') && existsSync(cssFile)) {
-        res.writeHead(200, { 'content-type': 'text/css; charset=utf-8' });
-        res.end(readFileSync(cssFile));
-        return;
-      }
-      if (!existsSync(file)) {
-        res.writeHead(404).end('no such fixture');
-        return;
-      }
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      res.end(readFileSync(file));
-    });
-    server.listen(FIXTURE_PORT, () => done(server));
-  });
-}
 
 // ------------------------------------------------------------------- helpers
 
@@ -160,10 +132,6 @@ async function settle(page, capture) {
 
 // ---------------------------------------------------------------------- main
 
-const fixtureServer = captures.some((c) => c.source === 'controlled-fixture')
-  ? await startFixtureServer()
-  : null;
-
 const browser = await chromium.launch();
 const results = [];
 const failures = [];
@@ -207,17 +175,10 @@ for (const capture of captures) {
     }, capture.theme);
     const page = await context.newPage();
 
-    if (capture.source === 'production') {
-      await page.goto(ORIGIN + capture.productRoute, {
-        waitUntil: 'domcontentloaded',
-        timeout: 60000,
-      });
-    } else {
-      await page.goto(
-        `http://localhost:${FIXTURE_PORT}/${capture.fixtureId}.html`,
-        { waitUntil: 'networkidle', timeout: 15000 },
-      );
-    }
+    await page.goto(ORIGIN + capture.productRoute, {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000,
+    });
 
     await settle(page, capture);
 
@@ -231,6 +192,11 @@ for (const capture of captures) {
       .click({ timeout: 4000 })
       .catch(() => {});
     await page.waitForTimeout(400);
+
+    if (capture.open) {
+      await page.getByRole('button', { name: capture.open }).first().click();
+      await page.waitForTimeout(1500);
+    }
 
     await applyMasks(page, capture);
 
@@ -253,7 +219,6 @@ for (const capture of captures) {
 }
 
 await browser.close();
-if (fixtureServer) fixtureServer.close();
 
 if (failures.length) {
   console.error(`\n${failures.length} capture(s) failed.`);

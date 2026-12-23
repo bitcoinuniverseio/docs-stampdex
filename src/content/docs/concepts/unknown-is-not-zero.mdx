@@ -15,7 +15,7 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-import ProductShot from '../../../components/screens/ProductShot.astro';
+import UnknownZero from '../../../components/UnknownZero.astro';
 
 A missing number and a number that is zero mean opposite things. A token with no
 listings has **no floor**. A token that traded nothing yesterday has a volume of
@@ -25,11 +25,11 @@ StampDEX keeps them apart everywhere.
 
 ## How to read it on screen
 
-<ProductShot id="fixture-unknown-value" />
+<UnknownZero />
 
 | You see | It means |
 | --- | --- |
-| A double dash | No source answered. A screen reader announces it as Unknown |
+| `–` | No source answered. A screen reader announces it as Unknown |
 | `0` | A source answered, and the answer was zero |
 
 ## How to read it in the API

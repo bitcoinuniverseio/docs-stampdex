@@ -1,0 +1,21 @@
+{
+  "id": "00000000-0000-4000-8000-000000000001",
+  "tick": "STAMP",
+  "amount": "3000",
+  "totalPriceSats": "15000",
+  "status": "failed",
+  "executionSummary": {
+    "version": 2,
+    "orderId": "00000000-0000-4000-8000-000000000001",
+    "identity": { "tick": "STAMP", "protocol": "SRC-20", "network": "mainnet", "deployTx": null },
+    "status": "failed",
+    "currentStep": "operator-recovery",
+    "updatedAt": "2026-12-22T12:00:00.000Z",
+    "payment": { "txid": "0000000000000000000000000000000000000000000000000000000000000001", "state": "associated" },
+    "tokenTransfer": { "txid": null, "state": "not-observed" },
+    "delivery": { "txid": null, "state": "not-observed" },
+    "source": { "stale": true },
+    "fundsLocation": "held-for-operator",
+    "completionVerified": false
+  }
+}

@@ -1,7 +1,5 @@
 /* Product screenshots: frames, captions, evidence metadata, lightbox,
- * comparisons, and the Visual Product Atlas. The components that use these
- * styles ship in PR3; the styles live here from the start so the screenshot
- * system never grows into the content stylesheet.
+ * comparisons and the gallery.
  */
 
 .sd-shot {
@@ -13,11 +11,14 @@
   box-shadow: var(--sd-shadow-2);
 }
 
+.sd-shot :is(img, picture, button, figcaption) { margin: 0; }
+
 .sd-shot img {
   display: block;
   width: 100%;
   height: auto;
-  border-bottom: 1px solid var(--sd-rule);
+  border: 0;
+  border-radius: 0;
   background: var(--sd-code-bg);
 }
 
@@ -36,17 +37,6 @@
   opacity: 0.9;
   margin-top: 0.2rem;
   font-family: var(--sd-mono);
-}
-
-/* A controlled fixture recording is never presented as production capture. */
-.sd-shot[data-source='controlled-fixture'] figcaption {
-  border-top: 2px solid var(--sd-warn);
-}
-
-.sd-shot[data-source='controlled-fixture'] .sd-shot-meta::before {
-  content: 'Controlled recorded state. ';
-  font-weight: 700;
-  color: var(--sd-warn);
 }
 
 /* Zoom affordance: the whole image is a button that opens the lightbox when
@@ -110,43 +100,31 @@
 /* Atlas grid */
 .sd-atlas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: 1rem;
-  margin: 1.4rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+  margin: 1.6rem 0;
   padding: 0;
   list-style: none;
 }
-
-.sd-atlas li {
-  margin: 0;
+.sd-atlas li { margin: 0; }
+.sd-atlas li > * {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
   border: 1px solid var(--sd-rule);
   border-radius: var(--sd-r-md);
   background: var(--sd-panel);
-  overflow: hidden;
-  box-shadow: var(--sd-shadow-1);
+  color: var(--sd-ink);
+  text-decoration: none;
+  transition: border-color 0.16s, box-shadow 0.16s;
 }
-
-.sd-atlas img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-bottom: 1px solid var(--sd-rule);
-}
-
-.sd-atlas .sd-atlas-body {
-  padding: 0.6rem 0.75rem 0.7rem;
-}
-
-.sd-atlas h3 {
-  margin: 0 0 0.2rem;
-  font-size: 0.92rem;
-}
-
-.sd-atlas p {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--sd-muted);
-}
+.sd-atlas a:hover { border-color: var(--sd-brand); box-shadow: var(--sd-shadow-1); }
+.sd-atlas a:focus-visible { outline: 2px solid var(--sd-brand); outline-offset: 2px; }
+.sd-atlas-frame { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sd-panel-2); }
+.sd-atlas img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.sd-atlas-body { color: var(--sd-ink); padding: 0.8rem 1rem 0.95rem; font-size: 0.9rem; line-height: 1.45; }
+.sd-atlas small { display: block; margin-top: 0.15rem; font-size: 0.78rem; color: var(--sd-muted); }
 
 /* Comparison rows: before and after, or two related states. */
 .sd-compare {
