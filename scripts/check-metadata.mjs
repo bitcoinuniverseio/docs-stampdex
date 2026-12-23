@@ -81,6 +81,10 @@ for (const file of pages) {
   for (const match of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\balt(?=[\s=>])/.test(match[0])) note(file, 'an img has no alt attribute');
   }
+  // Bold marks that Markdown could not pair show up as asterisks.
+  const prose = html.replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>/g, '');
+  const stray = prose.match(/[^<>\n]{0,30}\*\*[^<>\n]{0,20}/);
+  if (stray) note(file, `shows unpaired bold marks: ${stray[0].trim()}`);
 }
 
 for (const required of ['llms.txt', 'robots.txt', 'sitemap.xml', 'sitemap-index.xml']) {

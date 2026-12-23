@@ -29,7 +29,7 @@ import CustodyLedger from '../../../../components/CustodyLedger.astro';
 
 SRC-20 交易由三笔比特币交易组成。卖方在挂单时签好自己的部分，代币仍留在卖方钱包中。买方向专为这一个挂单创建的地址支付准确的总额。这笔付款会把卖方的代币转入托管。代币在托管中得到确认后，StampDEX 发送最后一笔交易，把代币交付给买方，并向卖方付款。
 
-这种设计意味着，会有一段时间您的 BTC 已经离开您的钱包，但还没有到达卖方。连接钱包的窗口在 **Mainnet · your keys stay in your wallet**（主网 · 您的密钥留在您的钱包里）下方说明了这一点。付款步骤会在按钮旁再次提醒**：StampDEX holds your BTC until delivery.**（在交付之前，StampDEX 持有您的 BTC。）
+这种设计意味着，会有一段时间您的 BTC 已经离开您的钱包，但还没有到达卖方。连接钱包的窗口在 **Mainnet · your keys stay in your wallet**（主网 · 您的密钥留在您的钱包里）下方说明了这一点。付款步骤会在按钮旁再次提醒：**StampDEX holds your BTC until delivery**（在交付之前，StampDEX 持有您的 BTC。）
 
 <CustodyLedger variant="src20" />
 
@@ -61,7 +61,7 @@ Stamp 的出售通过 Counterparty 分发器进行。卖方开设一个装有该
 
 ## 让您安心的一句话
 
-如果一个 SRC-20 订单显示 **Awaiting transfer**（等待转账）、**Settling**（结算中）或 **Failed**（失败），您的 BTC 就在该挂单的托管中，卖方尚未收到付款**。Awaiting confirmation**（等待确认）表示把代币交付给您的交易已经在路上。您可以打开订单页面，复制地址和交易 ID，在任何区块浏览器中查看，不需要询问任何人。
+如果一个 SRC-20 订单显示 **Awaiting transfer**（等待转账）、**Settling**（结算中）或 **Failed**（失败），您的 BTC 就在该挂单的托管中，卖方尚未收到付款。**Awaiting confirmation**（等待确认）表示把代币交付给您的交易已经在路上。您可以打开订单页面，复制地址和交易 ID，在任何区块浏览器中查看，不需要询问任何人。
 
 失败表示付款已经确认，但未能及时核实预期的代币余额。订单会有意停在这里，而不是根据未经核实的余额放款。这种情况由运营人员处理。见[交易恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
