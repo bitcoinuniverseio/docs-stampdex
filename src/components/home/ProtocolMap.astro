@@ -1,85 +1,26 @@
 ---
+import { Image } from 'astro:assets';
 import registry from '../../data/registry.json';
-import { isZh } from '../locale';
+import { isZh, docsBase } from '../locale';
+import { homePicture } from './pictures';
 
-/**
- * Two protocol cards. What each protocol can do on StampDEX still comes from
- * the capability registry, so the homepage cannot drift from the platform
- * record; the registry action names are shown as plain verbs.
- */
-interface Props {
-  lang?: 'en' | 'zh-cn';
-}
-const { lang } = Astro.props;
-const zh = lang ? lang === 'zh-cn' : isZh(Astro.url);
-const prefix = zh ? '/docs-stampdex/zh-cn' : '/docs-stampdex';
-
-const verbs: Record<string, [string, string]> = {
-  discover: ['Browse', '浏览'],
-  list: ['List', '挂单'],
-  unlist: ['Cancel a listing', '撤单'],
-  buy: ['Buy', '购买'],
-  'cancel-offer': ['Cancel an offer', '取消报价'],
-  settle: ['Settle', '结算'],
+/** The two protocols, each shown by things that exist on it. Names come from the registry. */
+const zh = isZh(Astro.url);
+const copy: Record<string, { en: string; zh: string; href: string }> = {
+  stamps: { en: 'Artwork written into Bitcoin.', zh: '写入比特币的艺术品。', href: '/concepts/bitcoin-stamps/' },
+  src20: { en: 'Tokens built the same way.', zh: '以相同方式构建的代币。', href: '/concepts/src20/' },
 };
-
-const copy: Record<string, { en: string; zh: string }> = {
-  stamps: {
-    en: 'Artwork written into Bitcoin. Each stamp is one of a kind.',
-    zh: '写入比特币的艺术品，每枚 Stamp 独一无二。',
-  },
-  src20: {
-    en: 'Tokens built the same way. You hold an amount, not an item.',
-    zh: '以相同方式构建的代币，您持有的是数量而非单件。',
-  },
-};
-
-const protocols = Object.values(registry.protocols as Record<string, any>).map((entry) => ({
-  id: entry.id as string,
-  name: entry.displayName as string,
-  line: zh ? copy[entry.id]?.zh : copy[entry.id]?.en,
-  actions: (entry.surfaces.stampdex.actions as string[])
-    .filter((a) => verbs[a])
-    .map((a) => verbs[a][zh ? 1 : 0]),
-  href:
-    entry.id === 'stamps'
-      ? `${prefix}/concepts/bitcoin-stamps/`
-      : `${prefix}/concepts/src20/`,
-}));
+const protocols = Object.values(registry.protocols as Record<string, { id: string; displayName: string }>).filter(({ id }) => copy[id]);
 ---
 
 <ul class="sd-protocols">
   {
-    protocols.map((p) => (
+    protocols.map(({ id, displayName }) => (
       <li>
-        <a href={p.href} data-protocol={p.id}>
-          <span class="sd-protocol-art" aria-hidden="true">
-            {p.id === 'stamps' ? (
-              <svg viewBox="0 0 64 64" width="56" height="56">
-                <rect x="6" y="6" width="52" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 3" />
-                <rect x="16" y="16" width="10" height="10" fill="currentColor" />
-                <rect x="26" y="26" width="10" height="10" fill="currentColor" opacity=".6" />
-                <rect x="36" y="16" width="10" height="10" fill="currentColor" opacity=".35" />
-                <rect x="16" y="36" width="10" height="10" fill="currentColor" opacity=".35" />
-                <rect x="36" y="36" width="10" height="10" fill="currentColor" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 64 64" width="56" height="56">
-                <ellipse cx="32" cy="46" rx="20" ry="7" fill="none" stroke="currentColor" stroke-width="3" />
-                <ellipse cx="32" cy="34" rx="20" ry="7" fill="none" stroke="currentColor" stroke-width="3" opacity=".7" />
-                <ellipse cx="32" cy="22" rx="20" ry="7" fill="currentColor" opacity=".35" stroke="currentColor" stroke-width="3" />
-              </svg>
-            )}
-          </span>
-          <span class="sd-protocol-name">{p.name}</span>
-          <span class="sd-protocol-line">{p.line}</span>
-          <span class="sd-protocol-actions">
-            {p.actions.map((a) => (
-              <span class="sd-chip" data-side="none">
-                {a}
-              </span>
-            ))}
-          </span>
+        <a href={`${docsBase(zh)}${copy[id].href}`}>
+          <Image src={homePicture(id)} alt="" loading="lazy" />
+          <span class="sd-protocol-name">{displayName}</span>
+          <span class="sd-protocol-line">{copy[id][zh ? 'zh' : 'en']}</span>
         </a>
       </li>
     ))
@@ -89,9 +30,9 @@ const protocols = Object.values(registry.protocols as Record<string, any>).map((
 <style>
   .sd-protocols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 0.8rem;
-    margin: 1.2rem 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0 0;
     padding: 0;
     list-style: none;
   }
@@ -100,49 +41,45 @@ const protocols = Object.values(registry.protocols as Record<string, any>).map((
   }
   .sd-protocols a {
     display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas: 'art name' 'art line' 'acts acts';
-    column-gap: 0.9rem;
-    row-gap: 0.25rem;
     height: 100%;
+    overflow: hidden;
     border: 1px solid var(--sd-rule);
-    border-radius: var(--sd-r-md);
+    border-radius: var(--sd-r-lg);
     background: var(--sd-panel);
-    padding: 1rem;
+    padding-bottom: 1rem;
     text-decoration: none;
     box-shadow: var(--sd-shadow-1);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
   .sd-protocols a:hover {
-    border-color: var(--sd-rule-strong);
+    border-color: var(--sd-brand);
     box-shadow: var(--sd-shadow-2);
   }
   .sd-protocols a:focus-visible {
-    outline: 2px solid var(--sd-focus);
-    outline-offset: 2px;
+    outline: 3px solid var(--sd-focus);
+    outline-offset: 3px;
   }
-  .sd-protocol-art {
-    grid-area: art;
-    color: var(--sd-brand-text);
-    display: flex;
-    align-items: center;
+  .sd-protocols img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4.4;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--sd-rule);
   }
   .sd-protocol-name {
-    grid-area: name;
-    font-weight: 660;
-    font-size: 1.05rem;
+    padding: 0.9rem 1rem 0;
     color: var(--sd-ink);
-    align-self: end;
+    font-family: var(--sd-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
   .sd-protocol-line {
-    grid-area: line;
-    font-size: 0.88rem;
+    padding: 0 1rem;
     color: var(--sd-muted);
-  }
-  .sd-protocol-actions {
-    grid-area: acts;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-top: 0.6rem;
+    font-size: 0.95rem;
   }
 </style>

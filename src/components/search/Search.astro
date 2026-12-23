@@ -169,7 +169,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     {
       keywords: ['custody', 'holds funds', 'escrow', 'hold money', 'seller funds', 'buyer funds'],
       question: 'Who holds funds during a StampDEX trade?',
-      answer: 'StampDEX is non-custodial for user Bitcoin and assets prior to listing. During an active SRC-20 listing, seller tokens reside in dedicated single-trade escrow keys controlled by venue policy until match or cancel. Buyer BTC is sent directly in settlement PSBT and never pools in a shared wallet.',
+      answer: 'For an SRC-20 trade, StampDEX does. The seller\u2019s tokens and your BTC sit in an escrow address that StampDEX controls until the tokens reach you. For a stamp purchase, nobody does: you pay the seller\u2019s dispenser directly.',
       citations: [
         { label: 'Concepts: Custody', url: '/docs-stampdex/concepts/custody/', release: 'v1.0.0' },
         { label: 'Order Lifecycle', url: '/docs-stampdex/concepts/order-lifecycle/', release: 'v1.0.0' }

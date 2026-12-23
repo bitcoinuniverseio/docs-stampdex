@@ -1,6 +1,6 @@
 ---
 title: 安全守则与操作规范
-description: StampDEX 安全最佳实践：私钥防护、签名审查与非托管安全须知。
+description: StampDEX 安全最佳实践：私钥防护、签名审查与资金保管须知。
 source:
   path: legal/custodyClaims, escrow key handling, terms of service copy
   verified: "2026-09-01"

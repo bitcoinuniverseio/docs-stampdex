@@ -1,6 +1,6 @@
 ---
 title: 什么是 StampDEX
-description: 面向比特币 Stamps 与 SRC-20 资产的专业交易平台，提供非托管订单撮合与原子结算。
+description: 面向比特币 Stamps 与 SRC-20 资产的交易平台：能做什么，不能做什么，以及为什么不自称非托管。
 sidebar:
   order: 2
 source:

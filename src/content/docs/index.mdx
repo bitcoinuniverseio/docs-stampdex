@@ -7,12 +7,13 @@ source:
   verified: "2026-09-02"
 template: splash
 hero:
-  tagline: Trade Bitcoin Stamps and SRC-20. See where your funds sit at every step.
+  title: Trade on Bitcoin. See where your funds are.
+  tagline: Guides for Bitcoin Stamps and SRC-20. Browse without a wallet.
   actions:
-    - text: Start using StampDEX
+    - text: Start here
       link: /docs-stampdex/start-here/
       icon: right-arrow
-    - text: Understand custody
+    - text: Where funds sit
       link: /docs-stampdex/concepts/custody/
       variant: secondary
     - text: Explore the API
@@ -30,48 +31,21 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-import ProductShot from '../../components/screens/ProductShot.astro';
 import TaskLauncher from '../../components/home/TaskLauncher.astro';
 import ProtocolMap from '../../components/home/ProtocolMap.astro';
 import CustodySummary from '../../components/home/CustodySummary.astro';
 import QuickstartTeaser from '../../components/home/QuickstartTeaser.astro';
 import LatestChanges from '../../components/home/LatestChanges.astro';
 
-<div class="sd-home-lede">
-
-Browse [stampdex.fun](https://stampdex.fun) without a wallet: **Bitcoin Stamps** are
-artwork written into Bitcoin, **SRC-20** are tokens built the same way. Connect a
-wallet only to trade. Each page says where your money is while a trade settles and
-what the venue cannot do.
-
-</div>
-
-## The venue
-
-<div class="sd-venue">
-  <div class="sd-venue-main">
-
-<ProductShot id="market-desktop-dark" />
-
-<ProductShot id="vault-desktop-dark" />
-
-  </div>
-  <div class="sd-venue-phone">
-
-<ProductShot id="market-mobile-dark" />
-
-  </div>
-</div>
-
 ## What do you want to do
 
 <TaskLauncher />
 
-## The two protocols
+## Two protocols
 
 <ProtocolMap />
 
-## Where your funds are, in one screen
+## Where your funds are
 
 <CustodySummary />
 
@@ -79,15 +53,10 @@ what the venue cannot do.
 
 <QuickstartTeaser />
 
-## What changed recently
+## Latest change
 
 <LatestChanges />
 
 <p class="sd-footnote">
 Security reports go to `legal@bitcoinuniverse.io`, never a public issue. See [Safety](/docs-stampdex/safety/), the [Changelog](/docs-stampdex/project/changelog/), or the [source](https://github.com/bitcoinuniverseio/docs-stampdex).
-</p>
-
-<p class="sd-footnote">
-Nothing on this site is financial advice. StampDEX shows identity and market facts and
-builds transactions. What you buy, and at what price, is your decision.
 </p>

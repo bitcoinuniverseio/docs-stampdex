@@ -6,7 +6,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-const SITE = 'https://bitcoinuniverseio.github.io/docs-stampdex';
+const SITE = 'https://docs.stampdex.fun/docs-stampdex';
 
 export const GET: APIRoute = async () => {
   const docs = await getCollection('docs');

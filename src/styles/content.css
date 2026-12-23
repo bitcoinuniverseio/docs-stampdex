@@ -21,6 +21,19 @@ main {
   container-type: inline-size;
 }
 
+h1,
+.sl-markdown-content :is(h2, h3) {
+  font-family: var(--sd-display);
+}
+
+h1 {
+  letter-spacing: -0.03em;
+}
+
+kbd {
+  font-family: var(--sd-mono);
+}
+
 /* ------------------------------------------------------------- headings */
 
 .sl-markdown-content {
@@ -28,9 +41,9 @@ main {
 }
 
 .sl-markdown-content :is(h1, h2, h3, h4) {
-  font-weight: 680;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -41,6 +54,13 @@ main {
   margin-top: 2.2rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--sd-rule);
+}
+
+/* The page title already draws a line above the first section. */
+.sl-markdown-content > :is(.sl-heading-wrapper.level-h2, h2):first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .sl-markdown-content h2 {

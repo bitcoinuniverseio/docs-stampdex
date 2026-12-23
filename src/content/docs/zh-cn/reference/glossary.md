@@ -1,6 +1,6 @@
 ---
 title: 核心术语与双语词汇表
-description: 比特币、Stamps、SRC-20 与非托管交易相关的标准专业词汇对照表。
+description: 比特币、Stamps、SRC-20 与交易托管相关的标准专业词汇对照表。
 source:
   path: product vocabulary across the marketplace and stamps modules
   verified: "2026-09-01"

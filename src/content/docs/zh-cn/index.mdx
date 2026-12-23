@@ -7,7 +7,8 @@ source:
   verified: "2026-09-02"
 template: splash
 hero:
-  tagline: 交易比特币 Stamps 和 SRC-20。随时查看资金在每一步的位置。
+  title: 在比特币上<wbr>交易，<wbr>随时知道<wbr>资金在哪里。
+  tagline: Bitcoin Stamps 与 SRC-20 指南。无需钱包即可浏览。
   actions:
     - text: 开始使用 StampDEX
       link: /docs-stampdex/zh-cn/start-here/
@@ -30,60 +31,32 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-import ProductShot from '../../../components/screens/ProductShot.astro';
 import TaskLauncher from '../../../components/home/TaskLauncher.astro';
 import ProtocolMap from '../../../components/home/ProtocolMap.astro';
 import CustodySummary from '../../../components/home/CustodySummary.astro';
 import QuickstartTeaser from '../../../components/home/QuickstartTeaser.astro';
 import LatestChanges from '../../../components/home/LatestChanges.astro';
 
-<div class="sd-home-lede">
-
-无需钱包即可浏览 [stampdex.fun](https://stampdex.fun)：**比特币 Stamps** 是写入比特币的艺术品，**SRC-20** 是以相同方式构建的代币。仅在交易时连接钱包。每一页都会说明交易结算期间资金所在位置，以及平台不能做什么。
-
-</div>
-
-## 平台界面实况
-
-<div class="sd-venue">
-  <div class="sd-venue-main">
-
-<ProductShot id="market-desktop-dark" alt="StampDEX 首页与市场面板，深色桌面版" caption="StampDEX 首页与市场面板。浏览无需钱包。数据为实时数据，您看到的数字会不同。" />
-
-<ProductShot id="vault-desktop-dark" alt="未连接钱包时的资产页面，深色桌面版" caption="未连接钱包时的资产页面。连接钱包，或粘贴任意地址以只读方式查看。右侧卡片是标明的示例。" />
-
-  </div>
-  <div class="sd-venue-phone">
-
-<ProductShot id="market-mobile-dark" alt="手机上的 StampDEX 首页，深色" caption="手机上的首页。浏览无需钱包，也无需账户。" />
-
-  </div>
-</div>
-
-## 核心操作快速导航
+## 您想做什么
 
 <TaskLauncher />
 
-## 协议底层架构
+## 两种协议
 
-<ProtocolMap lang="zh-cn" />
+<ProtocolMap />
 
-## 资金全生命周期状态一览
+## 资金在哪里
 
 <CustodySummary />
 
-## 开发者接入中心
+## 开发者
 
 <QuickstartTeaser />
 
-## 最近更新记录
+## 最近更新
 
 <LatestChanges />
 
 <p class="sd-footnote">
 安全问题请发送至 `legal@bitcoinuniverse.io`，切勿公开发布。另见 [安全守则](/docs-stampdex/zh-cn/safety/)、[变更日志](/docs-stampdex/zh-cn/project/changelog/) 与 [源码](https://github.com/bitcoinuniverseio/docs-stampdex)。
-</p>
-
-<p class="sd-footnote">
-本网站中的任何内容均不构成财务或投资建议。StampDEX 仅展示资产身份、市场事实并构建交易。您购买的具体资产及其价格完全由您自行决定。
 </p>

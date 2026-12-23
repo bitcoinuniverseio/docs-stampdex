@@ -65,10 +65,16 @@
   inset: 0;
   z-index: 100;
   background: rgba(7, 9, 13, 0.92);
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
+}
+
+/* Shown only while open. Displayed when closed, its button stayed in the
+ * keyboard order of every page. */
+.sd-lightbox[open] {
+  display: flex;
 }
 
 .sd-lightbox img {

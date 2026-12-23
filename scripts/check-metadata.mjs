@@ -79,7 +79,7 @@ for (const file of pages) {
   }
 
   for (const match of html.matchAll(/<img\b[^>]*>/g)) {
-    if (!/\balt="/.test(match[0])) note(file, 'an img has no alt attribute');
+    if (!/\balt(?=[\s=>])/.test(match[0])) note(file, 'an img has no alt attribute');
   }
 }
 
