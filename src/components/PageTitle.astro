@@ -16,9 +16,9 @@ const editUrl = `https://github.com/bitcoinuniverseio/docs-stampdex/edit/main/${
 
 <Default><slot /></Default>
 
-<TrustStrip source={source} pageId={id} editUrl={editUrl} />
-
-<PageActions />
+<TrustStrip source={source} pageId={id} editUrl={editUrl}>
+  <PageActions />
+</TrustStrip>
 
 <ScreenshotLightbox />
 

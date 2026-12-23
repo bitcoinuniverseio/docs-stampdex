@@ -19,11 +19,8 @@ lastReviewedBy: docs-stampdex maintainers
 本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/cancel-a-listing/)
 :::
 
-
-
 **For:** a seller with a live listing.
 **Goal:** the listing off the book, tokens back under your sole control.
-**Chain and network:** Bitcoin mainnet. **Version:** continuous.
 
 **Safety:** cancelling requires your signature. Nobody else can cancel your listing,
 and StampDEX cannot cancel it for you without one.

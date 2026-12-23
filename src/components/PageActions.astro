@@ -52,8 +52,8 @@ const text = zh
     flex-wrap: wrap;
     align-items: center;
     gap: 0.3rem 0.9rem;
-    margin: 0 0 1rem;
-    font-size: 0.78rem;
+    margin: 0;
+    font-size: inherit;
   }
   a {
     color: var(--sd-info);
@@ -63,8 +63,9 @@ const text = zh
     background: none;
     color: var(--sd-muted);
     border-radius: var(--sd-r-sm);
-    font-size: 0.74rem;
-    padding: 0.16rem 0.55rem;
+    font-size: inherit;
+    min-height: 36px;
+    padding: 0 0.8rem;
     cursor: pointer;
   }
   button:hover {

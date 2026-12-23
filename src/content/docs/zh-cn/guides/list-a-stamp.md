@@ -19,12 +19,9 @@ lastReviewedBy: docs-stampdex maintainers
 本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/list-a-stamp/)
 :::
 
-
-
 **For:** a stamp owner with a supported wallet.
 **Goal:** an open dispenser holding your stamp at a price you set, or that dispenser
 closed again.
-**Chain and network:** Bitcoin mainnet. **Version:** continuous.
 
 **Safety:** opening a dispenser escrows the stamp under Counterparty at your own
 address. StampDEX never holds it. Closing does not return it instantly, because

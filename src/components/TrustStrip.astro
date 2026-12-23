@@ -3,9 +3,9 @@ import { isZh } from './locale';
 
 /**
  * The page trust strip: a visible, compact record of where this page's facts
- * come from and how fresh they are, rendered under the page title. The
- * primary status facts stay visible, while the secondary source record is
- * available without adding permanent vertical weight to every page.
+ * come from and how fresh they are, rendered under the page title. The state
+ * and the date stay visible on one line. Everything else, page actions
+ * included, opens from it, so the guide itself starts at the top.
  *
  * State derivation is deterministic:
  *   no source record          -> Unknown
@@ -38,16 +38,12 @@ const zh = isZh(Astro.url);
 const L = zh
   ? {
       section: '页面来源与核验',
-      state: '状态',
       lifecycle: '阶段',
       applies: '适用版本',
-      verified: '最近核验',
       chain: '链',
-      more: '来源与审核',
       owning: '来源',
       repo: '仓库',
       window: '审核周期',
-      page: '本页',
       edit: '在 GitHub 上编辑',
       platform: 'Bitcoin Universe 平台',
       days: (n: number) => `${n} 天`,
@@ -124,43 +120,37 @@ const verified = source?.verified ?? 'unknown';
 
 {
   hasSource && (
-    <section class="sd-trust" aria-label={T('section', 'Page source and verification')}>
-      <dl class="sd-trust-item">
-        <dt>{T('state', 'State')}</dt>
-        <dd>
-          <span class="sd-trust-state" data-state={state.key}>
-            {stateLabel}
-          </span>
-        </dd>
-      </dl>
-      <dl class="sd-trust-item">
-        <dt>{T('lifecycle', 'Lifecycle')}</dt>
-        <dd>{lifecycle}</dd>
-      </dl>
-      <dl class="sd-trust-item">
-        <dt>{T('applies', 'Applies to')}</dt>
-        <dd class="sd-trust-release">{release}</dd>
-      </dl>
-      <dl class="sd-trust-item">
-        <dt>{T('verified', 'Last verified')}</dt>
-        <dd class="sd-num">{verified}</dd>
-      </dl>
-      <dl class="sd-trust-item">
-        <dt>{T('chain', 'Chain')}</dt>
-        <dd>
-          {chainNetwork}
-        </dd>
-      </dl>
-      <details class="sd-trust-details">
-        <summary>{T('more', 'Source and review')}</summary>
+    <details class="sd-trust">
+      <summary aria-label={`${T('section', 'Page source and verification')}: ${stateLabel}, ${verified}`}>
+        <span class="sd-trust-state" data-state={state.key}>
+          {stateLabel}
+        </span>
+        <time class="sd-num" datetime={verified}>{verified}</time>
+        <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4.5 6 7.5 9 4.5" />
+        </svg>
+      </summary>
+      <div class="sd-trust-body">
         <dl>
           <div>
-            <dt>{T('owning', 'Owning source')}</dt>
-            <dd>{owning}</dd>
+            <dt>{T('lifecycle', 'Lifecycle')}</dt>
+            <dd>{lifecycle}</dd>
+          </div>
+          <div>
+            <dt>{T('applies', 'Applies to')}</dt>
+            <dd>{release}</dd>
+          </div>
+          <div>
+            <dt>{T('chain', 'Chain')}</dt>
+            <dd>{chainNetwork}</dd>
           </div>
           <div>
             <dt>{T('window', 'Review window')}</dt>
             <dd>{windowLabel}</dd>
+          </div>
+          <div>
+            <dt>{T('owning', 'Source')}</dt>
+            <dd>{owning}</dd>
           </div>
           {source?.path && source?.repo && (
             <div>
@@ -168,141 +158,88 @@ const verified = source?.verified ?? 'unknown';
               <dd>{source.repo}</dd>
             </div>
           )}
-          {editUrl && (
-            <div>
-              <dt>{T('page', 'This page')}</dt>
-              <dd>
-                <a href={editUrl}>{T('edit', 'Edit on GitHub')}</a> &middot;{' '}
-                <a href="https://docs.bitcoinuniverse.io/products/stampdex/">
-                  {T('platform', 'Bitcoin Universe platform')}
-                </a>
-              </dd>
-            </div>
-          )}
         </dl>
-      </details>
-    </section>
+        <div class="sd-trust-links">
+          {editUrl && <a href={editUrl}>{T('edit', 'Edit on GitHub')}</a>}
+          <a href="https://docs.bitcoinuniverse.io/products/stampdex/">
+            {T('platform', 'Bitcoin Universe platform')}
+          </a>
+          <slot />
+        </div>
+      </div>
+    </details>
   )
 }
 
 <style>
   .sd-trust {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0;
     margin: 0.35rem 0 1rem;
-    padding: 0;
+    font-size: 0.8rem;
+    color: var(--sd-muted);
+  }
+  .sd-trust summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .sd-trust summary::-webkit-details-marker {
+    display: none;
+  }
+  .sd-trust summary svg {
+    transition: transform 0.15s ease;
+  }
+  .sd-trust[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .sd-trust-body {
+    padding: 0.9rem 1rem;
     border: 1px solid var(--sd-rule);
     border-radius: var(--sd-r-md);
     background: var(--sd-panel-2);
-    overflow: hidden;
-    font-size: 0.74rem;
   }
-  .sd-trust-item {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin: 0;
-    padding: 0.42rem 0.65rem;
-    min-width: 0;
-    max-width: 100%;
-  }
-  .sd-trust-item:nth-child(3) {
-    flex: 1 1 18rem;
-  }
-  .sd-trust-item + .sd-trust-item {
-    border-inline-start: 1px solid var(--sd-rule);
-  }
-  .sd-trust-item dt {
-    margin: 0;
-    flex: none;
-    font-size: 0.58rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 660;
-    color: var(--sd-muted);
-  }
-  .sd-trust-item dd {
-    margin: 0;
-    min-width: 0;
-    font-weight: 580;
-    color: var(--sd-ink);
-    overflow-wrap: anywhere;
-  }
-  .sd-trust-details {
-    position: relative;
-    min-width: 0;
-    padding: 0.42rem 0.65rem;
-    border-inline-start: 1px solid var(--sd-rule);
-    color: var(--sd-muted);
-  }
-  .sd-trust-details summary {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-    cursor: pointer;
-    list-style: none;
-    font-size: 0.58rem;
-    font-weight: 660;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .sd-trust-details summary::-webkit-details-marker {
-    display: none;
-  }
-  .sd-trust-details summary::after {
-    content: '+';
-    font-size: 0.85rem;
-    line-height: 1;
-  }
-  .sd-trust-details[open] {
-    flex-basis: 100%;
-  }
-  .sd-trust-details[open] summary::after {
-    content: '−';
-  }
-  .sd-trust-details dl {
+  .sd-trust dl {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content;
-    gap: 0.25rem 1rem;
-    margin: 0.45rem 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin: 0;
   }
-  .sd-trust-details dl > div {
-    display: flex;
-    align-items: baseline;
-    gap: 0.35rem;
+  .sd-trust dl > div {
     min-width: 0;
   }
-  .sd-trust-details dt {
-    flex: none;
-    font-size: 0.58rem;
-    font-weight: 660;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .sd-trust dt {
+    color: var(--sd-muted);
+    font-weight: 500;
   }
-  .sd-trust-details dd {
-    min-width: 0;
+  .sd-trust dd {
     margin: 0;
     color: var(--sd-ink);
     font-weight: 580;
     overflow-wrap: anywhere;
   }
-  dd.sd-num {
-    font-family: var(--sd-mono);
-    font-size: 0.7rem;
+  .sd-trust-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.1rem;
+    margin-top: 0.9rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--sd-rule);
   }
-  .sd-trust-release {
-    font-family: var(--sd-mono);
-    font-size: 0.7rem;
+  .sd-trust-links a {
+    color: var(--sd-info);
+  }
+  .sd-num {
+    font-variant-numeric: tabular-nums;
   }
   .sd-trust-state {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    font-family: var(--sd-mono);
-    font-size: 0.68rem;
-    font-weight: 660;
-    letter-spacing: 0.02em;
+    font-size: 0.75rem;
+    font-weight: 600;
     padding: 0.06rem 0.45rem;
     border-radius: 999px;
     border: 1px solid currentColor;
@@ -335,12 +272,9 @@ const verified = source?.verified ?? 'unknown';
     color: var(--sd-muted);
     background: var(--sd-inset);
   }
-  @media (max-width: 50rem) {
-    .sd-trust-item:nth-child(3) {
-      flex-basis: 100%;
-    }
-    .sd-trust-details[open] dl {
-      grid-template-columns: 1fr;
+  @media (prefers-reduced-motion: reduce) {
+    .sd-trust summary svg {
+      transition: none;
     }
   }
 </style>
