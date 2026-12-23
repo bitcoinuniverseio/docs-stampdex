@@ -20,7 +20,7 @@ Base path: `/api/v1/orders`.
 Read routes are open. Write routes build transactions your wallet must sign; nothing
 moves without your signature.
 
-**Local candidate, 6 September 2026. NO-GO. Not deployed.** These source changes have no real-wallet, native-network or browser acceptance witness. Earlier captures do not verify this candidate.
+No recorded test with a real wallet covers this page yet.
 
 ## Candidate execution response
 

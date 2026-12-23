@@ -43,7 +43,7 @@ const EXAMPLE = {
   input: '24,546 sats',
   seller: '12,000 sats',
   fee: '500 sats',
-  buyer: '546 sats (carrier output)',
+  buyer: '546 sats',
   change: '1,500 sats',
 };
 ---
@@ -67,7 +67,7 @@ const EXAMPLE = {
         <h4>{part.name}</h4>
         <p>{part.body}</p>
         <p class="sd-tx-value">
-          Fixture value:{' '}
+          Example:{' '}
           {EXAMPLE[part.id === 'in' ? 'input' : part.id.replace('out-', '') as keyof typeof EXAMPLE]}
         </p>
       </article>
@@ -80,7 +80,7 @@ const EXAMPLE = {
         <tr>
           <th scope="col">Part</th>
           <th scope="col">Side of the trade</th>
-          <th scope="col">Fixture value</th>
+          <th scope="col">Example</th>
         </tr>
       </thead>
       <tbody>
@@ -94,10 +94,7 @@ const EXAMPLE = {
   </div>
 
   <p class="sd-footnote">
-    A controlled example for orientation, not a live or signable transaction.
-    What the review panel shows before your wallet opens is the real
-    transaction; compare it against{' '}
-    <a href="/docs-stampdex/guides/psbt-review/">the checklist</a>.
+    Example numbers. Your wallet shows the real ones before you sign.
   </p>
 </section>
 

@@ -32,7 +32,7 @@
     "check:overflow": "node scripts/check-overflow.mjs",
     "check:responsive-shell": "node scripts/check-responsive-shell.mjs",
     "capture:screens": "node scripts/capture-screens.mjs",
-    "gen:screens-manifest": "node scripts/gen-screens-manifest.mjs",
+    "capture:examples": "node scripts/capture-examples.mjs",
     "make:responsive-screens": "node scripts/make-responsive-screens.mjs",
     "check:screens": "node scripts/check-screens.mjs",
     "check:visual": "playwright test --config playwright.config.mjs",

@@ -32,7 +32,7 @@ see your own holdings.
 
 ## Supported wallets
 
-<ProductShot id="fixture-wallet-connect" />
+<ProductShot id="wallet-connect" />
 
 | Wallet | Where to get it |
 | --- | --- |
@@ -47,16 +47,10 @@ wallet to sign when you act. It never sees your keys.
 
 ## What each wallet can do here
 
-**Local candidate, 6 September 2026. NO-GO. Not deployed.** These source changes have no real-wallet, native-network or browser acceptance witness. Earlier captures do not verify this candidate.
-
 <WalletExplorer />
 
-**Yes** requires a retained journey for the exact wallet version, action,
-network and source revision. **Not tested** means the adapter offers the
-action but no accepted journey witness proves it. Old `works` declarations
-alone do not establish a pass. **No** means this adapter does not offer the
-action. Provider signing does not establish native display, protected inputs,
-native protocol execution, or a delivered asset.
+<details>
+<summary>The same list as text</summary>
 
 | Action | Universe Wallet | UniSat | Leather | Xverse | OKX Wallet |
 | --- | --- | --- | --- | --- | --- |
@@ -97,7 +91,10 @@ native protocol execution, or a delivered asset.
 | Repay a Stamp loan | Not tested | Not tested | Not tested | Not tested | Not tested |
 | Claim defaulted loan collateral | Not tested | Not tested | Not tested | Not tested | Not tested |
 
-## Native display, input protection and provider signing
+</details>
+
+<details>
+<summary>What each wallet shows and protects</summary>
 
 Each dimension keeps its own source date and evidence status in the matrix.
 `adapter` means a source path exists, with source date 2026-09-06 and
@@ -126,9 +123,11 @@ StampDEX must classify selected inputs through its first-party safety service
 before signing. Unknown classification cannot count as ordinary spendable BTC.
 Each wallet variant in the release registry remains a separate release obligation.
 
+</details>
+
 ## Per-wallet caveats
 
-**Leather** mixes Bitcoin and Stacks entries when it reports addresses. StampDEX filters
+**Leather** stopped showing Stamps and SRC-20 on 18 April 2026, but still signs. It mixes Bitcoin and Stacks entries when it reports addresses. StampDEX filters
 out the Stacks entry and uses the payment address, never an ordinals address. Its
 signing returns a signed but unfinalized transaction, which is the shape a listing
 needs. It does not report account changes, so switching accounts inside Leather is not

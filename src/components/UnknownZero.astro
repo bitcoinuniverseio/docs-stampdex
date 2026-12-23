@@ -1,0 +1,38 @@
+---
+import { isZh } from './locale';
+/** The same figure in its two honest forms: nobody answered, or the answer was zero. */
+const zh = isZh(Astro.url);
+const cards = zh
+  ? [
+      { value: '–', title: '未知', note: '没有数据源给出答案', known: false },
+      { value: '0', title: '零', note: '数据源的答案就是零', known: true },
+    ]
+  : [
+      { value: '–', title: 'Unknown', note: 'No source answered', known: false },
+      { value: '0', title: 'Zero', note: 'A source answered zero', known: true },
+    ];
+---
+
+<div class="sd-uz not-content">
+  {cards.map((c) => (
+    <div class:list={['sd-uz-card', c.known && 'is-known']}>
+      <p class="sd-uz-label">{zh ? '24 小时成交量' : '24h volume'}</p>
+      <p class="sd-uz-value">{c.value}<small>BTC</small></p>
+      <p class="sd-uz-note"><strong>{c.title}</strong>{c.note}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .sd-uz { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin: 1.6rem 0; }
+  .sd-uz p { margin: 0; }
+  .sd-uz-card { padding: 1.15rem 1.25rem; border: 1px dashed var(--sd-rule); border-radius: var(--sd-r-md); background: var(--sd-panel); }
+  .sd-uz-card.is-known { border-style: solid; box-shadow: var(--sd-shadow-1); }
+  .sd-uz-label { font-size: 0.8rem; color: var(--sd-muted); }
+  .sd-uz-value { margin-block: 0.2rem 0.9rem !important; font-size: 2.4rem; font-weight: 720; line-height: 1.15; color: var(--sd-muted); }
+  .is-known .sd-uz-value { color: var(--sd-ink); }
+  .sd-uz-value small { margin-inline-start: 0.4rem; font-size: 0.85rem; font-weight: 500; color: var(--sd-muted); }
+  .sd-uz-note { font-size: 0.85rem; line-height: 1.4; color: var(--sd-muted); }
+  .sd-uz-note strong { display: block; font-size: 0.95rem; color: var(--sd-ink); }
+  @media (max-width: 30rem) { .sd-uz { gap: 0.6rem; } .sd-uz-card { padding: 0.9rem; } }
+</style>

@@ -91,35 +91,129 @@
   line-height: 1.5;
 }
 
-.sd-svg-panel { fill: var(--sd-panel-2); stroke: var(--sd-rule); }
-.sd-svg-rule { stroke: var(--sd-rule); }
-.sd-svg-grid { stroke: var(--sd-grid); }
-.sd-svg-ink { fill: var(--sd-ink); }
-.sd-svg-muted { fill: var(--sd-muted); }
-.sd-svg-label {
-  font-family: var(--sd-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
+/* Who holds it: one colour per side, shared by flows and custody tables. */
+:is(.sd-flow, .sd-custody) [data-side] { --side: var(--sd-muted); --side-wash: var(--sd-panel-2); }
+:is(.sd-flow, .sd-custody) [data-side='bid'] { --side: var(--sd-bid); --side-wash: var(--sd-bid-wash); }
+:is(.sd-flow, .sd-custody) [data-side='ask'] { --side: var(--sd-ask); --side-wash: var(--sd-ask-wash); }
+:is(.sd-flow, .sd-custody) [data-side='venue'] { --side: var(--sd-venue); --side-wash: var(--sd-venue-wash); }
+:is(.sd-flow, .sd-custody) [data-side='chain'] { --side: var(--sd-chain); --side-wash: var(--sd-chain-wash); }
+
+.sd-flow,
+.sd-custody {
+  margin: 1.6rem 0;
+  border: 1px solid var(--sd-rule);
+  border-radius: var(--sd-r-md);
+  background: var(--sd-panel);
+  box-shadow: var(--sd-shadow-1);
+  overflow: hidden;
 }
-.sd-svg-title {
-  font-family: var(--sd-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+:is(.sd-flow, .sd-custody) :is(ol, li, p, div, table, figcaption) { margin: 0; }
+:is(.sd-flow, .sd-custody) figcaption {
+  padding: 0.8rem 1.25rem;
+  border-top: 1px solid var(--sd-rule);
+  background: var(--sd-panel-2);
+  color: var(--sd-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
-.sd-svg-bid { fill: var(--sd-bid); }
-.sd-svg-ask { fill: var(--sd-ask); }
-.sd-svg-venue { fill: var(--sd-venue); }
-.sd-svg-chain { fill: var(--sd-chain); }
-.sd-svg-bid-s { stroke: var(--sd-bid); }
-.sd-svg-ask-s { stroke: var(--sd-ask); }
-.sd-svg-venue-s { stroke: var(--sd-venue); }
-.sd-svg-chain-s { stroke: var(--sd-chain); }
-.sd-svg-bid-f { fill: var(--sd-bid-wash); }
-.sd-svg-ask-f { fill: var(--sd-ask-wash); }
-.sd-svg-venue-f { fill: var(--sd-venue-wash); }
-.sd-svg-chain-f { fill: var(--sd-chain-wash); }
+
+.sd-flow ol {
+  padding: 1.25rem;
+  list-style: none;
+}
+.sd-flow li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 2.5rem;
+  align-items: start;
+  padding-inline-start: 2rem;
+}
+.sd-flow li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.3rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 3px solid var(--side);
+  background: var(--side-wash);
+}
+.sd-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(0.5rem - 1px);
+  top: 1.55rem;
+  bottom: -0.05rem;
+  width: 2px;
+  background: var(--sd-rule-strong);
+}
+.sd-flow :is(strong, span, small) { display: block; line-height: 1.4; }
+.sd-flow strong { font-size: 1rem; color: var(--sd-ink); }
+.sd-flow span { font-size: 0.9rem; color: var(--sd-muted); }
+.sd-flow-next {
+  grid-column: 1;
+  padding-block: 0.7rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 620;
+  color: var(--sd-brand-text);
+}
+.sd-flow-next::before { content: '\2193\00a0\00a0'; }
+.sd-flow-end {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin-block-end: 0.75rem !important;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--side);
+  border-radius: var(--sd-r-sm);
+  background: var(--side-wash);
+}
+.sd-flow-end::before {
+  content: '';
+  position: absolute;
+  inset-inline-end: 100%;
+  top: 0.75rem;
+  width: 1.9rem;
+  border-top: 2px dashed var(--sd-rule-strong);
+}
+.sd-flow-end small { font-size: 0.78rem; font-weight: 620; color: var(--side); }
+
+.sd-custody table { display: table; width: 100%; }
+.sd-custody :is(th, td) { padding: 0.6rem 0.75rem; vertical-align: top; }
+.sd-custody tbody th {
+  width: 32%;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.sd-custody table :is(strong, span) { display: block; line-height: 1.4; }
+.sd-custody table strong { font-size: 0.92rem; font-weight: 660; color: var(--sd-ink); }
+.sd-custody table span { font-size: 0.82rem; font-weight: 450; color: var(--sd-muted); }
+.sd-custody td > div {
+  height: 100%;
+  padding: 0.45rem 0.65rem;
+  border-inline-start: 3px solid var(--side);
+  border-radius: 4px;
+  background: var(--side-wash);
+}
+.sd-custody td strong { color: var(--side); }
+
+@media (max-width: 40rem) {
+  .sd-flow ol { padding: 1rem; }
+  .sd-flow li { grid-template-columns: minmax(0, 1fr); }
+  .sd-flow-end {
+    grid-column: 1;
+    grid-row: auto;
+    margin-block: 0.6rem 0 !important;
+  }
+  .sd-flow-end::before { display: none; }
+  .sd-custody :is(th, td) { padding: 0.5rem 0.35rem; }
+  .sd-custody tbody th { padding-inline-start: 0.75rem; }
+  .sd-custody td > div { padding: 0.4rem 0.5rem; }
+  .sd-custody table strong { font-size: 0.82rem; }
+  .sd-custody table span { font-size: 0.75rem; }
+}
 
 /* ------------------------------------------------------------------ legend */
 
@@ -452,40 +546,6 @@
 }
 
 /* Tape: small facts about the venue itself */
-.sd-tape {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  gap: 1px;
-  background: var(--sd-rule);
-  border: 1px solid var(--sd-rule);
-  border-radius: var(--sd-r-md);
-  overflow: hidden;
-  margin: 1.5rem 0;
-}
-
-.sd-tape > div {
-  background: var(--sd-panel);
-  padding: 0.65rem 0.75rem;
-}
-
-.sd-tape dt {
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--sd-muted);
-  font-weight: 640;
-  margin: 0 0 0.25rem;
-}
-
-.sd-tape dd {
-  margin: 0;
-  font-family: var(--sd-mono);
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--sd-ink);
-  overflow-wrap: anywhere;
-}
-
 .sd-home-lede {
   font-size: 1.05rem;
   line-height: 1.65;
@@ -523,7 +583,7 @@
   border: 1px solid var(--sd-rule);
   border-radius: var(--sd-r-md);
   background: var(--sd-panel);
-  padding: 0.9rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
   margin: 1.4rem 0;
   box-shadow: var(--sd-shadow-1);
 }
@@ -531,10 +591,18 @@
 .sd-explorer-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 0.5rem;
   border: 0;
-  padding: 0 0 0.7rem;
+  padding: 0 0 1rem;
   margin: 0;
+}
+
+/* Prose adds space above every sibling; rows inside an explorer set their own. */
+.sd-explorer-box > *,
+.sd-explorer-picker > *,
+.sd-facts > *,
+.sd-facts > div > * {
+  margin-block-start: 0;
 }
 
 .sd-explorer-picker legend {
@@ -544,47 +612,72 @@
   color: var(--sd-muted);
   font-weight: 660;
   padding: 0;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.6rem;
 }
 
 .sd-explorer-choice {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  min-height: 2.5rem;
   border: 1px solid var(--sd-rule-strong);
   border-radius: 999px;
-  padding: 0.22rem 0.7rem;
-  font-size: 0.8rem;
+  padding: 0.3rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 560;
+  line-height: 1.2;
   cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.sd-explorer-box > .sd-footnote {
+  margin-block-start: 1rem;
+}
+
+.sd-explorer-choice span::first-letter {
+  text-transform: uppercase;
+}
+
+.sd-explorer-choice:has(input:checked) {
+  background: var(--sd-ink);
+  border-color: var(--sd-ink);
+  color: var(--sd-bg);
+}
+
+.sd-explorer-choice:has(input:focus-visible) {
+  outline: 2px solid var(--sd-focus);
+  outline-offset: 2px;
 }
 
 .sd-explorer-choice:hover {
   border-color: var(--sd-muted);
 }
 
+/* The filled pill shows the choice; the radio stays for keyboards and readers. */
 .sd-explorer-choice input {
-  accent-color: var(--sd-brand-text);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
-}
-
-:root[data-theme='dark'] .sd-explorer-choice input {
-  accent-color: var(--sd-brand-accent);
+  opacity: 0;
+  cursor: pointer;
 }
 
 .sd-explorer-panel {
   display: none;
   border-top: 1px solid var(--sd-rule);
-  padding-top: 0.7rem;
+  padding-top: 1rem;
 }
 
 .sd-explorer-panel h4 {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
 }
 
 .sd-facts {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.75rem;
   margin: 0;
 }
 
@@ -605,7 +698,15 @@
 
 .sd-facts dd {
   margin: 0;
-  font-size: 0.9rem;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 40rem) {
+  .sd-facts > div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
 }
 
 .sd-facts dd {

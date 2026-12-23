@@ -67,14 +67,12 @@ the same information for that page alone.
 | [Safety](/docs-stampdex/zh-cn/safety/) | 2026-09-01 | Escrow handling and the custody claims test | The trust model changes |
 | [Troubleshooting](/docs-stampdex/zh-cn/troubleshooting/) and [FAQ](/docs-stampdex/zh-cn/faq/) | 2026-09-01 | Error strings across all modules | An error message changes |
 | [Release evidence](/docs-stampdex/zh-cn/project/release-evidence/) | 2026-09-01 | The release capability registry | The verifier is rerun |
-| Screenshots in the assets directory | 2026-08-28, captured from production | The live site | The interface changes visibly |
 
 ## The screenshots
 
-The five images in this repository were captured from the production site on 2026-08-28.
-They are real captures, not mockups. Where an interface needs describing and no real
-capture exists, this site uses a hand-drawn diagram and says so in words rather than
-inventing an image.
+Screenshots come from the real StampDEX interface. Each caption shows its date, and
+screens that use made-up numbers say "Example data". See them all in the
+[screenshot gallery](/docs-stampdex/product-atlas/).
 
 ## Related
 

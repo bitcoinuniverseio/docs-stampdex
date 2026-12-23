@@ -1,0 +1,54 @@
+---
+/**
+ * A sequence drawn top to bottom: what happens at each step, what moves it
+ * on, and where it goes if it stops there. Plain HTML, so it fits any screen
+ * and reads in order without a separate description. Colour says who holds
+ * the BTC, as it does across the docs.
+ */
+type Side = 'bid' | 'ask' | 'venue' | 'chain' | 'none';
+
+interface End {
+  why: string;
+  label: string;
+  sub: string;
+  side: Side;
+}
+
+interface Step {
+  label: string;
+  sub: string;
+  side: Side;
+  next?: string;
+  end?: End;
+}
+
+interface Props {
+  label: string;
+  steps: Step[];
+}
+const { label, steps } = Astro.props;
+---
+
+<figure class="sd-flow">
+  <ol aria-label={label}>
+    {
+      steps.map((s) => (
+        <li data-side={s.side}>
+          <div class="sd-flow-step">
+            <strong>{s.label}</strong>
+            <span>{s.sub}</span>
+          </div>
+          {s.end && (
+            <div class="sd-flow-end" data-side={s.end.side}>
+              <small>{s.end.why}</small>
+              <strong>{s.end.label}</strong>
+              <span>{s.end.sub}</span>
+            </div>
+          )}
+          {s.next && <p class="sd-flow-next">{s.next}</p>}
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption><slot /></figcaption>
+</figure>

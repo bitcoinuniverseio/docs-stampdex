@@ -3,15 +3,14 @@ import {
   getCapture,
   variantsFor,
   captureDate,
-  shortCommit,
   type Capture,
 } from '../../lib/screens';
 import { isZh } from '../locale';
 
 /**
  * The core product screenshot: a manifest-declared capture served through
- * its responsive variants, with its evidence line (source kind, application
- * commit, capture date) visible in the caption, and optional accessible
+ * its responsive variants, with its evidence line (live app or example data, and
+ * the date) visible in the caption, and optional accessible
  * zoom. Everything renders without JavaScript; the lightbox only adds a
  * larger look when JS is present.
  */
@@ -64,10 +63,10 @@ const isFixture = capture.source === 'controlled-fixture';
 const zh = isZh(Astro.url);
 const sourceLabel =
   capture.lifecycle === 'historical'
-    ? zh ? '历史生产界面' : 'Historical production screen'
+    ? zh ? '历史界面' : 'Earlier version'
     : isFixture
-      ? zh ? '受控录制状态' : 'Controlled recorded state'
-      : zh ? '截取自生产环境' : 'Captured from production';
+      ? zh ? '示例数据' : 'Example data'
+      : zh ? '实际界面' : 'Live app';
 ---
 
 {
@@ -130,10 +129,7 @@ const sourceLabel =
         {caption ?? capture.caption}
         {evidence && (
           <span class="sd-shot-meta">
-            {sourceLabel}
-            {zh ? '，' : ', '}
-            {captureDate(capture)} · {zh ? '应用' : 'app'} {shortCommit(capture.appCommit)} ·{' '}
-            {capture.theme} {capture.viewport.name}
+            {sourceLabel} · {captureDate(capture)}
           </span>
         )}
       </figcaption>
@@ -146,12 +142,5 @@ const sourceLabel =
      shared ones in screenshots.css. */
   .sd-shot-zoom {
     cursor: zoom-in;
-  }
-  figure[data-source='controlled-fixture'] figcaption {
-    border-top: 2px solid var(--sd-warn);
-  }
-  figure[data-source='controlled-fixture'] .sd-shot-meta::before {
-    content: '\\26AC ';
-    color: var(--sd-warn);
   }
 </style>
