@@ -10,41 +10,41 @@ const parts = [
     id: 'in',
     name: 'Input: the escrow funding output',
     kind: 'venue',
-    body: 'The escrow address pays what it holds: the buyer\u2019s payment, locked when the trade started. Only the venue\u2019s escrow key can spend it, which is why neither side can run off with both sides of the trade.',
+    body: 'The escrow pays what it holds: the buyer\u2019s payment, now together with the tokens. StampDEX holds the key and signs this transaction.',
   },
   {
     id: 'out-seller',
     name: 'Output: seller payout',
     kind: 'ask',
-    body: 'The seller\u2019s proceeds: the listing total minus the 1.5% seller service fee. This output pays to an address the seller controls.',
+    body: 'The listing total minus the seller\u2019s service fee. This output pays to an address the seller controls.',
   },
   {
     id: 'out-fee',
     name: 'Output: service fee',
     kind: 'venue',
-    body: 'The venue\u2019s 1.5% service fee for this side of the trade, a separate output so it is visible before you sign rather than hidden inside an exchange rate.',
+    body: 'The buyer\u2019s and the seller\u2019s service fees together, in one output. Each is 1.5%, and at least 500 sats.',
   },
   {
     id: 'out-buyer',
-    name: 'Output: the SRC-20 transfer',
+    name: 'Output: the buyer',
     kind: 'bid',
-    body: 'A nearly-zero-value output carrying the SRC-20 transfer inscription: the tokens moving from escrow to the buyer. The protocol reads the amount from the inscription, not from the sats.',
+    body: 'A tiny output that says who receives the tokens. The amount of tokens is in the transfer data, not in these sats.',
   },
   {
-    id: 'out-change',
-    name: 'Output: change to escrow, then to recovery',
+    id: 'out-data',
+    name: 'Output: transfer data',
     kind: 'chain',
-    body: 'If the escrow overpaid the fee rate, the change returns to the escrow first and is swept to the buyer in the recovery flow. A change output is normal, not a red flag.',
+    body: 'Small outputs that carry the SRC-20 transfer itself: the token and the amount. 330 sats each.',
   },
 ] as const;
 
 const uid = 'sd-tx';
 const EXAMPLE = {
-  input: '24,546 sats',
-  seller: '12,000 sats',
-  fee: '500 sats',
-  buyer: '546 sats',
-  change: '1,500 sats',
+  input: '14,000 sats',
+  seller: '11,500 sats',
+  fee: '1,000 sats',
+  buyer: '548 sats',
+  data: '660 sats',
 };
 ---
 
@@ -87,14 +87,14 @@ const EXAMPLE = {
         <tr><th scope="row">Escrow input</th><td><span class="sd-chip" data-side="venue">held by StampDEX</span></td><td class="sd-num">{EXAMPLE.input}</td></tr>
         <tr><th scope="row">Seller payout</th><td><span class="sd-chip" data-side="ask">seller side</span></td><td class="sd-num">{EXAMPLE.seller}</td></tr>
         <tr><th scope="row">Service fee</th><td><span class="sd-chip" data-side="venue">held by StampDEX</span></td><td class="sd-num">{EXAMPLE.fee}</td></tr>
-        <tr><th scope="row">SRC-20 transfer output</th><td><span class="sd-chip" data-side="bid">buyer side</span></td><td class="sd-num">{EXAMPLE.buyer}</td></tr>
-        <tr><th scope="row">Change</th><td><span class="sd-chip" data-side="chain">settled on Bitcoin</span></td><td class="sd-num">{EXAMPLE.change}</td></tr>
+        <tr><th scope="row">Buyer output</th><td><span class="sd-chip" data-side="bid">buyer side</span></td><td class="sd-num">{EXAMPLE.buyer}</td></tr>
+        <tr><th scope="row">Transfer data</th><td><span class="sd-chip" data-side="chain">written to Bitcoin</span></td><td class="sd-num">{EXAMPLE.data}</td></tr>
       </tbody>
     </table>
   </div>
 
   <p class="sd-footnote">
-    Example numbers. Your wallet shows the real ones before you sign.
+    The delivery of a 12,000 sat trade, as an example. The rest of the input is the network fee. StampDEX signs this one; your wallet signs the payment before it.
   </p>
 </section>
 

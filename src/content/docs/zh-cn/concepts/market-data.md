@@ -1,6 +1,6 @@
 ---
-title: 市场数据计算口径
-description: 底价 (Floor)、24小时成交额、订单深度与价格走势图的统计方法。
+title: 市场数据
+description: StampDEX 上每个数字的含义，由哪个数据源给出，如何推算得出，以及防止荒谬数字被照搬的保护措施。
 source:
   path: market aggregation util, stamps market service, src20 hub map
   verified: "2026-09-01"
@@ -15,72 +15,52 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/market-data/)
-:::
+## 核心数字
 
-
-
-## The core numbers
-
-| Number | Meaning |
+| 数字 | 含义 |
 | --- | --- |
-| Floor | The lowest live listing price, in sats per token. No listings means no floor |
-| Listings | Real signed listings on the StampDEX order book |
-| Volume | Traded value over the stated window, from the source named on the row |
-| Holders | Addresses holding the token, from the index |
-| Mint progress | Minted supply against max supply |
-| Market cap | Price times supply, from the stated source, with a sanity guard |
-| Price change | Percentage over the window, from a source or derived from recorded trades |
+| 地板价 | 当前有效挂单中的最低价，单位是每个代币多少 sat。没有挂单就没有地板价 |
+| 挂单 | StampDEX 订单簿上真实的已签名挂单 |
+| 成交量 | 所示时间段内的成交金额，来自该行注明的数据源 |
+| 持有者 | 持有该代币的地址数，来自索引 |
+| 铸造进度 | 已铸造供应量与最大供应量之比 |
+| 市值 | 价格乘以供应量，来自注明的数据源，并设有合理性检查 |
+| 价格变化 | 该时间段内的百分比，来自数据源，或由已记录的成交推算 |
 
-## How a figure is chosen
+## 数字如何选取
 
-Each figure has an order of preference, and it stops at the first source that answers.
-For an SRC-20 token:
+每个数字都有一个优先顺序，遇到第一个给出答案的数据源就停止。对于 SRC-20 代币：
 
-| Figure | Preference order |
+| 数字 | 优先顺序 |
 | --- | --- |
-| Floor | Market feed floor, then market feed price, then the index price, then the StampDEX order book's own lowest unit price |
-| Volume | Market feed, then the index, then StampDEX's own recorded trades |
-| Holders | Market feed, then the index, then StampDEX's own count |
-| Market cap | Market feed, then the index, then price times minted supply |
-| Price change | Market feed, then the index, then derived from StampDEX's recorded price history |
+| 地板价 | 市场数据源的地板价，然后是市场数据源的价格，然后是索引价格，最后是 StampDEX 订单簿自身的最低单价 |
+| 成交量 | 市场数据源，然后是索引，最后是 StampDEX 自己记录的成交 |
+| 持有者 | 市场数据源，然后是索引，最后是 StampDEX 自己的统计 |
+| 市值 | 市场数据源，然后是索引，最后是价格乘以已铸造供应量 |
+| 价格变化 | 市场数据源，然后是索引，最后由 StampDEX 记录的价格历史推算 |
 
-A zero or negative floor is treated as no answer, not as a price of zero. Supply
-figures are carried as strings so a large number does not lose precision on the way to
-your screen.
+为零或为负的地板价视为没有答案，而不是价格为零。供应量以字符串形式传递，因此很大的数字在传到您屏幕的途中不会丢失精度。
 
-## The market cap guard
+## 市值保护
 
-A computed market cap above the total supply of Bitcoin, 21,000,000 BTC, is reported as
-unknown rather than repeated. This guard exists because of a real reading: a token
-declaring a max supply of two to the power of sixty-four produced a reported cap of
-over two hundred million BTC. That is not a market cap, it is a broken input.
+如果计算出的市值超过比特币的总供应量 21,000,000 BTC，就会报告为未知，而不是照搬。这项保护源于一次真实的读数：一个声明最大供应量为二的六十四次方的代币，得出了超过两亿 BTC 的市值。那不是市值，而是损坏的输入。
 
-## Totals name their coverage
+## 总数会注明覆盖范围
 
-An aggregate is only ever summed over the rows that answered, and the coverage is
-stated beside it. `0.037 BTC (3/106)` means three of one hundred and six tokens had a
-volume reading. It is not the volume of the whole board.
+汇总数字只对给出答案的行求和，旁边会注明覆盖范围。`0.037 BTC (3/106)` 表示一百零六个代币中有三个有成交量读数。它不是整个市场列表的成交量。
 
-For stamps, an aggregate floor is a minimum over the collections that reported a
-positive floor, never a zero standing in for silence, and the response carries a
-coverage count of how many collections reported.
+对于 Stamps，汇总地板价是报告了正数地板价的各合集中的最低值，绝不会用零来代替没有回答的情况。响应中还带有覆盖计数，说明有多少个合集给出了报告。
 
-## Price history
+## 价格历史
 
-Charts draw recorded prices only. StampDEX does not interpolate points or fabricate a
-curve for a token with sparse trades. A thin market draws a thin chart, and that is the
-correct picture of a thin market.
+图表只绘制已记录的价格。对于成交稀少的代币，StampDEX 不会插补数据点，也不会编造曲线。冷清的市场画出来就是稀疏的图表，而这正是冷清市场的真实样子。
 
-## Freshness
+## 新鲜度
 
-Market surfaces are cached server side. The shortest are around 20 seconds and the
-longest a few minutes, so a number can trail a live trade by that much. See
-[Freshness](/docs-stampdex/zh-cn/concepts/freshness/).
+市场内容在服务器端缓存。最短约 20 秒，最长几分钟，因此数字可能比实时成交落后这么久。见[数据新鲜度](/docs-stampdex/zh-cn/concepts/freshness/)。
 
-## Related
+## 相关内容
 
-- [Unknown is not zero](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)
-- [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/)
-- [The market board](/docs-stampdex/zh-cn/guides/browse-the-market/)
+- [未知不等于零](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)
+- [数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)
+- [市场列表](/docs-stampdex/zh-cn/guides/browse-the-market/)

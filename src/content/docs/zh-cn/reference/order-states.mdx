@@ -1,6 +1,6 @@
 ---
 title: 订单状态枚举规格
-description: OrderStatus 完整十状态定义、产生条件、流转方向与前端呈现规范。
+description: "StampDEX 上 SRC-20 订单的每一种状态、API 为其返回的值、它的含义、此时资金在哪里，以及什么会结束该状态。"
 source:
   path: OrderStatus enum, orders list filtering, expiry crons
   verified: "2026-09-01"
@@ -16,51 +16,37 @@ lastReviewedBy: docs-stampdex maintainers
 
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/reference/order-states/)
-:::
-
-
-
 import OrderStateExplorer from '../../../../components/explainers/OrderStateExplorer.astro';
 
 
-The values in the first column are what the API returns in an order's `status` field.
-The friendly names are what the site shows.
+第一列的值是 API 在订单的 `status` 字段中返回的内容。易读的名称则是网站上显示的内容。
 
 <OrderStateExplorer />
 
-## Which states a listing query returns
+## 挂单查询会返回哪些状态
 
-- With no `status` filter, the open book is returned.
-- `pending` rows are excluded from the public book, so a listing somebody is mid-way
-  through buying does not appear as available inventory.
-- An open row must have its signed listing and its escrow details recorded. An
-  incomplete listing is never shown as inventory.
-- Rows past their expiry are excluded.
-- The public book sorts by unit price ascending, then newest first.
-- Filtering by a wallet address returns that address's orders in `open`,
-  `awaiting_tx3`, `settling_tx3`, `awaiting_tx3_confirmation`, and `filled`, sorted
-  newest first.
+- 不使用 `status` 筛选时，返回开放订单簿。
+- `pending` 行不会出现在公开订单簿中，因此有人正在购买的挂单不会显示为可购买的库存。
+- 开放行必须已记录其已签名的挂单和托管详情。不完整的挂单绝不会显示为库存。
+- 已过期的行会被排除。
+- 公开订单簿先按单价从低到高排序，再按从新到旧排序。
+- 按钱包地址筛选时，会返回该地址处于 `open`、`awaiting_tx3`、`settling_tx3`、`awaiting_tx3_confirmation` 和 `filled` 状态的订单，从新到旧排序。
 
-## Replacement links
+## 替换关系
 
-An order created by repricing, splitting, or repairing another carries the link between
-them:
+通过改价、拆分或修复另一个订单而创建的订单，会带有两者之间的关联：
 
-| Field | Meaning |
+| 字段 | 含义 |
 | --- | --- |
-| `replacesOrderId` | The order this one was created to replace |
-| `replacedByOrderId` | The order that replaced this one |
-| `replacementGroupId` | The group, when one listing was split into several |
-| `replacementKind` | `price`, `split`, or `repair` |
+| `replacesOrderId` | 创建此订单所要替换的订单 |
+| `replacedByOrderId` | 替换了此订单的订单 |
+| `replacementGroupId` | 一个挂单被拆分成多个时所属的组 |
+| `replacementKind` | `price`、`split` 或 `repair` |
 
-None of these make a replacement an in-place edit. The old order is cancelled and the
-new one is a new order. See
-[Change a listing price](/docs-stampdex/zh-cn/guides/change-a-listing-price/).
+这些字段都不表示替换是就地修改。旧订单会被取消，新订单是一个全新的订单。请参阅[更改挂单价格](/docs-stampdex/zh-cn/guides/change-a-listing-price/)。
 
-## Related
+## 相关内容
 
-- [Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
-- [Orders endpoints](/docs-stampdex/zh-cn/api/orders/)
+- [订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
+- [订单接口](/docs-stampdex/zh-cn/api/orders/)

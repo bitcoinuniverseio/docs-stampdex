@@ -1,6 +1,6 @@
 ---
-title: 常见问题解答 (FAQ)
-description: 关于 StampDEX 交易机制、资金托管、费用费率与资产安全的常见疑问解答。
+title: 常见问题
+description: 关于 StampDEX 大家最常问的问题和简短回答，从资金保管、费用到挂单价格为什么不能直接修改，每条都附有完整说明的链接。
 source:
   path: across the marketplace, stamps, and market modules
   verified: "2026-09-01"
@@ -15,100 +15,64 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/faq/)
-:::
+## 使用 StampDEX 需要钱包吗？
 
+不需要。市场、Stamps、合集、动态、地址持仓和 API 都对所有人开放。只有在您要买入、卖出，或者想让网站知道哪个地址属于您时，才需要钱包。
 
+## StampDEX 会持有我的资金吗？
 
-## Do I need a wallet to use StampDEX?
+购买 Stamp 时不会：这只是您与卖方的 Counterparty 分发器之间的一笔比特币交易。
 
-No. Markets, stamps, collections, activity, address holdings, and the API are open to
-everyone. A wallet is needed only to buy, sell, or have the site know which address is
-yours.
+进行 SRC-20 交易时会，但只是暂时的。在代币到达您手中之前，您的付款会存放在由 StampDEX 控制的托管地址中。StampDEX 会在您签名之前说明这一点。请参阅[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)。
 
-## Does StampDEX hold my funds?
+## StampDEX 是非托管的吗？
 
-For a stamp purchase, no: it is one Bitcoin transaction between you and the seller's
-dispenser.
+对 SRC-20 交易来说不是，StampDEX 也不这样宣称。请参阅[安全与信任](/docs-stampdex/zh-cn/safety/)。
 
-For an SRC-20 trade, yes, temporarily. Your payment sits in an escrow address StampDEX
-controls until the tokens reach you. StampDEX says so before you sign. See
-[Where your funds are](/docs-stampdex/zh-cn/concepts/custody/).
+## StampDEX 收取哪些费用？
 
-## Is StampDEX 非托管?
+SRC-20 交易每一方收取 1.5%，每一方最低 500 sat，因此合计为 3%。铸造、部署或转账固定收取 1,500 sat。购买 Stamp 时，除分发器标价外不收取任何费用。网络费归矿工所有。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
-Not for SRC-20 trades, and it does not claim to be. See
-[Safety and trust](/docs-stampdex/zh-cn/safety/).
+## 为什么很小的交易费用会高达 50%？
 
-## What does StampDEX charge?
+因为交易额低于约 33,000 sat 时，每一方 500 sat 的最低收费占了主导，而允许的最小挂单是 2,000 sat。[费用](/docs-stampdex/zh-cn/reference/fees/)页面中的表格准确列出了最低收费从哪里开始不再起作用。
 
-1.5% per side of an SRC-20 trade with a 500 sat minimum per side, so 3% in total.
-A flat 1,500 sats on a mint, deploy, or transfer. Nothing on a stamp purchase beyond
-the dispenser price. Network fees go to miners. See
-[Fees](/docs-stampdex/zh-cn/reference/fees/).
+## 我可以更改挂单的价格吗？
 
-## Why is the fee 50% on a tiny trade?
+不能直接修改。注册表将 `update-listing` 记录为两个协议都不支持，因为没有实现原子化的挂单更新：挂单必须先取消，再重新挂出。StampDEX 提供引导式改价，把这两步串在一起，但仍然会产生一个新订单，并需要一次新签名。请参阅[更改挂单价格](/docs-stampdex/zh-cn/guides/change-a-listing-price/)。
 
-Because the 500 sat minimum per side dominates below about 33,000 sats, and the
-smallest listing allowed is 2,000 sats. The table in [Fees](/docs-stampdex/zh-cn/reference/fees/)
-shows exactly where the floor stops mattering.
+## 我可以对某件资产出价吗？
 
-## Can I change the price of a listing?
+不可以。注册表将 `make-offer` 和 `accept-offer` 记录为两个协议都不支持。请参阅[出价](/docs-stampdex/zh-cn/concepts/offers/)。
 
-Not in place. The registry records `update-listing` as unsupported for both protocols,
-because no atomic listing update is implemented: listings must be cancelled and
-relisted. StampDEX offers a guided reprice that chains the two steps, and it still
-produces a new order, a new signature, and a second 网络费用. See
-[Change a listing price](/docs-stampdex/zh-cn/guides/change-a-listing-price/).
+## 为什么有的数字显示为未知？
 
-## Can I make an offer on something?
+因为数据源没有给出答案。StampDEX 从不用 0 代替缺失的数值。请参阅[未知不等于零](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)。
 
-No. The registry records `make-offer` and `accept-offer` as unsupported for both
-protocols. See [Offers](/docs-stampdex/zh-cn/concepts/offers/).
+## 数据来自哪里？
 
-## Why does a number show as unknown?
+比特币链上数据来自 Universe 运营的基础设施。Stamps 和 SRC-20 索引目前来自第三方 stampchain.io，StampDEX 在页面上和状态端点中都说明了这一点。请参阅[数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)。
 
-Because the data source had no answer. StampDEX never replaces a missing value with 0.
-See [Unknown is not zero](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/).
+## 两个代币的代码相同，哪个是真的？
 
-## Where does the data come from?
+代码不是身份。请把代币页面上的部署交易和区块，与您研究过的那个代币进行核对。请参阅[资产身份](/docs-stampdex/zh-cn/concepts/asset-identity/)。
 
-Bitcoin chain data comes from Universe-operated infrastructure. The Stamps and SRC-20
-index currently comes from stampchain.io, a third party, and StampDEX says so on the
-page and in its status endpoint. See
-[Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/).
+## 我的交易花了不少时间，需要担心吗？
 
-## Two tokens have the same ticker. Which is real?
+通常不需要。速度取决于比特币确认，结算默认等待两个区块的深度，订单页面会列出每个状态及其交易 ID。请参阅[订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)和[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-Tickers are not identities. Check the deployment transaction and block on the token page
-against the token you researched. See
-[Asset identity](/docs-stampdex/zh-cn/concepts/asset-identity/).
+## 我的订单显示 Failed（失败），钱没了吗？
 
-## My trade is taking a while. Should I worry?
+没有。钱在该挂单的托管地址中，您可以在任何区块浏览器中查到。结算在那里停了下来，而没有在余额无法核实的情况下放款。请参阅[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-Usually not. Bitcoin confirmations set the pace, settlement waits for two blocks of
-depth by default, and the order page names each state with its transaction id. See
-[Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/) and
-[Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+## 有 API 吗？
 
-## My order says Failed. Is my money gone?
+有，就是网站自己使用的那一套，读取数据无需密钥。请从 [API 快速入门](/docs-stampdex/zh-cn/api/quickstart/)开始。
 
-No. It is in the listing's escrow address, which you can look up in any block explorer.
-Settlement stopped there rather than releasing funds against a balance it could not
-verify. See [Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+## 我可以从自己网站的前端调用 API 吗？
 
-## Is there an API?
+不能直接调用。浏览器跨源访问采用白名单。请从您的后端调用。媒体路由对任何来源开放。
 
-Yes, the same one the site uses, with no key needed for reads. Start at the
-[API quick start](/docs-stampdex/zh-cn/api/quickstart/).
+## 如何报告错误或安全问题？
 
-## Can I call the API from my website's front end?
-
-Not directly. Cross-origin browser access is allow-listed. Call it from your backend.
-Media routes are open to any origin.
-
-## How do I report a bug or a security problem?
-
-Bugs: [GitHub issues](https://github.com/bitcoinuniverseio/stampdex/issues).
-Security: email `legal@bitcoinuniverse.io` and do not open a public issue.
+错误：[GitHub issues](https://github.com/bitcoinuniverseio/stampdex/issues)。安全问题：请发送邮件至 `legal@bitcoinuniverse.io`，不要公开提交 issue。

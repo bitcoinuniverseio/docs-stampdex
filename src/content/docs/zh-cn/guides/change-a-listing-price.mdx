@@ -1,6 +1,6 @@
 ---
-title: 调整在架商品价格
-description: 一键撤销原挂单并以新价格重新上架资产的组合原子操作。
+title: 更改挂单价格
+description: 为什么 StampDEX 不能直接修改挂单、取消并重新挂单要付出什么代价，以及 SRC-20 和 Stamp 分发器分别如何操作。
 source:
   repo: bitcoinuniverseio/core registry, and bitcoinuniverseio/stampdex for the flow
   path: MARKETPLACE_PROTOCOL_REGISTRY update-listing entries, orders reprice route
@@ -16,98 +16,76 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/change-a-listing-price/)
-:::
-
 import RelistTimeline from '../../../../components/RelistTimeline.astro';
 
-**For:** a seller who wants a different price.
-**Goal:** the asset on the book at a new price.
+**适合**：想要更换价格的卖方。
+**目标**：让资产以新价格出现在订单簿上。
 
-**Safety:** there is a window where your asset is not for sale. If you are chasing a
-moving market, that window is the risk.
+**安全**：其间会有一段时间，您的资产处于非出售状态。如果您在追赶变动中的市场，这段时间就是风险所在。
 
-## There is no price edit
+## 没有改价功能
 
-The Bitcoin Universe ecosystem registry records `update-listing` as **not supported**
-for both protocols, and it records why:
+Bitcoin Universe 生态注册表将 `update-listing` 记录为两个协议都**不支持**，并记录了原因：
 
-> Bitcoin Stamps listings must be cancelled and relisted; no atomic listing update is
-> implemented.
+> Bitcoin Stamps 挂单必须先取消再重新挂出；没有实现原子化的挂单更新。
 
-> SRC-20 listings must be cancelled and relisted; no atomic listing update is
-> implemented.
+> SRC-20 挂单必须先取消再重新挂出；没有实现原子化的挂单更新。
 
-That is not a missing button. A listing is a signed commitment to a specific amount at
-a specific price. Changing the price changes what was signed, so the old signature no
-longer applies and a new one is required.
+这并不是少了一个按钮。挂单是以特定价格出售特定数量的已签名承诺。更改价格就改变了所签署的内容，因此旧签名不再适用，需要新的签名。
 
 <RelistTimeline />
 
-## SRC-20: what actually happens
+## SRC-20：实际会发生什么
 
-StampDEX offers a guided reprice that chains the two steps together and links the
-records, so the new order carries a reference to the one it replaced. It is a
-convenience over the sequence, not an exception to it:
+StampDEX 提供引导式改价，把两个步骤串在一起并关联两条记录，因此新订单会带有指向被替换订单的引用。它只是让这一流程更方便，并不是流程的例外：
 
-- The result is a **new order with a new id**, not the same order at a new price.
-- It needs **your signature again**.
-- It pays a **second 网络费用**.
-- Only an open, unpaid listing can be replaced. Once a buyer has paid, settlement owns
-  the order.
+- 结果是一个**带有新 ID 的新订单**，而不是同一个订单换了新价格。
+- 它**需要您再次签名**。
+- 代币一直在您的钱包中，因此取消**不需要网络费**。
+- 只有开放且未付款的挂单才能被替换。一旦买方付款，订单就由结算接管。
 
-### Steps
+### 步骤
 
-1. Open the listing from your [portfolio](/docs-stampdex/zh-cn/guides/portfolio/).
-2. Choose to reprice, and set the new price.
-3. Sign the cancellation challenge, then sign the new listing.
-4. The old order reads **Cancelled** and links to the new one, which reads **Open**.
+1. 从您的[投资组合](/docs-stampdex/zh-cn/guides/portfolio/)打开该挂单。
+2. 选择改价，并设置新价格。
+3. 签署取消质询，然后签署新挂单。
+4. 旧订单显示 **Cancelled**（已取消），并链接到显示 **Open**（开放）的新订单。
 
-Doing it by hand gives the same outcome: [cancel](/docs-stampdex/zh-cn/guides/cancel-a-listing/),
-then [list again](/docs-stampdex/zh-cn/guides/sell-src20/).
+手动操作的结果相同：先[取消](/docs-stampdex/zh-cn/guides/cancel-a-listing/)，再[重新挂单](/docs-stampdex/zh-cn/guides/sell-src20/)。
 
-## Bitcoin Stamps: mind the cooldown
+## Bitcoin Stamps：注意冷却期
 
-A stamp price is a dispenser rate, so changing it means closing the dispenser and
-opening a new one. **Counterparty enforces a close cooldown**, so the stamp stays
-escrowed for a period after you close, and you cannot immediately open a new dispenser
-with it.
+Stamp 的价格就是 Counterparty 分发器的标价，因此更改价格意味着关闭该分发器，再开启一个新的。**Counterparty 强制执行关闭冷却期**，因此关闭后 Stamp 会在一段时间内继续处于托管状态，您不能立即用它开启新的分发器。
 
-Plan for that. On stamps, the gap in the diagram above is not seconds, it is however
-long the cooldown takes to finalize. See
-[List and unlist a stamp](/docs-stampdex/zh-cn/guides/list-a-stamp/).
+请为此做好安排。对 Stamps 而言，上图中的间隔不是几秒钟，而是冷却期最终结束所需的全部时间。请参阅[上架和下架 Stamp](/docs-stampdex/zh-cn/guides/list-a-stamp/)。
 
-## Expected result
+## 预期结果
 
-The old listing in state **Cancelled**, and a new listing in state **Open** at your new
-price.
+旧挂单状态为 **Cancelled**，新挂单以您的新价格处于 **Open** 状态。
 
-## How to verify
+## 如何核实
 
 ```bash
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/orders?tick=KEVIN&status=open"
 ```
 
-The new listing appears at the new `priceSatsPerToken`. The old one no longer appears
-in the open book.
+新挂单会以新的 `priceSatsPerToken` 出现。旧挂单不再出现在开放订单簿中。
 
-## Common failure states
+## 常见失败状态
 
-| You see | What happened | What to do |
+| 您看到的 | 发生了什么 | 该怎么做 |
 | --- | --- | --- |
-| "Only an unpaid open listing can be replaced" | A buyer already paid | Let settlement finish. You are being paid |
-| "Listing is no longer replaceable" | The order left the open state while you worked | Refresh and read its current state |
-| "The listing anchor is spent or missing; use repair instead" | The output backing the listing was spent | Use repair, which rebuilds the listing against a fresh anchor |
-| The stamp will not relist | The Counterparty close cooldown has not finalized | Wait for it. The stamp is not lost, it is still escrowed |
+| "Only an unpaid open listing can be replaced"（只有未付款的开放挂单才能被替换） | 已有买方付款 | 让结算完成。您的款项正在支付中 |
+| "Listing is no longer replaceable"（挂单已无法替换） | 在您操作期间，订单离开了开放状态 | 刷新并查看其当前状态 |
+| "The listing anchor is spent or missing; use repair instead"（挂单锚定输出已被花费或缺失，请改用修复） | 支撑该挂单的输出已被花费 | 使用修复功能，它会用新的锚定输出重建挂单 |
+| Stamp 无法重新挂出 | Counterparty 关闭冷却期尚未结束 | 请等待。Stamp 没有丢失，仍处于托管状态 |
 
-## Recovery path
+## 恢复途径
 
-If the cancel succeeds and the new listing fails, you are left with no listing and your
-tokens under your own control. Nothing is stranded. List again when you are ready.
+如果取消成功而新挂单失败，您会处于没有挂单的状态，代币由您自己控制。没有任何资产被困住。准备好后重新挂单即可。
 
-## Related
+## 相关内容
 
-- [What you can and cannot do](/docs-stampdex/zh-cn/capabilities/)
-- [Cancel a listing](/docs-stampdex/zh-cn/guides/cancel-a-listing/)
-- [List and unlist a stamp](/docs-stampdex/zh-cn/guides/list-a-stamp/)
+- [您能做什么、不能做什么](/docs-stampdex/zh-cn/capabilities/)
+- [取消挂单](/docs-stampdex/zh-cn/guides/cancel-a-listing/)
+- [上架和下架 Stamp](/docs-stampdex/zh-cn/guides/list-a-stamp/)

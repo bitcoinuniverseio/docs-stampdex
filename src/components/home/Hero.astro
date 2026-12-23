@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import { homePicture } from './pictures';
+
 // Starlight pins the hero heading id to this value (constants.ts, not exported
 // publicly). Keeping it in one local constant keeps the skip link working.
 const PAGE_TITLE_ID = '_top';
@@ -10,6 +13,7 @@ const external = (link: string) => link.startsWith('http');
 ---
 
 <div class="sd-hero">
+  <div class="sd-hero-words">
   <h1 id={PAGE_TITLE_ID} data-page-title set:html={title} />
   {tagline && <p class="sd-hero-copy" set:html={tagline} />}
   {
@@ -41,48 +45,88 @@ const external = (link: string) => link.startsWith('http');
       </div>
     )
   }
-  <span class="sd-perf" aria-hidden="true"></span>
+  </div>
+  <div class="sd-hero-stamps" aria-hidden="true">
+    {['hero-stamps', 'hero-buy', 'hero-market'].map((name) => (
+      <span class="sd-hero-stamp"><Image src={homePicture(name)} alt="" loading="eager" /></span>
+    ))}
+  </div>
 </div>
 
 <style>
   .sd-hero {
-    margin: 0 0 2.2rem;
-    padding: 2.2rem 1.5rem 1.9rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 2rem;
+    overflow: hidden;
+    margin: 0 0 2.6rem;
+    padding: 3rem 2.6rem;
     border: 1px solid var(--sd-rule);
-    border-radius: var(--sd-r-lg);
+    border-radius: 24px;
     background:
-      radial-gradient(
-        130% 100% at 88% -20%,
-        rgba(74, 85, 255, 0.17),
-        transparent 56%
-      ),
-      var(--sd-bg-deep);
+      radial-gradient(70% 110% at 100% 0, rgba(53, 64, 245, 0.72), transparent),
+      radial-gradient(50% 60% at 0 100%, rgba(198, 242, 78, 0.16), transparent),
+      #0e0e12;
     color: var(--sd-ink-inverse);
     box-shadow: var(--sd-shadow-2);
   }
   h1 {
-    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.6rem);
-    font-weight: 740;
-    letter-spacing: -0.022em;
-    line-height: 1.12;
-    margin: 0 0 0.6rem;
-    color: var(--sd-ink-inverse);
+    font-size: clamp(2.3rem, 1.4rem + 3.4vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    margin: 0 0 0.9rem;
+    color: #f6f5f1;
     text-wrap: balance;
   }
-  .sd-hero-kicker {
-    font-family: var(--sd-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--sd-brand-accent);
-    margin: 0 0 0.7rem;
-    font-weight: 700;
+  h1:lang(zh) {
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    word-break: keep-all;
+  }
+  .sd-hero-stamps {
+    position: relative;
+    aspect-ratio: 1.32;
+  }
+  .sd-hero-stamp {
+    position: absolute;
+    width: 50%;
+    padding: 2.6%;
+    background: #f6f5f1;
+    /* The perforated edge: a solid middle, and a row of teeth on every side. */
+    --tooth: 14px;
+    -webkit-mask: radial-gradient(circle, transparent 4px, #000 4.6px) calc(var(--tooth) / -2) calc(var(--tooth) / -2) / var(--tooth) var(--tooth) round, linear-gradient(#000 0 0) center / calc(100% - var(--tooth)) calc(100% - var(--tooth)) no-repeat;
+    mask: radial-gradient(circle, transparent 4px, #000 4.6px) calc(var(--tooth) / -2) calc(var(--tooth) / -2) / var(--tooth) var(--tooth) round, linear-gradient(#000 0 0) center / calc(100% - var(--tooth)) calc(100% - var(--tooth)) no-repeat;
+  }
+  .sd-hero-stamp img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 0;
+  }
+  .sd-hero-stamp:nth-child(1) {
+    left: 0;
+    top: 0;
+    rotate: -7deg;
+  }
+  .sd-hero-stamp:nth-child(2) {
+    right: 0;
+    top: 3%;
+    rotate: 8deg;
+  }
+  .sd-hero-stamp:nth-child(3) {
+    left: 25%;
+    bottom: 0;
+    rotate: -1deg;
   }
   .sd-hero-copy {
     font-size: 1.04rem;
     line-height: 1.66;
     max-width: 44rem;
-    color: var(--sd-muted-inverse);
+    color: #b9b8c2;
     margin: 0;
   }
   .sd-hero-actions {
@@ -127,17 +171,18 @@ const external = (link: string) => link.startsWith('http');
   .sd-btn-quiet:hover {
     color: var(--sd-brand-accent);
   }
-  .sd-perf {
-    display: block;
-    width: 100%;
-    height: 6px;
-    margin-top: 1.7rem;
-    background-image: radial-gradient(
-      circle at 6px 3px,
-      rgba(74, 85, 255, 0.55) 2.2px,
-      transparent 2.6px
-    );
-    background-size: 14px 6px;
-    background-repeat: repeat-x;
+  @media (max-width: 52rem) {
+    .sd-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.6rem;
+      padding: 1.8rem 1.3rem 1.6rem;
+    }
+    .sd-hero-stamps {
+      width: min(100%, 27rem);
+      margin-inline: auto;
+    }
+    .sd-hero-stamp {
+      --tooth: 10px;
+    }
   }
 </style>

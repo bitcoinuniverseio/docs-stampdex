@@ -1,6 +1,6 @@
 ---
-title: 订单生命周期状态机
-description: 从草稿、挂单、等待买家、签署部分签名的比特币交易 (PSBT) 到原子结算的完整十状态流转。
+title: 订单生命周期
+description: StampDEX 上 SRC-20 订单的状态机：每个状态、每次转换，以及每个状态对买方和卖方意味着什么。
 source:
   path: orders module, OrderStatus enum, order expiry crons
   verified: "2026-09-01"
@@ -15,63 +15,51 @@ releaseStatus: preview
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页说明本地未发布的修复。经典 SRC-20 订单使用托管地址，并非非托管或原子结算。签署部分签名的比特币交易 (PSBT) 前请核对资产、网络和费用。
-:::
-
-
-
 import OrderStateMachine from '../../../../components/OrderStateMachine.astro';
 
-An order moves through a few named states. Each one tells you what happened and where
-the money is.
+订单会经过几个有名称的状态。每个状态都告诉您发生了什么，以及钱在哪里。
 
-No recorded test with a real wallet covers this page yet.
+本页内容目前还没有使用真实钱包的测试记录。
 
 <OrderStateMachine />
 
-## Every state
+## 所有状态
 
-| State | What happened | Who can act |
+| 状态 | 发生了什么 | 谁可以操作 |
 | --- | --- | --- |
-| **Draft** | The listing is prepared but the seller has not signed it. Buyers never see it | The seller, by signing |
-| **Open** | The listing is live on the book at its exact amount and price | Any buyer, or the seller by cancelling |
-| **Pending** | A buyer locked the listing and is paying. Only an unpaid reservation may release; an associated payment stays in recovery | That one buyer |
-| **Awaiting transfer** | The payment is broadcast. StampDEX waits for confirmation and an index check | Nobody. Bitcoin decides |
-| **Settling** | The settlement worker is verifying the balance and broadcasting the token transfer | Nobody |
-| **Awaiting confirmation** | The token transfer is broadcast and needs one confirmation | Nobody |
-| **Filled** | The engine recorded finalization. Current completion also needs retained delivery and receipt evidence | Nobody. It is done |
-| **Cancelled** | The seller cancelled before a sale | Nobody |
-| **Expired** | The listing, or a buyer's lock, ran out of time | Nobody |
-| **Failed** | The payment confirmed but the token balance could not be verified. Funds are held in escrow | An operator |
+| **Draft**（草稿） | 挂单已准备好，但卖方尚未签名。买方看不到它 | 卖方，通过签名 |
+| **Open**（开放） | 挂单已在订单簿上生效，数量和价格都是确定的 | 任何买方，或通过取消来操作的卖方 |
+| **Pending**（付款中） | 一位买方锁定了挂单并正在付款。只有未付款的预留可以释放；已关联的付款会留在恢复流程中 | 仅限该买方 |
+| **Awaiting transfer**（等待转账） | 付款已广播，代币正在转入托管。StampDEX 正在等待确认和索引检查 | 没有人。由比特币决定 |
+| **Settling**（结算中） | 结算程序正在核实代币是否到达，并广播交付交易 | 没有人 |
+| **Awaiting confirmation**（等待确认） | 交付交易已广播，需要两次确认 | 没有人 |
+| **Filled**（已成交） | 引擎已记录最终完成。目前，要算作完成还需要保留交付和收款的证据 | 没有人。已经完成 |
+| **Cancelled**（已取消） | 卖方在售出前取消 | 没有人 |
+| **Expired**（已过期） | 挂单或买方的锁定超过了时限 | 没有人 |
+| **Failed**（失败） | 付款已确认，但无法核实代币余额。BTC 保留在托管中 | 运营人员 |
 
-## The transitions that surprise people
+## 容易让人意外的转换
 
-**An unpaid reservation may return to Open.** A known payment or uncertain submission must first reconcile the same order and lock. A lost response does not prove that no payment occurred.
+**未付款的预留可能会回到 Open。** 如果已有已知的付款，或提交结果不确定，必须先对同一订单和同一锁定进行核对。没有收到响应，并不能证明没有发生付款。
 
-**Replacement keeps linked order IDs.** SRC-20 repricing, splitting and repair use the existing guarded replacement routes. A rejected replacement signature must leave the old listing intact. Refresh both linked versions after the action. See
-[Change a listing price](/docs-stampdex/zh-cn/guides/change-a-listing-price/).
+**替换会保留相互关联的订单 ID。** SRC-20 的改价、拆分和修复使用现有的受保护替换路由。如果替换签名被拒绝，旧挂单必须保持不变。操作之后，请刷新两个相互关联的版本。见[修改挂单价格](/docs-stampdex/zh-cn/guides/change-a-listing-price/)。
 
-**Failed is not the end of the money.** It is the machine refusing to release funds
-against a balance it could not verify. See [Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+**失败并不代表钱没了。** 这是系统拒绝根据无法核实的余额释放资金。见[交易恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-## Execution and recovery
+## 执行与恢复
 
-The candidate adds executionSummary to the existing order read. It separates payment, token transfer and delivery, shows source freshness and chooses the next supported action. A transaction ID alone does not prove receipt. Old rows with missing identity or observations remain unresolved. Reopen the saved order after reload before starting another payment.
+候选版本在现有的订单读取中加入了 executionSummary。它把付款、代币转账和交付分开，显示数据源的新鲜度，并选出下一个受支持的操作。仅凭交易 ID 不能证明已经收到。缺少身份或观测数据的旧记录会保持未解决状态。重新加载后，请先重新打开已保存的订单，再开始另一笔付款。
 
-## Reading an order over the API
+## 通过 API 读取订单
 
 ```bash
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/orders?tick=SEX&status=open"
 ```
 
-Every order carries its `status`, and `priceSatsPerToken * amount` always equals
-`totalPriceSats`. The API refuses to serve a listing whose stored numbers disagree, so
-a listing you can read is a listing whose arithmetic holds. See
-[Orders endpoints](/docs-stampdex/zh-cn/api/orders/).
+每个订单都带有 `status`，并且 `priceSatsPerToken * amount` 始终等于 `totalPriceSats`。如果某个挂单存储的数字不一致，API 会拒绝提供它，所以您能读到的挂单，其计算一定成立。见[订单端点](/docs-stampdex/zh-cn/api/orders/)。
 
-## Related
+## 相关内容
 
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
-- [Settlement lifecycle](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)
-- [Order states reference](/docs-stampdex/zh-cn/reference/order-states/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
+- [结算生命周期](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)
+- [订单状态参考](/docs-stampdex/zh-cn/reference/order-states/)

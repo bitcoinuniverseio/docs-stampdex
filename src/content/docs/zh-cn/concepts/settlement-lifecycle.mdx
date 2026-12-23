@@ -1,6 +1,6 @@
 ---
-title: 结算生命周期与原子互换
-description: 单笔比特币交易完成资产与资金同步互换的技术原理与防违约保障。
+title: 结算生命周期
+description: StampDEX 的结算程序在释放资金之前检查什么，会等待多久，以及在比特币链重组之后会做什么。
 source:
   path: settlement worker, reorg watch, confirmation constants
   verified: "2026-09-01"
@@ -15,84 +15,55 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/settlement-lifecycle/)
-:::
-
-
-
 import SettlementFlow from '../../../../components/SettlementFlow.astro';
 
-Settlement is the part of a trade nobody signs. It runs after the buyer's payment
-confirms, and its job is to decide whether the trade is safe to complete.
+结算是交易中没有人签名的那一部分。它在买方付款确认之后运行，任务是判断这笔交易能否安全完成。
 
 <SettlementFlow />
 
-## The two checks
+## 两项检查
 
-**Check one: did the payment confirm?** A payment that is broadcast but never confirms
-leaves the order where it was. Nothing was released, and nothing was taken.
+**检查一：付款确认了吗？** 已广播但始终没有确认的付款，会让订单停在原来的状态。没有释放任何东西，也没有拿走任何东西。
 
-**Check two: did the tokens actually arrive in escrow?** A confirmed Bitcoin
-transaction does not prove that the SRC-20 transfer inside it was valid. The seller's
-balance could have moved between listing and payment. So settlement reads the index and
-looks for the expected balance in the escrow address.
+**检查二：代币真的到达托管了吗？** 一笔已确认的比特币交易，并不能证明其中的 SRC-20 转账有效。从挂单到付款之间，卖方的余额可能已经变动。因此结算程序会读取索引，查看托管地址中是否有预期的余额。
 
-If that balance does not appear within the grace period, the order becomes **Failed**
-and the token transfer is **not** broadcast. The buyer's BTC stays in the escrow
-address. That is the whole reason the check exists.
+如果该余额没有在宽限期内出现，订单会变为 **Failed**（失败），并且**不会**广播交付交易。买方的 BTC 留在托管地址中。这就是设置这项检查的全部理由。
 
-## The clock
+## 时限
 
-| Wait | Length | What it governs |
+| 等待 | 时长 | 控制什么 |
 | --- | --- | --- |
-| Unsigned draft | 30 minutes | A prepared listing nobody signed expires, and its escrow keys are discarded |
-| Buyer lock | 30 minutes | A locked listing returns to the book |
-| Index grace period | 30 minutes | How long settlement waits for the expected balance before marking the order Failed |
-| Payment claim lease | 10 minutes | Makes a repeated payment confirmation safe rather than duplicating work |
-| Settlement claim lease | 10 minutes | Stops two workers settling the same order |
-| Confirmation depth | 2 blocks by default | How deep the settlement transaction must be before the order reads Filled. An operator can raise it |
-| Reorg watch window | 24 hours | How far back settled trades are re-checked |
+| 未签名草稿 | 30 分钟 | 没有人签名的已准备挂单会过期，其托管密钥会被丢弃 |
+| 买方锁定 | 30 分钟 | 被锁定的挂单回到订单簿 |
+| 索引宽限期 | 30 分钟 | 结算程序在把订单标记为失败之前，等待预期余额的时间 |
+| 付款认领租约 | 10 分钟 | 让重复的付款确认保持安全，而不是重复执行工作 |
+| 结算认领租约 | 10 分钟 | 防止两个结算程序处理同一订单 |
+| 确认深度 | 默认 2 个区块 | 代币转账要达到多深才会发送交付，以及交付要达到多深，订单才显示为已成交。运营人员可以调高 |
+| 重组监测窗口 | 24 小时 | 对多久以内的已结算交易进行重新检查 |
 
-Background passes run on their own schedule: expired locks are released about every
-minute, stale drafts about every minute, settlement about every two minutes, and the
-reorg watch about every ten.
+后台流程按各自的时间表运行：过期的锁定大约每一分钟释放一次，过时的草稿大约每一分钟清理一次，结算大约每两分钟运行一次，重组监测大约每十分钟运行一次。
 
-## Confirmation depth
+## 确认深度
 
-An order does not read **Filled** at the first confirmation. It waits for two blocks of
-depth by default. That depth is operator-configurable and bounded, so it can be raised
-but never set below one, and the ecosystem registry records confirmation policy as
-delegated to StampDEX rather than set at the Universe layer. An unknown chain tip counts as not settled, never as settled: if StampDEX cannot
-read the chain, it does not assume the best case.
+订单不会在第一次确认时就显示 **Filled**（已成交）。默认情况下，它会等到两个区块的深度。这个深度可由运营人员配置，并有范围限制，因此可以调高，但绝不能设为低于一。生态系统注册表记录：确认策略委托给 StampDEX，而不是在 Universe 这一层设定。链顶端未知时，视为未结算，绝不视为已结算：如果 StampDEX 无法读取链，它不会按最好的情况来假设。
 
-## Reorgs
+## 链重组
 
-Bitcoin can reorganise. StampDEX records the block hash and height at which a trade
-settled, and re-checks trades settled in the last 24 hours. If the settlement
-transaction has left the chain or moved to a different block, the order returns to
-awaiting confirmation and the normal settlement pass drives it again.
+比特币可能发生链重组。StampDEX 会记录交易结算时所在的区块哈希和高度，并重新检查最近 24 小时内结算的交易。如果结算交易已不在链上，或移到了另一个区块，订单会回到等待确认状态，由正常的结算流程再次推进。
 
-An unreadable chain reverses nothing. Failing to read a block is not treated as
-evidence that the block is gone.
+无法读取链时，不会撤销任何东西。读取区块失败，不会被当作该区块已经消失的证据。
 
-Two honest limits on this:
+这里有两点局限需要坦白说明：
 
-- The ecosystem registry records that Universe has no local rollback worker for either
-  protocol and relies on StampDEX and Counterparty state. `reconcile` is recorded as an
-  unsupported marketplace action for both.
-- The reorg path is covered by unit tests but has not been exercised end to end against
-  a real reorg. See [Release evidence](/docs-stampdex/zh-cn/project/release-evidence/).
+- 生态系统注册表记录：对于两个协议，Universe 都没有本地回滚程序，而是依赖 StampDEX 和 Counterparty 的状态。`reconcile` 被记录为两者都不支持的市场操作。
+- 重组处理路径有单元测试覆盖，但没有针对真实的重组进行过端到端演练。见[发布证据](/docs-stampdex/zh-cn/project/release-evidence/)。
 
-## Retrying is safe
+## 重试是安全的
 
-Confirming a payment twice with the same transaction id returns the answer already
-recorded rather than building or broadcasting anything a second time. Confirming with a
-different transaction id on the same order is refused outright. Reads and cancels are
-safe to retry.
+用相同的交易 ID 对一笔付款确认两次，会返回已经记录的答案，不会再次构建或广播任何东西。在同一订单上用不同的交易 ID 确认，会被直接拒绝。读取和取消都可以安全重试。
 
-## Related
+## 相关内容
 
-- [Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
-- [Recovery](/docs-stampdex/zh-cn/concepts/recovery/)
+- [订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
+- [交易恢复](/docs-stampdex/zh-cn/concepts/recovery/)

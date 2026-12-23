@@ -1,40 +1,19 @@
 ---
-import { isZh } from '../locale';
+import { isZh, docsBase } from '../locale';
 
 /** The developer path on the homepage: one real command, one link. */
 const endpoint = 'https://stamp.api.bitcoinuniverse.io/api/version';
 const zh = isZh(Astro.url);
 ---
 
-{
-  zh ? (
-    <p>网站读取的数据同样以公开 JSON API 提供。无需密钥，无需账户，不做跟踪。查询当前运行的版本：</p>
-  ) : (
-    <p>
-      The same data the site reads is available as a public JSON API. No key, no
-      account, no tracking. Ask the venue which build is serving you:
-    </p>
-  )
-}
-
 <div class="sd-scroll">
   <pre><code>curl -sS {endpoint}</code></pre>
 </div>
 
-{
-  zh ? (
-    <p>
-      响应会给出网站上每个数字背后的应用提交。继续阅读{' '}
-      <a href="/docs-stampdex/zh-cn/api/quickstart/">API 快速入门</a>。
-    </p>
-  ) : (
-    <p>
-      The response names the exact application commit behind every number on the
-      site. Continue with the{' '}
-      <a href="/docs-stampdex/api/quickstart/">API quick start</a>.
-    </p>
-  )
-}
+<p>
+  {zh ? '无需密钥，无需账户。' : 'No key. No account.'}{' '}
+  <a href={`${docsBase(zh)}/api/quickstart/`}>{zh ? 'API 快速入门' : 'API quick start'}</a>
+</p>
 
 <style>
   pre {

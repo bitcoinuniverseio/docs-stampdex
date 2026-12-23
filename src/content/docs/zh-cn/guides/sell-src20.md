@@ -1,8 +1,8 @@
 ---
-title: 出售 SRC-20 代币指南
-description: 将代币挂单至订单簿并坐等买家完成原子结算的全套操作流程。
+title: 出售 SRC-20
+description: 如何在 StampDEX 上挂出 SRC-20 代币、签署挂单意味着什么承诺、需要多少费用、挂单期间如何管理，以及它可能被拒绝的每一种情况。
 source:
-  path: orders prepare-listing and finalize, listing 部分签名的比特币交易 (PSBT) fingerprint validation
+  path: orders prepare-listing and finalize, listing PSBT fingerprint validation
   verified: "2026-09-01"
 contentType: reference
 audiences: [traders, collectors, developers]
@@ -15,95 +15,67 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/sell-src20/)
-:::
+**适合**：拥有受支持钱包的持有者。
+**目标**：在订单簿上以您指定的准确价格挂出有效挂单。
 
-**For:** a holder with a supported wallet.
-**Goal:** a live listing on the book at your exact price.
+**安全**：在买方付款之前，您的代币一直留在您的钱包中。您的签名允许届时把代币转入托管。挂单期间请不要移动这些代币：如果移走，交易就无法完成。取消挂单需要您的签名，因此其他任何人都无法取消或更改您的挂单。
 
-**Safety:** signing a listing commits those tokens to the listing escrow for as long as
-the listing lives. It does not lock the rest of your wallet. Cancelling needs your
-signature, so nobody else can cancel or alter your listing.
+## 准备工作
 
-## Prerequisites
+- 一个持有这些代币的[受支持钱包](/docs-stampdex/zh-cn/reference/wallets/)。钱包表格列出了每个钱包在这里能做什么，以及哪些尚未有人测试。OKX Wallet 无法在这里挂单，StampDEX 会隐藏该操作。
+- 少量 BTC，用于支付网络费。
+- 以每个代币多少 sat 表示的价格，且总价至少为 2,000 sat。
 
-- A [supported wallet](/docs-stampdex/zh-cn/reference/wallets/) holding the tokens. Listing
-  has been run end to end through Universe Wallet and UniSat. OKX Wallet cannot list
-  here at all, and StampDEX hides the action rather than showing a button that fails.
-- A little BTC for the 网络费用.
-- A price in sats per token, and a total of at least 2,000 sats.
+## 步骤
 
-## Steps
+1. **打开代币页面**，选择出售。
+2. **设置数量和价格**。在签署任何内容之前，StampDEX 会展示由此得出的总价、1.5% 的卖方服务费（最低 500 sat）以及网络费。
+3. **如果没有标记输出，请先提供一个**。挂单流程需要一个 548 sat 的小额锚定输出。如果您的钱包中没有，StampDEX 会先构建这笔交易，同样由您的钱包签名。
+4. **签署挂单**。您的钱包会显示挂单交易。您的签名使用 `SIGHASH_ALL | ANYONECANPAY`，只覆盖您自己的输入，因此挂单留在订单簿上时，您钱包中的其余资产仍可自由使用。
+5. **挂单生效**，价格就是您指定的准确价格。
 
-1. **Open the token page** and choose to sell.
-2. **Set amount and price.** StampDEX shows the resulting total, the 1.5% seller
-   服务费 with its 500 sat minimum, and the 网络费用, before anything is
-   signed.
-3. **Provide the marker output if you have none.** The listing flow needs a small
-   anchor output of 548 sats. If your wallet has none, StampDEX builds that transaction
-   first and your wallet signs it too.
-4. **Sign the listing.** Your wallet shows the listing transaction. Your signature
-   covers your own input only, using `SIGHASH_ALL | ANYONECANPAY`, which is why the
-   rest of your wallet stays free while the listing sits on the book.
-5. **The listing goes live** at your exact price.
+StampDEX 会把已签名的交易与它所准备的交易的结构指纹进行核对，托管地址则从已存储的草稿中读取，而不是接受浏览器传来的地址。不匹配的交易会被拒绝，不会发布。
 
-StampDEX checks the signed transaction against a structural fingerprint of the one it
-prepared, and the escrow addresses are read from the stored draft rather than accepted
-from the browser. A transaction that does not match is refused rather than published.
+## 预期结果
 
-## Expected result
+一个状态为 **Open**（开放）的订单，在订单簿和您的[投资组合](/docs-stampdex/zh-cn/guides/portfolio/)中可见，数量和价格与您设置的一致。
 
-An order in state **Open**, visible on the book and in your
-[portfolio](/docs-stampdex/zh-cn/guides/portfolio/), with your amount and your price.
-
-## How to verify
+## 如何核实
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/orders?tick=KEVIN&status=open"
 ```
 
-Your listing appears with `sellerAddress` matching yours, and
-`priceSatsPerToken * amount` equal to `totalPriceSats`.
+您的挂单会出现在结果中，其 `sellerAddress` 与您的地址一致，且 `priceSatsPerToken * amount` 等于 `totalPriceSats`。
 
-## While the listing is live
+## 挂单有效期间
 
-- **Cancel any time before a sale.** It needs your signature. See
-  [Cancel a listing](/docs-stampdex/zh-cn/guides/cancel-a-listing/).
-- **You cannot edit the price in place.** See
-  [Change a listing price](/docs-stampdex/zh-cn/guides/change-a-listing-price/).
-- **A buyer who locks and does not pay costs you nothing.** The lock lapses within
-  about half an hour and the listing returns to the book.
-- **An unsigned draft disappears after 30 minutes.** If you prepared a listing and
-  walked away, prepare it again.
+- **售出之前可随时取消**。需要您的签名。请参阅[取消挂单](/docs-stampdex/zh-cn/guides/cancel-a-listing/)。
+- **您不能直接修改价格**。请参阅[更改挂单价格](/docs-stampdex/zh-cn/guides/change-a-listing-price/)。
+- **买方锁定后不付款，不会让您付出任何代价**。锁定会在大约半小时内失效，挂单随后回到订单簿。
+- **未签名的草稿会在 30 分钟后消失**。如果您准备好挂单后离开了，请重新准备。
 
-## When it sells
+## 售出时
 
-The buyer pays, the payment confirms, the balance is verified, and settlement delivers
-the tokens and pays you the total minus your 服务费. The order page names each
-state and each transaction id. See
-[Settlement lifecycle](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/).
+买方付款，付款得到确认，余额得到核实，然后结算交付代币，并向您支付总价减去服务费后的金额。订单页面会列出每个状态和每个交易 ID。请参阅[结算生命周期](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)。
 
-## Common failure states
+## 常见失败状态
 
-| You see | What happened | What to do |
+| 您看到的 | 发生了什么 | 该怎么做 |
 | --- | --- | --- |
-| "Minimum total payment is 2000 sats" | Amount times price is below the floor | Raise the amount or the price |
-| "No stamp UTXO attached and no fallback dust UTXO (548 sats) available" | Your wallet has no anchor output and none could be built | Let StampDEX build the dust output first, then list |
-| "Listing draft has expired" | More than 30 minutes passed between preparing and signing | Prepare the listing again |
-| "signedListingPsbtHex does not match the prepared listing transaction" | What was signed is not what was prepared | Do not retry blindly. Reload and start again, and report it if it repeats |
-| "The listing anchor is spent or missing" | You spent the anchor output elsewhere | Use the repair path, or cancel and relist |
-| "Order already has a payment transaction and cannot be cancelled" | A buyer is already paying | Let settlement finish. The trade is in progress, not stuck |
+| "Minimum total payment is 2000 sats"（总付款额低于最低要求） | 数量乘以价格低于下限 | 提高数量或价格 |
+| "No stamp UTXO attached and no fallback dust UTXO (548 sats) available"（未附加 Stamp UTXO，也没有可用的备用粉尘 UTXO） | 您的钱包没有锚定输出，也无法构建一个 | 先让 StampDEX 构建粉尘输出，然后再挂单 |
+| "Listing draft has expired"（挂单草稿已过期） | 从准备到签名超过了 30 分钟 | 重新准备挂单 |
+| "signedListingPsbtHex does not match the prepared listing transaction"（signedListingPsbtHex 与准备好的挂单交易不匹配） | 所签署的内容不是所准备的内容 | 不要盲目重试。重新加载页面并从头开始，如果再次出现请报告 |
+| "The listing anchor is spent or missing"（挂单锚定输出已被花费或缺失） | 您在别处花费了锚定输出 | 使用修复途径，或取消后重新挂单 |
+| "Order already has a payment transaction and cannot be cancelled"（订单已有付款交易，无法取消） | 已有买方正在付款 | 让结算完成。交易正在进行，并没有卡住 |
 
-## Recovery path
+## 恢复途径
 
-A listing whose anchor was spent, or whose backing balance moved, is not left on the
-book to waste a buyer's time: the collateral check removes it when it proves invalid,
-and a diagnosis route reports which specific condition failed rather than a generic
-error. See [Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+如果挂单的锚定输出已被花费，或支撑它的余额已被转走，该挂单不会留在订单簿上浪费买方的时间：抵押检查在证明它无效时会将其移除，诊断路由会报告具体哪项条件未通过，而不是给出笼统的错误。请参阅[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-## Related
+## 相关内容
 
-- [Cancel a listing](/docs-stampdex/zh-cn/guides/cancel-a-listing/)
-- [Fees](/docs-stampdex/zh-cn/reference/fees/)
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
+- [取消挂单](/docs-stampdex/zh-cn/guides/cancel-a-listing/)
+- [费用](/docs-stampdex/zh-cn/reference/fees/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)

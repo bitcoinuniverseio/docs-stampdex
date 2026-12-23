@@ -1,6 +1,6 @@
 ---
-title: 平台功能与限制清单
-description: StampDEX 平台支持与不支持功能的完整清单，严格依据最新应用发布代码验证。
+title: 能做什么，不能做什么
+description: StampDEX 为 Bitcoin Stamps 和 SRC-20 支持的市场操作的确切清单，并附上每项不支持操作的记录原因。
 source:
   repo: bitcoinuniverseio/core, published as a snapshot in bitcoinuniverseio/docs-platform
   path: backend/packages/ecosystem-contracts/lib/protocols.js
@@ -17,81 +17,53 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/capabilities/)
-:::
-
-
-
 import ActionTable from '../../../components/ActionTable.astro';
 
-A route existing in a product is not the same as an action working. This page is
-generated from the Bitcoin Universe ecosystem capability registry, so what you read
-here is what the platform records as true, not what somebody hoped to ship.
+产品中存在某个路由，不等于对应的操作可以使用。本页由 Bitcoin Universe 生态系统能力注册表生成，所以您在这里读到的是平台记录为真实的内容，而不是某个人希望发布的内容。
 
-Both protocols are marketplace-owned by StampDEX, with `availability: enabled` and
-`mode: external-execution`.
+两个协议的市场都归 StampDEX 所有，其设置为 `availability: enabled` 和 `mode: external-execution`。
 
-## What external execution means
+## 外部执行是什么意思
 
-Trades are executed through StampDEX, an external venue, rather than inside Bitcoin
-Universe products. A Universe wallet or explorer can show you a stamp or a token
-balance, but the order book, the matching, and the settlement are StampDEX's. If
-StampDEX is down, those actions are unavailable even though the assets themselves are
-untouched on Bitcoin.
+交易通过 StampDEX 这个外部交易场所执行，而不是在 Bitcoin Universe 的产品内部执行。Universe 的钱包或区块浏览器可以向您显示一枚 Stamp 或一个代币余额，但订单簿、撮合和结算都属于 StampDEX。如果 StampDEX 停止服务，这些操作就无法使用，尽管资产本身在比特币上不受影响。
 
-The practical consequences:
+实际影响如下：
 
-- The order book you trade against is StampDEX's, not a Universe-internal book.
-- Ownership resolution runs through the StampDEX and Counterparty indexers.
-- Universe does not compare the provider's chain tip against Bitcoin's own tip, and
-  does not enforce a lag threshold. See [Freshness](/docs-stampdex/zh-cn/concepts/freshness/).
+- 您交易所用的订单簿是 StampDEX 的，不是 Universe 内部的订单簿。
+- 所有权的判定通过 StampDEX 和 Counterparty 的索引器进行。
+- Universe 不会把提供方的链顶端与比特币自身的链顶端进行比较，也不强制执行滞后阈值。见[数据新鲜度](/docs-stampdex/zh-cn/concepts/freshness/)。
 
 ## Bitcoin Stamps
 
 <ActionTable protocol="stamps" />
 
-The action worth reading twice is `update-listing`. You cannot change the price of a
-live stamp listing. There is no atomic listing update, so the only way to move a price
-is to cancel the listing and create a new one. That is a real transaction with a real
-网络费用, and there is a window in between where the stamp is not for sale. See
-[Change a listing price](/docs-stampdex/zh-cn/guides/change-a-listing-price/).
+最值得多读一遍的操作是 `update-listing`。您不能更改一个有效 Stamp 挂单的价格。由于没有原子式的挂单更新，调整价格的唯一办法是取消挂单，再创建一个新的。这是一笔真实的交易，要付真实的网络费，而且中间有一段时间该 Stamp 不在出售。见[修改挂单价格](/docs-stampdex/zh-cn/guides/change-a-listing-price/)。
 
-`sell`, `make-offer`, `accept-offer` and `cancel-offer` are all unsupported for stamps
-because there is no executable offer workflow on this marketplace surface. `settle` and
-`reconcile` are unsupported because this surface has no settle or reconcile authority:
-a stamp sale completes through a Counterparty dispense that Bitcoin confirms, and
-nothing at the marketplace layer can force or unwind it.
+`sell`、`make-offer`、`accept-offer` 和 `cancel-offer` 对 Stamps 全部不支持，因为这个市场界面没有可执行的报价流程。`settle` 和 `reconcile` 不支持，因为这个界面没有结算或对账的权限：Stamp 的出售通过由比特币确认的 Counterparty 发放来完成，市场这一层没有任何东西能强制执行或撤销它。
 
 ## SRC-20
 
 <ActionTable protocol="src20" />
 
-SRC-20 supports two actions that stamps do not: `cancel-offer` and `settle`. `settle`
-is what the settlement worker exercises when it verifies the token balance and
-broadcasts the transfer; see
-[Settlement lifecycle](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/).
-`update-listing` is unsupported here for the same reason as stamps, and `make-offer`
-and `accept-offer` are unsupported because there is no executable offer workflow.
+SRC-20 支持两项 Stamps 不支持的操作：`cancel-offer` 和 `settle`。结算程序核实代币余额并广播转账时，执行的就是 `settle`；见[结算生命周期](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)。`update-listing` 在这里不支持，原因与 Stamps 相同；`make-offer` 和 `accept-offer` 不支持，因为没有可执行的报价流程。
 
-## The short version
+## 简要版本
 
 | | Bitcoin Stamps | SRC-20 |
 | --- | --- | --- |
-| Browse, search, view activity | Yes | Yes |
-| List for sale | Yes | Yes |
-| Take a listing down | Yes | Yes |
-| Change the price of a live listing | No, cancel and relist | No, cancel and relist |
-| Buy | Yes | Yes |
-| Make or accept an offer | No | No |
-| Cancel an offer | No | Yes |
-| Settle at the marketplace layer | No | Yes |
-| Reconcile after a reorg | No | No |
+| 浏览、搜索、查看活动 | 是 | 是 |
+| 挂单出售 | 是 | 是 |
+| 撤下挂单 | 是 | 是 |
+| 更改有效挂单的价格 | 否，需取消后重新挂单 | 否，需取消后重新挂单 |
+| 购买 | 是 | 是 |
+| 提出或接受报价 | 否 | 否 |
+| 取消报价 | 否 | 是 |
+| 在市场层结算 | 否 | 是 |
+| 链重组后对账 | 否 | 否 |
 
-## Related
+## 相关内容
 
-- [Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
-- [Offers](/docs-stampdex/zh-cn/concepts/offers/)
-- [Capability matrix](/docs-stampdex/zh-cn/reference/capability-matrix/), the same data with
-  the raw registry fields
+- [订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
+- [报价](/docs-stampdex/zh-cn/concepts/offers/)
+- [能力矩阵](/docs-stampdex/zh-cn/reference/capability-matrix/)，相同的数据，附有注册表原始字段

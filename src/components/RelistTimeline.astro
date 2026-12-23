@@ -1,17 +1,18 @@
 ---
 import Flow from './Flow.astro';
 
-/** What changing a price costs: two signatures, two fees and a gap. */
+/** What changing a price costs: two signatures and a gap. */
 ---
 
 <Flow
   label="Changing a price means cancel and relist"
   steps={[
-    { label: 'Listing A is open', sub: 'At the old price', side: 'ask', next: 'You sign, network fee 1' },
-    { label: 'Cancelled', sub: 'Tokens come back to you', side: 'none', next: 'The gap' },
-    { label: 'Not for sale', sub: 'Nobody can buy it', side: 'none', next: 'You sign, network fee 2' },
+    { label: 'Listing A is open', sub: 'At the old price', side: 'ask', next: 'You sign to cancel' },
+    { label: 'Cancelled', sub: 'Off the book', side: 'none', next: 'The gap' },
+    { label: 'Not for sale', sub: 'Nobody can buy it', side: 'none', next: 'You sign the new listing' },
     { label: 'Listing B is open', sub: 'At the new price, with a new order ID', side: 'ask' },
   ]}
 >
-  Two signatures, two network fees, and a short time when nobody can buy it.
+  Two signatures, and a short time when nobody can buy it. A stamp also pays a network
+  fee to close and to open its dispenser.
 </Flow>

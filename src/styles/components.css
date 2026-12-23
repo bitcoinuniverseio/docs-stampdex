@@ -467,63 +467,6 @@
   color: var(--sd-brand-accent);
 }
 
-/* Task launcher: what do you want to do */
-.sd-tasks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 0.7rem;
-  margin: 1.4rem 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sd-tasks li {
-  margin: 0;
-}
-
-.sd-tasks a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  height: 100%;
-  border: 1px solid var(--sd-rule);
-  border-radius: var(--sd-r-md);
-  background: var(--sd-panel);
-  padding: 0.8rem 0.9rem;
-  text-decoration: none;
-  box-shadow: var(--sd-shadow-1);
-}
-
-.sd-tasks a:hover {
-  border-color: var(--sd-rule-strong);
-  box-shadow: var(--sd-shadow-2);
-}
-
-.sd-tasks a:focus-visible {
-  outline: 2px solid var(--sd-focus);
-  outline-offset: 2px;
-}
-
-.sd-tasks .sd-task-title {
-  font-weight: 640;
-  font-size: 0.94rem;
-  color: var(--sd-ink);
-}
-
-.sd-tasks a:hover .sd-task-title {
-  color: var(--sd-brand-text);
-}
-
-:root[data-theme='dark'] .sd-tasks a:hover .sd-task-title {
-  color: var(--sd-brand-accent);
-}
-
-.sd-tasks .sd-task-sub {
-  font-size: 0.8rem;
-  color: var(--sd-muted);
-  line-height: 1.45;
-}
-
 /* Audience paths */
 .sd-audiences {
   display: grid;
@@ -546,10 +489,19 @@
 }
 
 /* Tape: small facts about the venue itself */
-.sd-home-lede {
-  font-size: 1.05rem;
-  line-height: 1.65;
-  max-width: var(--sd-measure-text);
+/* The home page uses the full width: its sections are pictures, not prose. */
+.sl-markdown-content:has(.sd-tiles) {
+  max-width: none;
+}
+
+.sl-markdown-content:has(.sd-tiles) :is(.sl-heading-wrapper.level-h2, h2:not(.sl-heading-wrapper > h2)) {
+  margin-top: 3.4rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sl-markdown-content:has(.sd-tiles) h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
 }
 
 /* Section divider: the perforation motif, restrained. */
@@ -734,27 +686,4 @@
   );
   background-size: 14px 6px;
   background-repeat: repeat-x;
-}
-
-/* Layered venue presentation on the homepage: desktop captures left, the
- * phone capture pinned beside them on wide screens. */
-.sd-venue-phone .sd-shot {
-  max-width: 16rem;
-  margin-inline: auto;
-}
-
-@media (min-width: 60rem) {
-  .sd-venue {
-    display: grid;
-    grid-template-columns: minmax(0, 2.5fr) minmax(9rem, 1fr);
-    gap: 1.1rem;
-    align-items: start;
-  }
-
-  .sd-venue-phone {
-    grid-column: 2;
-    grid-row: 1;
-    position: sticky;
-    top: calc(var(--sl-nav-height) + 1rem);
-  }
 }

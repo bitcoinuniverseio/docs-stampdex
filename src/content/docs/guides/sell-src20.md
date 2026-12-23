@@ -18,15 +18,16 @@ lastReviewedBy: docs-stampdex maintainers
 **For:** a holder with a supported wallet.
 **Goal:** a live listing on the book at your exact price.
 
-**Safety:** signing a listing commits those tokens to the listing escrow for as long as
-the listing lives. It does not lock the rest of your wallet. Cancelling needs your
+**Safety:** your tokens stay in your wallet until a buyer pays. Your signature lets that
+sale move them into escrow then. Keep the tokens there while the listing is live: if you
+move them, the sale cannot complete. Cancelling needs your
 signature, so nobody else can cancel or alter your listing.
 
 ## Prerequisites
 
-- A [supported wallet](/docs-stampdex/reference/wallets/) holding the tokens. Listing
-  has been run end to end through Universe Wallet and UniSat. OKX Wallet cannot list
-  here at all, and StampDEX hides the action rather than showing a button that fails.
+- A [supported wallet](/docs-stampdex/reference/wallets/) holding the tokens. The
+  wallet table shows what each wallet can do here and what nobody has tested yet. OKX
+  Wallet cannot list here, and StampDEX hides the action.
 - A little BTC for the network fee.
 - A price in sats per token, and a total of at least 2,000 sats.
 

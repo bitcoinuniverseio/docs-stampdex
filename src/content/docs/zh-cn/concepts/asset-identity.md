@@ -1,6 +1,6 @@
 ---
-title: 资产身份识别机制
-description: 比特币 Stamps 与 SRC-20 代币如何在区块链交易中确立唯一身份。
+title: 资产身份
+description: 在 StampDEX 上，哪些事实能确定一个 SRC-20 代币和一枚 Bitcoin Stamp 的身份，让仿冒品无法借用真资产的声誉。
 source:
   path: market aggregation identity fields, stamp detail fields
   verified: "2026-09-01"
@@ -15,84 +15,63 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/asset-identity/)
-:::
+两种不同的资产可以同名。本页说明这里用哪些事实来识别一项资产，让您始终清楚自己买的是什么。
 
+## SRC-20 代币
 
+只凭代码无法确定是哪个代币，部署才可以。每个代币都带有：
 
-Two different assets can share a name. This page says which facts identify an asset
-here, so you always know what you are buying.
+- 代码
+- 部署交易哈希
+- 部署所在的区块和时间
+- 创建者地址
+- 最大供应量和已铸造供应量
+- 持有者数量
 
-## SRC-20 tokens
+部署交易会显示在三个地方，您不必只凭代码就相信一个代币：
 
-A ticker alone does not identify a token. The deployment does. Every token carries:
+- 市场列表，在代码旁边单独的一列
+- 每一条搜索结果
+- 代币页面，在价格上方
 
-- the ticker
-- the deployment transaction hash
-- the deployment block and time
-- the creator address
-- the max supply and minted supply
-- the holder count
+购买前，请核对部署交易与您研究过的代币是否一致。仿冒的部署无论代码写成什么，交易哈希和区块都不同。
 
-The deployment transaction appears in three places, so you never have to take a ticker
-on trust:
+搜索从不合并代码相同的两个部署。如果存在两个，您会看到两行，各自带有自己的交易，由您来选择。代币列表以代码加部署交易作为键，从不只用代码，因为只用代码会把两个部署中的第二个当作重复项丢掉。
 
-- the market board, in its own column beside the ticker
-- every search result
-- the token page, above the price
+如果没有任何数据源报告某一行的部署，这一行会直接说明，不会退回到只用代码。该行来源映射中的身份字段为 `none`，部署交易为 null。
 
-Before you buy, check the deployment transaction matches the token you researched. A
-copycat deployment has a different transaction hash and block, whatever its ticker says.
-
-Search never merges two deployments that share a ticker. If two exist, you see both
-rows with their own transactions, and you choose. A list of tokens is keyed on the
-ticker plus the deployment transaction, never on the ticker alone, because keying on
-the ticker would drop the second of two deployments as if it were a duplicate.
-
-When no source reported a deployment for a row, the row says so. It does not fall back
-to the ticker. The identity field in the row's source map reads `none`, and the
-deployment transaction is null.
-
-See [Deployment identity](/docs-stampdex/zh-cn/concepts/deployment-identity/) for the URL
-form and the resolution states.
+URL 的形式和各种解析状态见[部署身份](/docs-stampdex/zh-cn/concepts/deployment-identity/)。
 
 ## Bitcoin Stamps
 
-A stamp's identity is a set of on-chain facts:
+一枚 Stamp 的身份是一组链上事实：
 
-| Fact | Field |
+| 事实 | 字段 |
 | --- | --- |
-| Stamp number | `stamp` |
-| Counterparty asset id | `cpid` |
-| The transaction that created it | transaction hash |
-| Creator address | creator |
-| The exact bytes | file hash and file size |
-| How many exist | supply, and whether issuance is locked |
-| What kind of file | mime type |
+| Stamp 编号 | `stamp` |
+| Counterparty 资产 ID | `cpid` |
+| 创建它的交易 | 交易哈希 |
+| 创建者地址 | 创建者 |
+| 确切的字节内容 | 文件哈希和文件大小 |
+| 存在多少份 | 供应量，以及发行是否已锁定 |
+| 文件类型 | MIME 类型 |
 
-The artwork bytes live on the Bitcoin chain. The file hash on the stamp page is the
-hash of those exact bytes, so nobody can swap the image after the fact.
+图像的字节存放在比特币链上。Stamp 页面上的文件哈希就是这些字节的哈希，所以没有人能在事后替换图像。
 
-## Looking up a transaction
+## 查询交易
 
-Paste a 64 character transaction id into search and StampDEX offers both things it
-could be: the stamp with that transaction, and the SRC-20 deployment with that
-transaction. It picks neither for you.
+把 64 个字符的交易 ID 粘贴到搜索框，StampDEX 会同时给出两种可能：该交易对应的 Stamp，以及该交易对应的 SRC-20 部署。它不会替您选择其中任何一个。
 
-## Collections are metadata
+## 合集是元数据
 
-A collection is curated metadata grouping stamps. Membership comes from the collection
-index, not from the chain, so StampDEX names the source of collection data on the page.
-See [Collection pages](/docs-stampdex/zh-cn/guides/collection-pages/).
+合集是把多枚 Stamp 归为一组的人工整理元数据。成员关系来自合集索引，而不是来自链上，因此 StampDEX 会在页面上注明合集数据的来源。见[合集页面](/docs-stampdex/zh-cn/guides/collection-pages/)。
 
-## The rule behind all of it
+## 这一切背后的规则
 
-Identity facts sit next to price facts, so a look-alike cannot borrow a real asset's
-reputation. When a fact is unavailable, the page says unknown. It never guesses.
+身份事实与价格事实并排显示，仿冒品就无法借用真资产的声誉。某项事实无法获得时，页面会显示未知，从不猜测。
 
-## Related
+## 相关内容
 
-- [Deployment identity](/docs-stampdex/zh-cn/concepts/deployment-identity/)
-- [Unknown is not zero](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)
-- [Token pages](/docs-stampdex/zh-cn/guides/token-pages/)
+- [部署身份](/docs-stampdex/zh-cn/concepts/deployment-identity/)
+- [未知不等于零](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)
+- [代币页面](/docs-stampdex/zh-cn/guides/token-pages/)

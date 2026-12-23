@@ -1,6 +1,6 @@
 ---
 title: 订单数据 API
-description: 查询全网挂单、撮合状态与订单生命周期的标准化公开接口。
+description: "通过 StampDEX API 读取和创建 SRC-20 挂单，每个写操作所需的钱包挑战，以及订单返回的字段。"
 source:
   path: orders controller, order response shape, wallet action challenge service
   verified: "2026-09-01"
@@ -15,86 +15,73 @@ releaseStatus: preview
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页说明本地未发布的修复。经典 SRC-20 订单使用托管地址，并非非托管或原子结算。签署部分签名的比特币交易 (PSBT) 前请核对资产、网络和费用。
-:::
+基础路径：`/api/v1/orders`。
 
+读取路由是开放的。写入路由会构建必须由您的钱包签名的交易；没有您的签名，任何资产都不会移动。
 
+目前还没有使用真实钱包的测试记录覆盖本页内容。
 
-Base path: `/api/v1/orders`.
+## 候选版本的执行响应
 
-Read routes are open. Write routes build transactions your wallet must sign; nothing
-moves without your signature.
+GET /api/v1/orders/:id 新增 executionSummary 第 1 版，包含 orderId，带完整限定的 chain/network/protocol/deployTx/tick，status，currentStep，观测到的 payment/tokenTransfer/delivery，来源新鲜度，fundsLocation，nextAction 和 completionVerified。未知的观测值保持为 null。仅凭历史上的 Filled 状态，不能证明当前已经完成。响应不包含 WIF、原始签名载荷和授权材料。
 
-No recorded test with a real wallet covers this page yet.
+新挂单会把确切的部署绑定到经过验证的第一方来源。批量结果会保留每个订单、身份、锁定、付款关联、状态和结构化错误。确认失败时，已知的付款仍会与订单保持关联。重试前请先核对同一个订单；不要仅凭浏览器的提示再次付款。
 
-## Candidate execution response
+## 授权写操作
 
-GET /api/v1/orders/:id adds executionSummary version 1 with orderId, qualified chain/network/protocol/deployTx/tick, status, currentStep, observed payment/tokenTransfer/delivery, source freshness, fundsLocation, nextAction and completionVerified. Unknown observations stay null. Historical Filled state alone does not establish current completion. The response excludes WIFs, raw signed payloads and authorization material.
+每个写操作都需要一次性操作挑战（challenge）。
 
-New listings bind the exact deployment to the verified first-party source. Bulk results retain each order, identity, lock, payment association, state and structured error. A known payment stays attached when confirmation fails. Reconcile that same order before retrying; do not pay again from a browser hint.
+1. 向 `POST /api/v1/orders/challenges` 发送钱包地址、操作 id，以及您打算发送的确切请求。服务器会规范化该请求，并直接拒绝未知字段。
+2. 它返回挑战 id、nonce、一条消息和过期时间。
+3. 您的钱包对这条消息签名。消息写明操作、您的地址、规范化请求的哈希、nonce 和过期时间。
+4. 发送写操作请求时带上四个请求头：钱包地址、签名、挑战 id 和 nonce。
 
-## Authorising a mutation
+挑战的有效期为五分钟，绑定到一个操作和一个请求体，并且只能使用一次。签名后更改请求体会使其失效。
 
-Every mutation needs a one-time action challenge.
+## 路由
 
-1. `POST /api/v1/orders/challenges` with the wallet address, the action id, and the
-   exact request you intend to send. The server normalises the request and rejects
-   unknown fields outright.
-2. It returns a challenge id, a nonce, a message, and an expiry.
-3. Your wallet signs that message. It names the action, your address, a hash of the
-   normalised request, the nonce, and the expiry.
-4. Send the mutation with four headers: the wallet address, the signature, the
-   challenge id, and the nonce.
-
-A challenge lives five minutes, is bound to one action and one request body, and is
-consumed once. Changing the body after signing invalidates it.
-
-## Routes
-
-| Method | Path | Does |
+| 方法 | 路径 | 作用 |
 | --- | --- | --- |
-| GET | `/` | List orders |
-| GET | `/:id` | One order in detail |
-| POST | `/challenges` | Request an action challenge |
-| POST | `/ensure-dust-utxo` | Build a dust output transaction when the seller has none |
-| POST | `/prepare-listing` | Build the listing transaction and the escrow addresses |
-| POST | `/` | Finalize a signed draft into an open listing |
-| DELETE | `/:id` | Cancel a listing |
-| POST | `/:id/reprice` | Replace an open listing with one at a new price |
-| POST | `/:id/repair` | Rebuild a listing whose anchor was spent |
-| POST | `/:id/split` | Split one listing into several lots |
-| POST | `/split/finalize` | Finalize a split group atomically |
-| POST | `/:id/fill` | Start a buy and receive payment instructions |
-| POST | `/:id/confirm-payment` | Report the payment transaction id |
-| POST | `/:id/release` | Return a lock you are not going to use |
-| POST | `/bulk-fill` | Start several buys in one transaction |
-| POST | `/bulk-confirm-payment` | Confirm several payments |
-| GET | `/:id/diagnosis` | Why a listing of yours is not fillable |
-| GET | `/seller/:sellerAddress/optimizer` | Seller-side listing analysis |
+| GET | `/` | 列出订单 |
+| GET | `/:id` | 单个订单的详情 |
+| POST | `/challenges` | 请求操作挑战 |
+| POST | `/ensure-dust-utxo` | 卖方没有粉尘输出时，构建一笔创建粉尘输出的交易 |
+| POST | `/prepare-listing` | 构建挂单交易和托管地址 |
+| POST | `/` | 将已签名的草稿最终确定为开放挂单 |
+| DELETE | `/:id` | 取消挂单 |
+| POST | `/:id/reprice` | 用新价格的挂单替换开放挂单 |
+| POST | `/:id/repair` | 重建锚点已被花费的挂单 |
+| POST | `/:id/split` | 将一个挂单拆分成多份 |
+| POST | `/split/finalize` | 以原子方式最终确定一个拆分组 |
+| POST | `/:id/fill` | 开始购买并获取付款说明 |
+| POST | `/:id/confirm-payment` | 报告付款交易 id |
+| POST | `/:id/release` | 归还您不打算使用的锁定 |
+| POST | `/bulk-fill` | 在一笔交易中开始多笔购买 |
+| POST | `/bulk-confirm-payment` | 确认多笔付款 |
+| GET | `/:id/diagnosis` | 您的某个挂单为什么无法成交 |
+| GET | `/seller/:sellerAddress/optimizer` | 面向卖方的挂单分析 |
 
-The last two need a read-scope wallet proof rather than an action challenge.
+最后两个路由需要只读范围的钱包证明，而不是操作挑战。
 
-Bulk routes accept at most 20 order ids. A split takes between 2 and 10 lots, and the
-lot amounts must sum to the original amount.
+批量路由最多接受 20 个订单 id。拆分可分为 2 到 10 份，各份数量之和必须等于原数量。
 
-## Listing orders
+## 查询订单列表
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/orders?tick=SEX&status=open"
 ```
 
-| Parameter | Meaning |
+| 参数 | 含义 |
 | --- | --- |
-| `tick` | Filter by ticker |
-| `status` | One of the [order states](/docs-stampdex/zh-cn/reference/order-states/) |
-| `walletAddress` | Filter to one address |
-| `page` | From 1, default 1 |
-| `limit` | 1 to 100, default 20 |
+| `tick` | 按代码筛选 |
+| `status` | [订单状态](/docs-stampdex/zh-cn/reference/order-states/)之一 |
+| `walletAddress` | 只看某个地址 |
+| `page` | 从 1 开始，默认 1 |
+| `limit` | 1 到 100，默认 20 |
 
-The response is `{ "data": [...], "total": n }`.
+响应格式为 `{ "data": [...], "total": n }`。
 
-An open order looks like this, with fields trimmed:
+开放订单如下所示，部分字段已省略：
 
 ```json
 {
@@ -108,36 +95,31 @@ An open order looks like this, with fields trimmed:
 }
 ```
 
-`priceSatsPerToken * amount` always equals `totalPriceSats`. The API refuses to serve a
-price the total contradicts.
+`priceSatsPerToken * amount` 始终等于 `totalPriceSats`。如果单价与总价矛盾，API 会拒绝提供该价格。
 
-## What an order never returns
+## 订单绝不会返回的内容
 
-Escrow private keys, the signed listing transaction hex, and the settlement transaction
-hex are never returned by any route. They exist server side, encrypted, and are
-discarded when a draft expires.
+任何路由都绝不会返回托管私钥、已签名挂单交易的十六进制数据和结算交易的十六进制数据。它们以加密形式存放在服务器端，并在草稿过期时丢弃。
 
-## Common failures
+## 常见失败
 
-| Status | Message you may see | Meaning |
+| 状态码 | 您可能看到的消息 | 含义 |
 | --- | --- | --- |
-| 401 | "Wallet action challenge is invalid or expired" | The challenge outlived its five minutes, or was already used |
-| 401 | "Wallet action signature is invalid" | The signature does not verify for that address |
-| 401 | "Wallet does not own this order" | You are acting as a different address |
-| 400 | "Order action request has invalid fields" | The body carried a field the action does not accept |
-| 400 | "Minimum total payment is 2000 sats" | The listing total is below the floor |
-| 400 | "signedListingPsbtHex does not match the prepared listing transaction" | What was signed is not what was prepared |
-| 404 | "Order not found" | No such order |
-| 409 | "This item is currently being purchased by another buyer" | Somebody else holds the lock |
-| 409 | "Order already has a payment confirmation in progress" | A confirmation is already being processed |
-| 410 | "Order has expired" | The listing or the lock ran out of time |
+| 401 | "Wallet action challenge is invalid or expired" | 挑战无效或已过期：它超过了五分钟有效期，或者已被使用 |
+| 401 | "Wallet action signature is invalid" | 签名无效：该签名无法通过该地址的验证 |
+| 401 | "Wallet does not own this order" | 该订单不属于此钱包：您正在以另一个地址操作 |
+| 400 | "Order action request has invalid fields" | 请求字段无效：请求体包含该操作不接受的字段 |
+| 400 | "Minimum total payment is 2000 sats" | 付款总额未达最低要求：挂单总价低于下限 |
+| 400 | "signedListingPsbtHex does not match the prepared listing transaction" | 签名的内容与准备好的挂单交易不一致 |
+| 404 | "Order not found" | 没有这个订单 |
+| 409 | "This item is currently being purchased by another buyer" | 另一位买方正在购买：锁定在别人手中 |
+| 409 | "Order already has a payment confirmation in progress" | 已有一个付款确认正在处理 |
+| 410 | "Order has expired" | 订单已过期：挂单或锁定已超时 |
 
-The full user-facing walkthrough is in
-[Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/) and
-[Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+面向用户的完整说明请参阅[订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)和[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-## Related
+## 相关内容
 
-- [Order states](/docs-stampdex/zh-cn/reference/order-states/)
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
-- [Worked examples](/docs-stampdex/zh-cn/api/examples/)
+- [订单状态](/docs-stampdex/zh-cn/reference/order-states/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
+- [调用示例](/docs-stampdex/zh-cn/api/examples/)

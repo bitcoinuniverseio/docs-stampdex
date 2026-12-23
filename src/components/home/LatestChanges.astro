@@ -44,17 +44,7 @@ for (const sentence of sentences) {
 summary = summary.trim() || (zh ? '详情请见变更日志。' : 'See the changelog for details.');
 const changelogHref = `${docsBase(zh)}/project/changelog/`;
 
-const entries = [
-  { date: heading, summary },
-  ...(sections[1]
-    ? [
-        {
-          date: (sections[1] ?? '').trim().split('\n')[0].trim(),
-          summary: zh ? '上一条记录，以及其中的更正。' : 'Previous entry, with the corrections it recorded.',
-        },
-      ]
-    : []),
-];
+const entries = [{ date: heading, summary }];
 ---
 
 <ul class="sd-changes">

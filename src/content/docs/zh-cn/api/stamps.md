@@ -1,6 +1,6 @@
 ---
 title: Stamps 资产 API
-description: 根据编号、哈希或创作者地址检索比特币 Stamps 详细元数据。
+description: "通过 StampDEX API 查询比特币 Stamps、合集、分发器和钱包持仓，包括如何区分没有在售与无法查询。"
 source:
   path: stamps controller, collections controller, stamps market service
   verified: "2026-09-01"
@@ -15,86 +15,72 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/api/stamps/)
-:::
-
-
-
-Base path: `/api/v1`.
+基础路径：`/api/v1`。
 
 ## Stamps
 
-| Method | Path | Returns |
+| 方法 | 路径 | 返回内容 |
 | --- | --- | --- |
-| GET | `/stamps` | The stamp index |
-| GET | `/stamps/search` | Stamp search, by `q` |
-| GET | `/stamps/:id` | One stamp in detail |
-| POST | `/stamps/details` | Up to 24 stamp details in one call, body `{ "stampIds": [...] }` |
-| GET | `/stamps/balance/:address` | The stamps a wallet holds |
-| GET | `/stamps/:id/holders` | Who holds a stamp |
-| GET | `/stamps/:id/dispensers` | Open and closed dispensers for a stamp |
-| GET | `/stamps/:id/dispenses` | Completed dispenses |
-| GET | `/stamps/:id/best-dispenser` | The cheapest open dispenser with stock |
-| POST | `/stamps/best-dispensers` | The same, for a batch of stamps |
-| GET | `/stamps/wallet/:address/dispensers` | Every dispenser an address operates |
-| GET | `/stamps/market/overview` | Market overview |
-| GET | `/stamps/market/rankings` | Ranked listings |
-| GET | `/stamps/discovery` | Discovery picks |
+| GET | `/stamps` | Stamp 索引 |
+| GET | `/stamps/search` | 按 `q` 搜索 Stamp |
+| GET | `/stamps/:id` | 单个 Stamp 的详情 |
+| POST | `/stamps/details` | 一次请求最多获取 24 个 Stamp 的详情，请求体为 `{ "stampIds": [...] }` |
+| GET | `/stamps/balance/:address` | 某个钱包持有的 Stamp |
+| GET | `/stamps/:id/holders` | 某个 Stamp 的持有者 |
+| GET | `/stamps/:id/dispensers` | 某个 Stamp 的开放和已关闭的 Counterparty 分发器 |
+| GET | `/stamps/:id/dispenses` | 已完成的分发 |
+| GET | `/stamps/:id/best-dispenser` | 有库存的最便宜的开放分发器 |
+| POST | `/stamps/best-dispensers` | 同上，用于一批 Stamp |
+| GET | `/stamps/wallet/:address/dispensers` | 某个地址运营的所有分发器 |
+| GET | `/stamps/market/overview` | 市场概览 |
+| GET | `/stamps/market/rankings` | 挂单排名 |
+| GET | `/stamps/discovery` | 发现页精选 |
 
-`/stamps` takes `page` and `limit`, with `limit` capped at 100.
+`/stamps` 接受 `page` 和 `limit`，其中 `limit` 最大为 100。
 
-## Collections
+## 合集
 
-| Method | Path | Returns |
+| 方法 | 路径 | 返回内容 |
 | --- | --- | --- |
-| GET | `/collections` | Stamp collections. `includeMarketData=true` attaches cached per-collection market data |
-| GET | `/collections/:id` | One collection in detail |
+| GET | `/collections` | Stamp 合集。`includeMarketData=true` 会附上每个合集的缓存市场数据 |
+| GET | `/collections/:id` | 单个合集的详情 |
 
-## Example
+## 示例
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/stamps?limit=1"
 ```
 
-Each stamp row carries its number as `stamp`, the Counterparty asset id as `cpid`, the
-creator address, supply, whether it is locked, the mime type, the transaction hash, and
-the file hash and size. That combination is the stamp's identity. See
-[Asset identity](/docs-stampdex/zh-cn/concepts/asset-identity/).
+每一行 Stamp 都带有编号 `stamp`、Counterparty 资产 id `cpid`、创作者地址、供应量、是否已锁定、MIME 类型、交易哈希，以及文件哈希和大小。这些信息合在一起就是该 Stamp 的身份。请参阅[资产身份](/docs-stampdex/zh-cn/concepts/asset-identity/)。
 
-## Best dispenser
+## 最优分发器
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/stamps/1472320/best-dispenser"
 ```
 
-The cheapest open dispenser that still has stock, by asking rate ascending. The batch
-version returns, for each stamp, a `dispenser` and a `sourceAvailable` flag. Those two
-are not the same thing:
+返回仍有库存的最便宜的开放分发器，按要价从低到高选取。批量版本会为每个 Stamp 返回 `dispenser` 和 `sourceAvailable` 标志。这两者不是一回事：
 
-| `sourceAvailable` | `dispenser` | Meaning |
+| `sourceAvailable` | `dispenser` | 含义 |
 | --- | --- | --- |
-| `true` | an object | There is a dispenser at this price |
-| `true` | `null` | There is genuinely nothing for sale |
-| `false` | `null` | We could not ask. Do not read this as nothing for sale |
+| `true` | 一个对象 | 有一个此价格的分发器 |
+| `true` | `null` | 确实没有在售的 |
+| `false` | `null` | 我们无法查询。请不要理解为没有在售的 |
 
-## Market figures
+## 市场数字
 
-Collection figures carry a floor, volume, holders, market cap, and listed market cap.
-An aggregate volume is accompanied by a coverage count of how many collections
-reported, so a partial total cannot read as a whole one. An aggregate floor is a minimum
-over the collections that reported a positive floor.
+合集数字包括地板价、交易量、持有者、市值和挂单市值。汇总交易量会附带覆盖数，说明有多少个合集提供了数据，因此部分合计不会被误读为全部合计。汇总地板价是在报告了正数地板价的合集中取最小值。
 
-## Common failures
+## 常见失败
 
-| Status | Meaning |
+| 状态码 | 含义 |
 | --- | --- |
-| 400 | More than 24 ids in a batch stamp detail call, or a malformed id |
-| 404 | No stamp with that id |
-| 429 | Over the rate limit |
+| 400 | 批量查询 Stamp 详情时超过 24 个 id，或 id 格式错误 |
+| 404 | 没有该 id 的 Stamp |
+| 429 | 超出频率限制 |
 
-## Related
+## 相关内容
 
-- [Bitcoin Stamps](/docs-stampdex/zh-cn/concepts/bitcoin-stamps/)
-- [Collection pages](/docs-stampdex/zh-cn/guides/collection-pages/)
-- [Media endpoints](/docs-stampdex/zh-cn/api/media/)
+- [比特币 Stamps](/docs-stampdex/zh-cn/concepts/bitcoin-stamps/)
+- [合集页面](/docs-stampdex/zh-cn/guides/collection-pages/)
+- [媒体接口](/docs-stampdex/zh-cn/api/media/)

@@ -20,23 +20,20 @@ import CustodyExplorer from '../../../components/explainers/CustodyExplorer.astr
 
 
 import CustodyLedger from '../../../components/CustodyLedger.astro';
-import Legend from '../../../components/Legend.astro';
 
 This is the page to read before you sign anything. A Bitcoin trade is not instant, and
 during the gap your money is somewhere. Somewhere specific, with an address, not
 "in the system".
 
-<Legend />
-
 ## SRC-20: your BTC passes through StampDEX
 
 <CustodyExplorer />
 
-An SRC-20 trade uses the three-transaction listing flow. The seller signs the tokens
-into escrow addresses created for that one listing. The buyer pays the exact total to
-that listing's payment address. When the payment confirms and the token balance checks
-out, the settlement worker broadcasts the transfer that delivers the tokens, and the
-seller is paid.
+An SRC-20 trade uses three Bitcoin transactions. The seller signs their part when they
+list, and the tokens stay in their wallet. The buyer pays the exact total to an address
+made for that one listing. That payment moves the seller's tokens into escrow. When the
+tokens are confirmed there, StampDEX sends one last transaction that delivers the tokens
+to the buyer and pays the seller.
 
 That design means there is a window where your BTC has left your wallet and has not
 reached the seller. The connect wallet window says so under
@@ -59,15 +56,16 @@ address is a PSBT your wallet displays and signs. See
 
 | | The buyer | The seller |
 | --- | --- | --- |
-| Before payment | Nothing committed | Tokens are in escrow and cannot be spent elsewhere |
-| Payment broadcast, not confirmed | BTC is in the listing escrow, tokens not yet received | Tokens still in escrow, no proceeds yet |
-| Settlement broadcast | Tokens are in a Bitcoin transaction | BTC is in escrow, released on confirmation |
+| Before payment | Nothing committed | Tokens are still in the seller's wallet, the transfer is signed in advance |
+| Payment broadcast, not confirmed | BTC is in the listing escrow, tokens not yet received | Tokens are moving into escrow, no proceeds yet |
+| Delivery broadcast | Tokens are in a Bitcoin transaction | The payment is in that same transaction |
 | Filled | Holds the tokens | Holds the proceeds, less the seller fee |
-| Failed | BTC held in escrow, recoverable | Tokens held in escrow, recoverable |
+| Failed | BTC held in escrow, recoverable | Tokens stayed with the seller, or are held in escrow if they arrived |
 
-Neither side is ever holding both. That is the point of the escrow: the tokens are
-committed before a buyer is asked for money, and the money is committed before the
-tokens are released.
+The buyer pays first. That is what the escrow is for: the seller is not paid until the
+tokens have arrived and one transaction can deliver both sides. If the seller moved the
+tokens in the meantime, they never arrive, the seller is not paid, and the BTC stays in
+escrow for recovery.
 
 ## Bitcoin Stamps: your BTC never passes through StampDEX
 
@@ -85,9 +83,9 @@ settle, because the Bitcoin transaction is the settlement. See
 
 ## The sentence that stops the panic
 
-If an SRC-20 order shows **Awaiting transfer**, **Settling**, **Awaiting confirmation**,
-or **Failed**, your BTC is in the listing's escrow address. Not spent, not swept, not
-in a queue. You can open the order page, copy the address and the transaction ids, and
+If an SRC-20 order shows **Awaiting transfer**, **Settling**, or **Failed**, your BTC is
+in the listing's escrow. The seller has not been paid. **Awaiting confirmation** means
+the transaction that brings you the tokens is on its way. You can open the order page, copy the address and the transaction ids, and
 look at them in any block explorer without asking anybody.
 
 Failed means the payment confirmed but the expected token balance could not be verified

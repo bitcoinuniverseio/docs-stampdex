@@ -1,8 +1,8 @@
 ---
 title: 完整费用费率标准
-description: SRC-20 交易服务费（买卖双方各 1.5%，最低 500 satoshis）与网络矿工费解析。
+description: "StampDEX 收取的每一项费用、由谁支付、网络费如何估算，以及一个计算示例，包括由最低收费决定费用的情况。"
 source:
-  path: src20 marketplace 服务费 constants, src20 部分签名的比特币交易 (PSBT) service, mempool fee normalisation
+  path: src20 marketplace service fee constants, src20 PSBT service, mempool fee normalisation
   verified: "2026-09-01"
 contentType: reference
 audiences: [traders, collectors, developers]
@@ -16,112 +16,87 @@ lastReviewedBy: docs-stampdex maintainers
 
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/reference/fees/)
-:::
-
-
-
 import FeeExplorer from '../../../../components/explainers/FeeExplorer.astro';
 
 
-Every fee is stated before you sign. There are no hidden fees. There is one fee that
-surprises people: the minimum on small trades.
+每一项费用都会在您签名前说明。没有隐藏费用。有一项费用常让人意外：小额交易的最低收费。
 
-## SRC-20 marketplace trades
+## SRC-20 市场交易
 
 <FeeExplorer />
 
-| Fee | Amount | Who pays |
+| 费用 | 金额 | 由谁支付 |
 | --- | --- | --- |
-| 服务费 | 1.5% of the trade total, with a 500 sat minimum, **per side** | The buyer pays one, the seller pays one |
-| 网络费用 | Set by the fee rate you choose, in sat/vB | Whoever signs the transaction that pays it |
+| 服务费 | 交易总额的 1.5%，最低 500 sat，**每一方分别收取** | 买方付一份，卖方付一份 |
+| 网络费 | 由您选择的费率决定，单位为 sat/vB | 签署付费交易的一方 |
 
-Both sides pay, so **a trade carries 3% in total**. The seller's side is deducted from
-their payment; the buyer's side is funded by the extra sats the buyer sends. The two
-fees are paid together as a single output in the settlement transaction.
+双方都要支付，因此**一笔交易合计收取 3%**。卖方的部分从其收款中扣除；买方的部分由买方额外发送的 sat 支付。这两份费用在结算交易中合并为一个输出支付。
 
-### The minimum dominates on small trades
+### 小额交易由最低收费决定
 
-The 500 sat floor is per side, and the smallest trade StampDEX will list is 2,000 sats.
+500 sat 的下限按每一方计算，而 StampDEX 允许挂单的最小交易额为 2,000 sat。
 
-| Trade total | Buyer fee | Seller fee | Total fee | As a share of the trade |
+| 交易总额 | 买方费用 | 卖方费用 | 费用合计 | 占交易额的比例 |
 | --- | --- | --- | --- | --- |
-| 2,000 sats | 500 | 500 | 1,000 | 50% |
-| 20,000 sats | 500 | 500 | 1,000 | 5% |
-| 33,334 sats | 500 | 500 | 1,000 | 3% |
-| 100,000 sats | 1,500 | 1,500 | 3,000 | 3% |
-| 460,000 sats | 6,900 | 6,900 | 13,800 | 3% |
+| 2,000 sat | 500 | 500 | 1,000 | 50% |
+| 20,000 sat | 500 | 500 | 1,000 | 5% |
+| 33,334 sat | 500 | 500 | 1,000 | 3% |
+| 100,000 sat | 1,500 | 1,500 | 3,000 | 3% |
+| 460,000 sat | 6,900 | 6,900 | 13,800 | 3% |
 
-Above roughly 33,334 sats the percentage takes over and the all-in cost settles at 3%.
-Below it, the floor is what you are paying. This is arithmetic, not a penalty, but it is
-worth knowing before you list something small.
+大约高于 33,334 sat 时，由百分比决定费用，总成本稳定在 3%。低于这个数，您支付的就是最低收费。这只是算术结果，不是惩罚，但在挂出小额订单之前值得了解。
 
-## SRC-20 mint, deploy, and transfer
+## SRC-20 铸造、部署和转账
 
-Every SRC-20 transaction StampDEX builds outside the marketplace, a mint, a deploy, or
-a plain transfer, carries a flat **1,500 sat platform fee**, the same fee the Universe
-Inscribe app charges. It appears as its own output in the transaction your wallet
-shows.
+StampDEX 在市场之外构建的每一笔 SRC-20 交易，无论是铸造、部署还是普通转账，都收取固定的 **1,500 sat 平台费**，与 Universe Inscribe 应用收取的费用相同。它会在您的钱包显示的交易中作为单独的输出出现。
 
-## Bitcoin Stamps
+## 比特币 Stamps
 
-**No StampDEX fee.** A stamp purchase pays the dispenser's asking rate and the Bitcoin
-网络费用. Opening and closing a dispenser pays only the 网络费用.
+**不收取 StampDEX 费用。** 购买 Stamp 时，您支付 Counterparty 分发器的要价和比特币网络费。开启和关闭分发器只需支付网络费。
 
-## Where the 服务费 goes
+## 服务费去了哪里
 
-To a single fixed pay-to-Taproot output:
+服务费进入一个固定的 Pay-to-Taproot 输出：
 
 ```
 bc1pl0xdhr5delrk80d6s5h5qa9awsf7qzc45jl8na6ns8vp3e0vv7wqxattxy
 ```
 
-It is a constant, not a per-user address, and it is visible on chain in every SRC-20
-settlement and in every deploy, mint, or transfer StampDEX builds. Check it in the
-transaction your wallet shows you. See
-[Review a 部分签名的比特币交易 (PSBT) before signing](/docs-stampdex/zh-cn/guides/psbt-review/).
+这是一个固定不变的地址，不是按用户分配的地址。在每一笔 SRC-20 结算，以及 StampDEX 构建的每一笔部署、铸造或转账中，都能在链上看到它。请在钱包显示的交易中核对。请参阅[签名前检查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)。
 
-## Network fees
+## 网络费
 
-Bitcoin transactions pay miners by size, not by value.
+比特币交易按大小而不是按金额向矿工付费。
 
 ```bash
 curl https://stamp.api.bitcoinuniverse.io/api/v1/market/fees
 ```
 
-You get five tiers: fastest, half hour, hour, economy, and minimum. If any tier is
-missing or is not a number, the whole response is rejected with an error rather than
-served partially.
+您会得到五档费率：最快、半小时、一小时、经济和最低。如果任何一档缺失或不是数字，整个响应都会被拒绝并返回错误，而不会只提供一部分。
 
-- The estimate is cached for about 60 seconds.
-- If you do not choose a rate, the half hour tier is used, falling back to 25 sat/vB
-  when no estimate is available.
-- Your chosen rate is applied when you buy, so a seller's listing-time rate is not
-  imposed on you.
-- Nobody can guarantee a confirmation time. The rate buys a position in a queue, not a
-  promise.
+- 估算值缓存约 60 秒。
+- 如果您没有选择费率，则使用半小时档；没有可用估算时，改用 25 sat/vB。
+- 购买时采用您选择的费率，因此卖方挂单时的费率不会强加给您。
+- 没有人能保证确认时间。费率买到的是队列中的位置，而不是承诺。
 
-## Dust outputs are not fees
+## 粉尘输出不是费用
 
-An SRC-20 transaction carries several tiny outputs that are protocol structure, not
-charges:
+一笔 SRC-20 交易带有几个很小的输出，它们是协议结构的一部分，不是收费：
 
-| Output | Value | Goes to |
+| 输出 | 金额 | 去向 |
 | --- | --- | --- |
-| Recipient marker | 330 sats | The buyer, as the output the transfer credits |
-| Data chunk | 330 sats each | The encoded transfer itself |
-| Seller anchor | 548 sats | The seller, returned |
+| 接收方标记 | 330 sat | 买方，即转账入账的输出 |
+| 数据块 | 每个 330 sat | 编码后的转账本身 |
+| 卖方锚点 | 548 sat | 归还给卖方 |
 
-None of them go to StampDEX.
+其中没有任何一个会进入 StampDEX。
 
-## Browsing is free
+## 浏览免费
 
-Exploring markets, stamps, collections, and the public API costs nothing and needs no
-wallet.
+浏览市场、Stamps、合集以及使用公开 API 都不收费，也不需要钱包。
 
-## Related
+## 相关内容
 
-- [Buy SRC-20](/docs-stampdex/zh-cn/guides/buy-src20/)
-- [Sell SRC-20](/docs-stampdex/zh-cn/guides/sell-src20/)
-- [Review a 部分签名的比特币交易 (PSBT) before signing](/docs-stampdex/zh-cn/guides/psbt-review/)
+- [购买 SRC-20](/docs-stampdex/zh-cn/guides/buy-src20/)
+- [出售 SRC-20](/docs-stampdex/zh-cn/guides/sell-src20/)
+- [签名前检查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)

@@ -43,7 +43,8 @@ Both halves are true at once. That is why
 
 ## Where funds sit during a trade
 
-**SRC-20:** tokens and payment sit in escrow addresses created for that one listing.
+**SRC-20:** the tokens stay with the seller until you pay. Then your payment and the
+tokens sit in escrow addresses created for that one listing.
 StampDEX generates and holds those keys server side, encrypted, for the trade's
 duration; they are never sent to a browser and never returned by any API, and they are
 discarded when an unsigned draft expires.

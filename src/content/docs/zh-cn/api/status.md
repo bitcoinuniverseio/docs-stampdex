@@ -1,6 +1,6 @@
 ---
-title: 节点与索引器状态 API
-description: 获取比特币区块链同步高度、索引器延迟与后端健康状态。
+title: 状态与版本 API
+description: "StampDEX 的健康状态、版本、索引新鲜度和单笔交易真实进度接口，每个字段的含义，以及如何查看为您服务的是哪个提交。"
 source:
   path: health controller, version controller, indexer truth service
   verified: "2026-09-01"
@@ -15,84 +15,68 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/api/status/)
-:::
+有了这些接口，您永远不必仅凭信任来接受关于 StampDEX 的说法。
 
-
-
-These endpoints exist so you never have to take a claim about StampDEX on trust.
-
-## Which commit is serving you
+## 为您服务的是哪个提交
 
 ```bash frame=none
 curl https://stamp.api.bitcoinuniverse.io/api/version
 ```
 
-Returns the application version, the release id, the git commit, the runtime, the build
-timestamp, and a hash of the dependency lockfile. A value that could not be recorded
-reads as the literal string `unrecorded` rather than being omitted or faked.
+返回应用版本、发布 id、git 提交、运行时、构建时间戳，以及依赖锁文件的哈希。无法记录的值会显示为字面字符串 `unrecorded`，而不会被省略或伪造。
 
-Release identifiers are date based, in the form `v2026.08.31.1`, and the runtime
-release id combines a build timestamp with a short commit.
+发布标识符以日期为基础，格式如 `v2026.08.31.1`；运行时发布 id 则由构建时间戳和短提交号组成。
 
-This is the answer to "what version is this documentation about". See
-[Release evidence](/docs-stampdex/zh-cn/project/release-evidence/).
+这就回答了“这份文档说的是哪个版本”。请参阅[发布证据](/docs-stampdex/zh-cn/project/release-evidence/)。
 
-## Is it up
+## 服务是否正常
 
-| Path | Answers |
+| 路径 | 回答的问题 |
 | --- | --- |
-| `/api/live` | Whether the process is alive |
-| `/api/health` | Whether it is ready to serve, including the database. HTTP 503 when it is not |
-| `/api/health/deep` | A fuller diagnostic including upstream sources. Rate limited |
+| `/api/live` | 进程是否存活 |
+| `/api/health` | 是否已准备好提供服务，包括数据库。未就绪时返回 HTTP 503 |
+| `/api/health/deep` | 更完整的诊断，包括上游来源。有频率限制 |
 
-Health payloads carry a schema version, the kind of probe, an `ok` boolean, a
-machine-readable status, and named checks. They are always sent with `Cache-Control:
-no-store`, so what you read is now, not a cached now.
+健康状态响应包含架构版本、探测类型、布尔值 `ok`、机器可读的状态，以及具名的检查项。它们始终带有 `Cache-Control:
+no-store`，因此您读到的是此刻的状态，而不是缓存下来的状态。
 
-## How fresh is the index
+## 索引有多新
 
 ```bash frame=none
 curl https://stamp.api.bitcoinuniverse.io/api/v1/indexer/status
 ```
 
-| Field | What it says |
+| 字段 | 说明什么 |
 | --- | --- |
-| `generatedAt` | When this answer was produced |
-| `status` | The overall verdict |
-| `mempool` | Whether the Bitcoin source is reachable, its tip height, and its name |
-| `stampchain` | Whether the index is reachable, its last block, its lag in blocks, a freshness word, its source, its operator, and the per-kind sources |
-| `backend` | Whether the application itself is healthy |
-| `summary` | The same answer in a plain sentence, naming the source |
+| `generatedAt` | 该响应的生成时间 |
+| `status` | 总体结论 |
+| `mempool` | 比特币数据源是否可达、其链顶高度和名称 |
+| `stampchain` | 索引是否可达、最新区块、落后的区块数、新鲜度用词、来源、运营方，以及各类数据的来源 |
+| `backend` | 应用本身是否健康 |
+| `summary` | 用一句直白的话给出同样的答案，并写明来源 |
 
-Status values are `ok`, `stale`, `delayed`, `pending`, `missing`, and `error`.
-Freshness thresholds are in [Freshness](/docs-stampdex/zh-cn/concepts/freshness/).
+状态值有 `ok`、`stale`、`delayed`、`pending`、`missing` 和 `error`。新鲜度阈值请参阅[新鲜度](/docs-stampdex/zh-cn/concepts/freshness/)。
 
-`operator` reads `universe` only when every stamp source is a Universe host. Otherwise
-it reads `external`, which is what it reads today.
+只有当所有 Stamp 来源都是 Universe 主机时，`operator` 才为 `universe`。否则为 `external`，目前就是这个值。
 
-## Where is one transaction
+## 某笔交易到了哪一步
 
 ```bash frame=none
 curl https://stamp.api.bitcoinuniverse.io/api/v1/indexer/tx/TXID
 ```
 
-Traces one transaction through five steps: `signed`, `broadcast`, `mempool`,
-`confirmed`, `indexed`. Each carries a status, whether it is done, a detail string, a
-block height where relevant, and a timestamp.
+通过五个步骤追踪一笔交易：`signed`、`broadcast`、`mempool`、`confirmed`、`indexed`。每一步都包含状态、是否完成、详情字符串、相关的区块高度，以及时间戳。
 
-The order version answers the same shape for a whole order:
+订单版本以同样的格式回答整个订单的情况：
 
 ```bash frame=none
 curl https://stamp.api.bitcoinuniverse.io/api/v1/indexer/orders/ORDER_ID
 ```
 
-This is the endpoint to use when an order feels stuck. It says which of the five steps
-has actually happened. See [Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+当订单看起来卡住时，请使用这个接口。它会告诉您五个步骤中哪些真正发生了。请参阅[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-## Related
+## 相关内容
 
-- [Freshness](/docs-stampdex/zh-cn/concepts/freshness/)
-- [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/)
-- [Release evidence](/docs-stampdex/zh-cn/project/release-evidence/)
+- [新鲜度](/docs-stampdex/zh-cn/concepts/freshness/)
+- [数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)
+- [发布证据](/docs-stampdex/zh-cn/project/release-evidence/)

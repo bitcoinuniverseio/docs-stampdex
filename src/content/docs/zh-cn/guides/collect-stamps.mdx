@@ -1,6 +1,6 @@
 ---
-title: 收集比特币 Stamps 指南
-description: 如何辨识早期古典 Stamps、评估艺术稀缺性并安全完成藏品购买。
+title: 收藏 Bitcoin Stamps
+description: 如何在 StampDEX 上寻找、判断并通过 Counterparty 分发器购买 Bitcoin Stamp，以及为什么购买过程不涉及任何由 StampDEX 控制的地址。
 source:
   path: stamps module, stamp trading service, dispenser compose routes
   verified: "2026-12-22"
@@ -15,106 +15,85 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/collect-stamps/)
-:::
-
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-**For:** a collector with a supported wallet.
-**Goal:** own a specific stamp, having paid a known price.
+**适合**：拥有受支持钱包的收藏者。
+**目标**：以已知的价格，获得某一枚特定的 Stamp。
 
-**Safety:** a stamp purchase does not pass through any StampDEX-controlled address.
-The stamp and the payment change hands in one confirmed Bitcoin transaction. See
-[Where your funds are](/docs-stampdex/zh-cn/concepts/custody/).
+**安全**：购买 Stamp 不会经过任何由 StampDEX 控制的地址。Stamp 和付款在同一笔已确认的比特币交易中易手。请参阅[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)。
 
-## Prerequisites
+## 准备工作
 
-- A [supported wallet](/docs-stampdex/zh-cn/reference/wallets/) with enough BTC for the
-  dispenser price and the 网络费用. Dispenser buying has been run end to end through
-  Universe Wallet and UniSat.
-- Nothing else. Browsing needs no wallet.
+- 一个[受支持钱包](/docs-stampdex/zh-cn/reference/wallets/)，其中有足够的 BTC 支付 Counterparty 分发器的标价和网络费。钱包表格列出了哪些尚未有人测试。
+- 除此之外什么都不需要。浏览无需钱包。
 
-## Finding stamps
+## 寻找 Stamps
 
 <ProductShot id="stamps-desktop-dark" />
 
-[stampdex.fun/stamps](https://stampdex.fun/stamps) has five tabs and a search field:
+[stampdex.fun/stamps](https://stampdex.fun/stamps) 有五个标签页和一个搜索框：
 
-- **Collections**: curated sets with supply, owners, listings, and floor.
-- **Listings**: what is for sale right now.
-- **Offers**: offers you made and received.
-- **Deals**: stamps listed below their usual price.
-- **Recursive**: stamps built from other stamps.
-- **Search**: by stamp number, collection, or text.
+- **Collections**（合集）：精选系列，附有供应量、持有者、挂单和地板价。
+- **Listings**（挂单）：目前正在出售的 Stamps。
+- **Offers**（出价）：您发出和收到的出价。
+- **Deals**（优惠）：挂单价格低于平常价格的 Stamps。
+- **Recursive**（递归）：由其他 Stamps 构建而成的 Stamps。
+- **Search**（搜索）：按 Stamp 编号、合集或文字搜索。
 
-If the stamp index is away, the page says **Stamp listings are offline** and shows the
-latest artwork until it returns.
+如果 Stamp 索引不可用，页面会显示 **Stamp listings are offline**（Stamp 挂单已离线），并在索引恢复之前展示最新的作品。
 
-## Judging a stamp
+## 判断一枚 Stamp
 
-A stamp page shows the facts that matter before a purchase:
+Stamp 页面会展示购买前重要的事实：
 
-- The artwork, rendered from the exact bytes on the Bitcoin chain.
-- The identity: stamp number, Counterparty asset id, creator address, transaction hash,
-  file hash, and file size.
-- Supply, and whether issuance is locked. A locked stamp with supply 1 is one of one,
-  forever.
-- Open and closed dispensers with their prices.
+- 作品本身，由比特币链上的原始字节直接渲染。
+- 身份信息：Stamp 编号、Counterparty 资产 ID、创作者地址、交易哈希、文件哈希和文件大小。
+- 供应量，以及发行是否已锁定。已锁定且供应量为 1 的 Stamp 永远是独一无二的。
+- 开启和已关闭的分发器及其价格。
 
-Nobody can swap the image after the fact. The file hash proves it.
+事后没有人能调换图片。文件哈希可以证明这一点。
 
-## Steps to buy
+## 购买步骤
 
-1. **Open the stamp page** and find an open dispenser. StampDEX shows the cheapest open
-   dispenser with stock remaining.
-2. **Check the price.** The dispenser's asking rate is what you pay per unit, plus the
-   Bitcoin 网络费用. There is no StampDEX 服务费 on a stamp purchase.
-3. **Review the transaction.** StampDEX composes the dispense through Counterparty and
-   converts it into a 部分签名的比特币交易 (PSBT), showing the price, the dispenser address, and the fee.
-4. **Sign in your wallet.** See
-   [Review a 部分签名的比特币交易 (PSBT) before signing](/docs-stampdex/zh-cn/guides/psbt-review/).
-5. **Wait for a block.** When the transaction confirms, Counterparty dispenses the
-   stamp to your address.
+1. **打开 Stamp 页面**，找到一个开启的分发器。StampDEX 会展示仍有库存的最便宜的开启分发器。
+2. **核对价格**。分发器的标价就是您每单位要支付的价格，另加比特币网络费。购买 Stamp 不收取 StampDEX 服务费。
+3. **审查交易**。StampDEX 通过 Counterparty 构建分发交易并将其转换为 PSBT，同时展示价格、分发器地址和手续费。
+4. **在钱包中签名**。请参阅[签名前审查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)。
+5. **等待出块**。交易确认后，Counterparty 会把 Stamp 分发到您的地址。
 
-## Expected result
+## 预期结果
 
-The stamp appears in your [portfolio](/docs-stampdex/zh-cn/guides/portfolio/), and the
-dispenser's remaining count drops by what you bought.
+Stamp 会出现在您的[投资组合](/docs-stampdex/zh-cn/guides/portfolio/)中，分发器的剩余数量会减少您所购买的数量。
 
-## How to verify
+## 如何核实
 
 ```bash
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/stamps/1472320/dispensers"
 ```
 
-And take the transaction id to any block explorer.
+也可以把交易 ID 拿到任何区块浏览器中查询。
 
-## Common failure states
+## 常见失败状态
 
-| You see | What happened | What to do |
+| 您看到的 | 发生了什么 | 该怎么做 |
 | --- | --- | --- |
-| "You cannot buy from your own dispenser" | The dispenser is yours | Nothing to do |
-| "Dispenser is no longer open" | It was closed between the page loading and your click | Reload and pick another |
-| "Dispenser has no stamps remaining" | Somebody bought the last one | Reload and pick another |
-| "Dispenser only has N stamp(s) remaining" | You asked for more than it holds | Lower the quantity |
-| "Dispenser price is unavailable" | The dispenser record has no readable rate | Do not guess a price. Pick another dispenser |
-| No signable transaction, with a warning instead | The input data needed to describe the transaction could not be recovered | This is deliberate: a transaction your wallet could not inspect is not offered. Retry later |
+| "You cannot buy from your own dispenser"（您不能从自己的分发器购买） | 该分发器是您自己的 | 无需处理 |
+| "Dispenser is no longer open"（分发器已不再开启） | 在页面加载和您点击之间，它被关闭了 | 重新加载并选择另一个 |
+| "Dispenser has no stamps remaining"（分发器中已没有剩余 Stamps） | 有人买走了最后一枚 | 重新加载并选择另一个 |
+| "Dispenser only has N stamp(s) remaining"（分发器仅剩 N 枚 Stamp） | 您要购买的数量超过了它的持有量 | 降低数量 |
+| "Dispenser price is unavailable"（分发器价格不可用） | 分发器记录中没有可读取的价格 | 不要猜测价格。请选择另一个分发器 |
+| 没有可签名的交易，而是显示警告 | 无法恢复描述该交易所需的输入数据 | 这是有意为之：您的钱包无法检查的交易不会提供给您。请稍后重试 |
 
-## Recovery path
+## 恢复途径
 
-Because nothing is escrowed by StampDEX, a stamp purchase that does not complete leaves
-you exactly where you started: the transaction either confirms or it does not. A
-transaction stuck in the mempool at a low fee rate can be nudged; see
-[Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+由于 StampDEX 不托管任何东西，未完成的 Stamp 购买会让您完全回到起点：交易要么确认，要么不确认。因费率过低而卡在内存池中的交易可以推动一下；请参阅[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-## Costs
+## 费用
 
-The dispenser's asking price plus the Bitcoin 网络费用. Browsing costs nothing. See
-[Fees](/docs-stampdex/zh-cn/reference/fees/).
+分发器的标价加上比特币网络费。浏览不收取任何费用。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
-## Related
+## 相关内容
 
 - [Bitcoin Stamps](/docs-stampdex/zh-cn/concepts/bitcoin-stamps/)
-- [List and unlist a stamp](/docs-stampdex/zh-cn/guides/list-a-stamp/)
-- [Asset identity](/docs-stampdex/zh-cn/concepts/asset-identity/)
+- [上架和下架 Stamp](/docs-stampdex/zh-cn/guides/list-a-stamp/)
+- [资产身份](/docs-stampdex/zh-cn/concepts/asset-identity/)

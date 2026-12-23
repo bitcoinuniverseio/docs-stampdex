@@ -1,6 +1,6 @@
 ---
 title: API 请求频率限制
-description: StampDEX 公开接口的限流规则（单 IP 300 次/分钟）与防抖建议。
+description: "StampDEX API 的请求限制：哪些路由比每分钟 300 次的默认值更严格，哪些路由不受限制，以及如何避免超限。"
 source:
   path: throttler configuration and per-route throttle decorators
   verified: "2026-09-01"
@@ -15,64 +15,50 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/api/rate-limits/)
-:::
+## 默认限制
 
+**每分钟 300 次请求。** 超出后返回 HTTP 429。
 
+## 更严格的限制
 
-## The default
+有些路由的处理成本更高，或者会访问网络，因此有自己的限制。以下均为每分钟次数。
 
-**300 requests per minute.** Crossing it returns HTTP 429.
-
-## Tighter limits
-
-Some routes cost more to serve or touch the network, and carry their own limit. All are
-per minute.
-
-| Limit | Kind of route |
+| 限制 | 路由类型 |
 | --- | --- |
-| 120 | Batch stamp detail lookups |
-| 30 | Batch token price lookups |
-| 20 | Every challenge request, deep health, ecosystem health, and batch dispenser lookups |
-| 10 | Fee bump by child pays for parent, and atomic offer preparation |
-| 6 | Alert scans |
-| 5 | Broadcasting a transaction, and rebroadcasting one |
+| 120 | 批量查询 Stamp 详情 |
+| 30 | 批量查询代币价格 |
+| 20 | 所有挑战请求、深度健康检查、生态系统健康检查，以及批量查询 Counterparty 分发器 |
+| 10 | 通过子交易为父交易付费来提高费用，以及准备原子报价 |
+| 6 | 提醒扫描 |
+| 5 | 广播交易，以及重新广播交易 |
 
-The pattern is consistent: reads are generous, batch reads are moderate, anything that
-signs, broadcasts, or issues a challenge is deliberately slow.
+规律是一致的：普通读取很宽松，批量读取适中，凡是签名、广播或签发挑战的操作都有意放慢。
 
-## Exempt routes
+## 不受限制的路由
 
-Media routes do not count against any limit:
+媒体路由不计入任何限制：
 
-- raw stamp bytes
-- stamp previews and thumbnails
-- token logos
+- Stamp 原始字节
+- Stamp 预览图和缩略图
+- 代币标志
 
-They are cacheable and content addressed. See
-[Media endpoints](/docs-stampdex/zh-cn/api/media/).
+它们可以缓存，并且按内容寻址。请参阅[媒体接口](/docs-stampdex/zh-cn/api/media/)。
 
-## Staying under the limit
+## 如何避免超限
 
-**Cache on your side.** Server-side caches already hold most responses for 20 seconds
-to a few minutes, so polling faster than that returns the same bytes and spends your
-budget for nothing. See [Freshness](/docs-stampdex/zh-cn/concepts/freshness/).
+**在您这边做缓存。** 服务器端缓存已经把大多数响应保留 20 秒到几分钟，因此轮询得更快只会拿到相同的字节，白白消耗您的额度。请参阅[新鲜度](/docs-stampdex/zh-cn/concepts/freshness/)。
 
-**Batch where a batch route exists.** Stamp details take up to 24 ids in one call, and
-token prices take a list of tickers. Two batch calls beat forty single ones.
+**有批量路由时就用批量路由。** Stamp 详情一次最多可传 24 个 id，代币价格可传一组代码。两次批量请求胜过四十次单独请求。
 
-**Use conditional requests on media.** Previews honour `If-None-Match` and answer 304.
+**对媒体使用条件请求。** 预览图支持 `If-None-Match`，并会返回 304。
 
-**Ask for what you need.** The token list accepts `limit` up to 500. Pulling everything
-and filtering client side is the expensive way round.
+**只请求您需要的内容。** 代币列表的 `limit` 最大为 500。全部拉取再在客户端筛选，是代价更高的做法。
 
-## When you get a 429
+## 收到 429 时怎么办
 
-Wait a minute and slow down. The limit is per minute, not a rolling penalty, so a pause
-clears it. Retrying immediately in a loop just keeps you at the limit.
+等一分钟，然后放慢速度。限制按分钟计算，不是滚动累加的惩罚，所以暂停一下就会解除。立即循环重试只会让您一直卡在上限。
 
-## Related
+## 相关内容
 
-- [API quick start](/docs-stampdex/zh-cn/api/quickstart/)
-- [Worked examples](/docs-stampdex/zh-cn/api/examples/)
+- [API 快速入门](/docs-stampdex/zh-cn/api/quickstart/)
+- [调用示例](/docs-stampdex/zh-cn/api/examples/)

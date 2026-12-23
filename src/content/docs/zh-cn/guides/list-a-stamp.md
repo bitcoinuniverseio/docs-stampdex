@@ -1,6 +1,6 @@
 ---
-title: 上架出售比特币 Stamp
-description: 设定心理价位、授权专用锁定脚本并发布至全局订单簿。
+title: 上架和下架 Stamp
+description: 如何通过 Counterparty 分发器出售 Bitcoin Stamp、如何将其下架，以及为什么关闭分发器需要冷却期。
 source:
   path: stamps compose dispenser open and close routes, wallet capability table
   verified: "2026-09-01"
@@ -15,90 +15,69 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/list-a-stamp/)
-:::
+**适合**：拥有受支持钱包的 Stamp 所有者。
+**目标**：开启一个以您设定的价格持有您的 Stamp 的 Counterparty 分发器，或者再次关闭该分发器。
 
-**For:** a stamp owner with a supported wallet.
-**Goal:** an open dispenser holding your stamp at a price you set, or that dispenser
-closed again.
+**安全**：开启分发器会在 Counterparty 协议下，把 Stamp 托管在您自己的地址上。StampDEX 从不持有它。关闭分发器不会立即归还 Stamp，因为 Counterparty 强制执行冷却期。
 
-**Safety:** opening a dispenser escrows the stamp under Counterparty at your own
-address. StampDEX never holds it. Closing does not return it instantly, because
-Counterparty enforces a cooldown.
+## 开始之前
 
-## Before you start
+请确认您的钱包可以执行此操作。在 StampDEX 上，开启和关闭分发器**尚未**通过任何钱包端到端跑通，而且 Leather、Xverse 和 OKX Wallet 没有提供执行该操作的功能，因此 StampDEX 对这三个钱包隐藏该操作，而不是显示一个会失败的按钮。Universe Wallet 和 UniSat 可以使用该操作，屏幕上会注明上述提醒。请参阅[钱包](/docs-stampdex/zh-cn/reference/wallets/)。
 
-Check your wallet can do this. Opening and closing a dispenser has **not** been run end
-to end through any wallet on StampDEX, and Leather, Xverse, and OKX Wallet expose
-nothing that performs it, so StampDEX hides the action for those three rather than
-showing a button that fails. Universe Wallet and UniSat are offered with that caveat
-stated on screen. See [Wallets](/docs-stampdex/zh-cn/reference/wallets/).
+在依赖此功能处理任何有价值的资产之前，请先阅读[发布证据](/docs-stampdex/zh-cn/project/release-evidence/)。交易构建程序已经存在，并经过单元测试；但尚无受控主网运行的记录。
 
-Read [Release evidence](/docs-stampdex/zh-cn/project/release-evidence/) before you rely on
-this for anything valuable. The builders exist and are unit tested; a controlled
-mainnet run has not been recorded.
+## 上架步骤
 
-## Steps to list
+1. **打开 Stamp 页面**，即您所拥有的那枚 Stamp 的页面。
+2. **开启分发器**。设置要托管的数量和以 sat 计的标价。
+3. **审查交易**。交易由 StampDEX 构建，然后在您的钱包中签名。
+4. 交易确认后，分发器即开启，Stamp 以您的标价上架。
 
-1. **Open the stamp page** for a stamp you own.
-2. **Open a dispenser.** Set the quantity to escrow and the asking rate in sats.
-3. **Review the transaction** StampDEX composes, then sign it in your wallet.
-4. When it confirms, the dispenser is open and the stamp is listed at your rate.
+## 下架步骤
 
-## Steps to unlist
+1. 从 Stamp 页面或您的分发器列表中找到您的分发器。
+2. 选择关闭它。StampDEX 会构建关闭交易。
+3. 签名，然后等待确认。
 
-1. Find your dispenser, from the stamp page or from your dispensers list.
-2. Choose to close it. StampDEX composes the close.
-3. Sign, and wait for confirmation.
+## 预期结果
 
-## Expected result
+**上架**：Stamp 页面上出现一个开启的分发器，显示您的标价和剩余数量。
+**下架**：分发器状态变为已关闭。冷却期结束后，Stamp 才会返回您的可用余额，这会晚一些。
 
-**Listing:** an open dispenser on the stamp page showing your rate and the quantity
-remaining.
-**Unlisting:** the dispenser status changes to closed. The stamp returns to your free
-balance once the cooldown finalizes, which is later.
-
-## How to verify
+## 如何核实
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/stamps/STAMP_ID/dispensers"
 ```
 
-Your dispenser appears with its status and `give_remaining`. You can also read every
-dispenser an address operates:
+您的分发器会连同其状态和 `give_remaining` 一起出现。您也可以读取某个地址运营的所有分发器：
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/stamps/wallet/ADDRESS/dispensers"
 ```
 
-## The cooldown, stated plainly
+## 直白说明冷却期
 
-Closing a dispenser does not immediately refund the escrowed stamp. Counterparty
-enforces a close delay, so a stamp you have just delisted stays escrowed until that
-finalizes. During that window you cannot send it, and you cannot open a new dispenser
-with it.
+关闭分发器不会立即退回被托管的 Stamp。Counterparty 强制执行关闭延迟，因此您刚刚下架的 Stamp 会一直处于托管状态，直到关闭最终完成。在此期间，您不能发送它，也不能用它开启新的分发器。
 
-This is protocol behaviour, not a StampDEX policy, and nothing at the marketplace layer
-can shorten it.
+这是协议的行为，不是 StampDEX 的政策，交易市场这一层没有任何办法缩短它。
 
-## Common failure states
+## 常见失败状态
 
-| You see | What happened | What to do |
+| 您看到的 | 发生了什么 | 该怎么做 |
 | --- | --- | --- |
-| The open or close action is not offered | Your wallet cannot perform it here | Use a wallet that can. See [Wallets](/docs-stampdex/zh-cn/reference/wallets/) |
-| "sellerAddress, cpid, giveQuantity, and satoshiRate are required" | A field was missing from the request | Fill every field on the form |
-| "must be a Bitcoin transaction hash" | A dispenser id was malformed | Copy the dispenser transaction hash again |
-| No signable transaction, with a warning instead | Input data could not be recovered, so an uninspectable transaction was withheld | Retry later. This refusal is deliberate |
-| The stamp is still escrowed after closing | The Counterparty cooldown has not finalized | Wait. Nothing is lost |
+| 没有提供开启或关闭操作 | 您的钱包无法在这里执行该操作 | 使用可以执行的钱包。请参阅[钱包](/docs-stampdex/zh-cn/reference/wallets/) |
+| "sellerAddress, cpid, giveQuantity, and satoshiRate are required"（必须提供 sellerAddress、cpid、giveQuantity 和 satoshiRate） | 请求中缺少某个字段 | 填写表单中的每个字段 |
+| "must be a Bitcoin transaction hash"（必须是比特币交易哈希） | 分发器 ID 格式有误 | 重新复制分发器交易哈希 |
+| 没有可签名的交易，而是显示警告 | 无法恢复输入数据，因此系统没有提供这笔无法检查的交易 | 稍后重试。这种拒绝是有意为之 |
+| 关闭后 Stamp 仍处于托管状态 | Counterparty 冷却期尚未结束 | 请等待。没有任何损失 |
 
-## Recovery path
+## 恢复途径
 
-A close that confirms always ends with the stamp back under your control after the
-cooldown. There is no StampDEX-held state to recover, because there never was any.
+关闭交易一旦确认，冷却期过后 Stamp 总会回到您的控制之下。没有由 StampDEX 持有的状态需要恢复，因为从来就没有过。
 
-## Related
+## 相关内容
 
 - [Bitcoin Stamps](/docs-stampdex/zh-cn/concepts/bitcoin-stamps/)
-- [Change a listing price](/docs-stampdex/zh-cn/guides/change-a-listing-price/)
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
+- [更改挂单价格](/docs-stampdex/zh-cn/guides/change-a-listing-price/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)

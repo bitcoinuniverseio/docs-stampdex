@@ -1,60 +1,161 @@
 ---
+import { Image } from 'astro:assets';
 import { isZh, docsBase } from '../locale';
+import { homePicture } from './pictures';
 
-/** The task launcher: six things a reader actually came here to do. */
+/** Six things a reader came here to do, each shown by the screen it happens on. */
 const zh = isZh(Astro.url);
 const base = docsBase(zh);
-const zhText = [
-  ['购买 SRC-20', '每一步、费用，以及您签名的内容。'],
-  ['出售 SRC-20', '挂单、托管，以及 BTC 何时到账。'],
-  ['收藏 Stamps', '不只看图片，先确认身份再购买。'],
-  ['跟踪订单', '每个订单状态的含义，以及资金所在位置。'],
-  ['从失败状态恢复', '卡住的交易、超时，以及资产归属。'],
-  ['使用 API 开发', '公开读取，无需密钥，无需账户。'],
-];
 const tasks = [
-  {
-    title: 'Buy SRC-20',
-    sub: 'Every step, the fees, and what you are signing.',
-    href: `${base}/guides/buy-src20/`,
-  },
-  {
-    title: 'Sell SRC-20',
-    sub: 'Listing, escrow, and when your BTC arrives.',
-    href: `${base}/guides/sell-src20/`,
-  },
-  {
-    title: 'Collect Stamps',
-    sub: 'Identify a stamp beyond its picture, then buy it.',
-    href: `${base}/guides/collect-stamps/`,
-  },
-  {
-    title: 'Track an order',
-    sub: 'What each order state means and where your funds are.',
-    href: `${base}/concepts/order-lifecycle/`,
-  },
-  {
-    title: 'Recover from a failed state',
-    sub: 'Stuck trades, timeouts, and who owns what.',
-    href: `${base}/concepts/recovery/`,
-  },
-  {
-    title: 'Build with the API',
-    sub: 'Public reads, no key, no account.',
-    href: `${base}/api/quickstart/`,
-  },
-].map((task, i) => (zh ? { ...task, title: zhText[i][0], sub: zhText[i][1] } : task));
+  { picture: 'buy', title: 'Buy SRC-20', zh: '购买 SRC-20', href: '/guides/buy-src20/' },
+  { picture: 'sell', title: 'Sell SRC-20', zh: '出售 SRC-20', href: '/guides/sell-src20/' },
+  { picture: 'collect', title: 'Collect Stamps', zh: '收藏 Stamps', href: '/guides/collect-stamps/' },
+  { picture: 'track', title: 'Track an order', zh: '跟踪订单', href: '/concepts/order-lifecycle/' },
+  { picture: 'recover', title: 'Fix a stuck trade', zh: '处理卡住的交易', href: '/concepts/recovery/' },
+  { picture: null, title: 'Build with the API', zh: '使用 API 开发', href: '/api/quickstart/' },
+];
 ---
 
-<ul class="sd-tasks">
+<ul class="sd-tiles">
   {
     tasks.map((task) => (
       <li>
-        <a href={task.href}>
-          <span class="sd-task-title">{task.title}</span>
-          <span class="sd-task-sub">{task.sub}</span>
+        <a href={`${base}${task.href}`}>
+          <span class="sd-tile-picture" aria-hidden="true">
+            {task.picture ? (
+              <Image src={homePicture(task.picture)} alt="" loading="lazy" />
+            ) : (
+              <span class="sd-tile-code">
+                <b>GET</b> /api/v1/market/tokens
+                <br />
+                <br />
+                {'{ '}
+                <i>"tick"</i>: <b>"STAMP"</b>, … {'}'}
+              </span>
+            )}
+          </span>
+          <span class="sd-tile-title">
+            {zh ? task.zh : task.title}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </a>
       </li>
     ))
   }
 </ul>
+<p class="sd-tiles-note">{zh ? '图片取自应用；订单与余额为示例。' : 'Pictures are from the app. Orders and balances are examples.'}</p>
+
+<style>
+  .sd-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sd-tiles li {
+    margin: 0;
+  }
+  .sd-tiles a {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--sd-rule);
+    border-radius: var(--sd-r-lg);
+    background: var(--sd-panel);
+    text-decoration: none;
+    box-shadow: var(--sd-shadow-1);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .sd-tiles a:hover {
+    border-color: var(--sd-brand);
+    box-shadow: var(--sd-shadow-2);
+    transform: translateY(-3px);
+  }
+  .sd-tiles a:focus-visible {
+    outline: 3px solid var(--sd-focus);
+    outline-offset: 3px;
+  }
+  .sd-tile-picture {
+    display: block;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    background: #0e0e12;
+    border-bottom: 1px solid var(--sd-rule);
+  }
+  .sd-tile-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+  }
+  .sd-tile-code {
+    display: block;
+    height: 100%;
+    padding: 1.3rem 1.2rem;
+    font-family: var(--sd-mono);
+    color: #b9b8c2;
+    font-size: clamp(0.7rem, 2.6cqi, 0.92rem);
+    line-height: 1.7;
+  }
+  .sd-tile-picture b {
+    color: #c6f24e;
+    font-weight: 500;
+  }
+  .sd-tile-picture i {
+    color: #9aa0ff;
+    font-style: normal;
+  }
+  .sd-tile-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+    color: var(--sd-ink);
+    font-size: 1.02rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .sd-tile-title svg {
+    flex: none;
+    color: var(--sd-brand-text);
+  }
+  .sd-tiles-note {
+    margin: 0.7rem 0 0;
+    color: var(--sd-muted);
+    font-size: 0.8rem;
+  }
+  @media (max-width: 52rem) {
+    .sd-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    .sd-tile-title {
+      padding: 0.7rem 0.75rem;
+      font-size: 0.92rem;
+    }
+    .sd-tile-title svg {
+      display: none;
+    }
+    .sd-tile-code {
+      padding: 0.7rem;
+      font-size: 0.7rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sd-tiles a {
+      transition: none;
+    }
+    .sd-tiles a:hover {
+      transform: none;
+    }
+  }
+</style>

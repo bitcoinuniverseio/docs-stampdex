@@ -1,6 +1,6 @@
 ---
 title: 核心术语与双语词汇表
-description: 比特币、Stamps、SRC-20 与非托管交易相关的标准专业词汇对照表。
+description: "用通俗语言解释 StampDEX 使用的术语，从 CPID 和分发器，到每个挂单专用的托管地址，以及挂单所用的签名类型。"
 source:
   path: product vocabulary across the marketplace and stamps modules
   verified: "2026-09-01"
@@ -15,86 +15,54 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/reference/glossary/)
-:::
+**锚点 UTXO（Anchor UTXO）。** 卖方挂单时花费并归还的小额标记输出。金额为 548 sat。如果您的钱包里没有，StampDEX 会构建一个。
 
+**比特币 Stamps（Bitcoin Stamps）。** 直接存储在比特币交易中的图像作品。图像字节就在链上，因此只要比特币存在，作品就存在。
 
+**确认（Confirmation）。** 交易被收入一个区块。之后每增加一个区块，就多一次确认。StampDEX 在两次确认时结算 SRC-20 订单。
 
-**Anchor UTXO.** The small marker output a seller's listing spends and returns. 548
-sats. StampDEX builds one when your wallet has none.
+**CPID。** Stamp 的 Counterparty 资产 id。Stamp 以 Counterparty 资产的形式发行，这个 id 是 Stamp 身份的一部分。
 
-**Bitcoin Stamps.** Artwork stored directly in Bitcoin transactions. The image bytes
-live on the chain itself, so the artwork exists as long as Bitcoin does.
+**部署（Deployment）。** 创建 SRC-20 代币的交易，其中包含代币的规则、最大供应量和铸造限额。部署交易的哈希用来识别该代币。
 
-**Confirmation.** A transaction included in a block. Each further block is another
-confirmation. StampDEX settles an SRC-20 order at two.
+**分发器（Dispenser）。** 即 Counterparty 分发器，一种类似自动售货机的 Counterparty 合约。向它发送要价所需的 BTC，它就会分发资产。关闭分发器后，资产归还之前有一段协议规定的冷却期。
 
-**CPID.** The Counterparty asset id of a stamp. Stamps are issued as Counterparty
-assets, and this id is part of a stamp's identity.
+**粉尘输出（Dust output）。** 用来承载结构而不是价值的小额输出。SRC-20 数据块每个为 330 sat；卖方锚点为 548。
 
-**Deployment.** The transaction that created an SRC-20 token: its rules, max supply,
-and mint limit. The deployment transaction hash identifies the token.
+**托管地址（Escrow addresses）。** 为单个挂单创建的地址。买方付款后，在 SRC-20 交易期间先存放付款，再存放代币。在该笔交易期间，StampDEX 控制这些地址的密钥；密钥加密存放在服务器端。
 
-**Dispenser.** A Counterparty vending contract. Send it the asking BTC and it dispenses
-the asset. Closing one has a protocol cooldown before the asset returns.
+**执行模式（Execution mode）。** 交易的执行方式。`external-execution` 表示交易在 StampDEX 执行，而不是在其他 Bitcoin Universe 产品内执行。
 
-**Dust output.** A small output that carries structure rather than value. SRC-20 data
-chunks are 330 sats each; the seller anchor is 548.
+**费率（Fee rate）。** 交易为每个虚拟字节向比特币网络支付的费用，单位为 sat/vB。它付给矿工，而不是 StampDEX。
 
-**Escrow addresses.** Addresses created for one listing that hold the tokens and the
-buyer's payment during an SRC-20 trade. StampDEX controls their keys, server side and
-encrypted, for the length of that trade.
+**地板价（Floor）。** 当前有效挂单中的最低价格。没有挂单时就没有地板价，StampDEX 会如实说明，而不是显示 0。
 
-**Execution mode.** How a trade is executed. `external-execution` means the trade runs
-at StampDEX rather than inside another Bitcoin Universe product.
+**索引（Index）。** 读取比特币链，并回答“谁持有什么”之类问题的服务。请参阅[数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)。
 
-**Fee rate.** What a transaction pays the Bitcoin network per virtual byte, in sat/vB.
-It goes to miners, not to StampDEX.
+**铸造进度（Mint progress）。** 代币的最大供应量中已铸造的百分比。达到 100% 时，铸造即告结束。
 
-**Floor.** The lowest live listing price. When no listing exists there is no floor, and
-StampDEX says so instead of showing 0.
+**一次性操作挑战（One-time action challenge）。** 执行写操作前由您的钱包签名的一条短消息。它写明操作、您的地址和确切请求的哈希，五分钟后过期，并且只能使用一次。
 
-**Index.** The service that reads the Bitcoin chain and answers questions like who
-holds what. See [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/).
+**PSBT。** 部分签名的比特币交易。StampDEX 负责构建，您的钱包负责检查和签名。没有您的签名，任何资产都不会移动。
 
-**Mint progress.** How much of a token's max supply has been minted, as a percentage.
-At 100 percent, minting is over.
+**链重组（Reorg）。** 原本属于链的某个区块被替换。StampDEX 会针对链重组，重新检查过去 24 小时内结算的交易。
 
-**One-time action challenge.** A short message your wallet signs before a mutation. It
-names the action, your address, and a hash of the exact request, expires in five
-minutes, and works exactly once.
+**Sat、sats。** 比特币的最小单位。100,000,000 sat 等于 1 BTC。这里的挂单价格以每个代币多少 sat 报价。
 
-**部分签名的比特币交易 (PSBT).** A 部分签名的比特币交易 (部分签名的比特币交易 (PSBT)). StampDEX builds it; your wallet
-reviews and signs it. Nothing moves without your signature.
+**服务费（Service fee）。** StampDEX 自己的费用：SRC-20 交易每一方收取 1.5%，每一方最低 500 sat；铸造、部署或转账则固定收取 1,500 sat。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
-**Reorg.** A chain reorganisation, in which a block that was part of the chain is
-replaced. StampDEX re-checks trades settled in the last 24 hours against it.
+**SIGHASH_ALL | ANYONECANPAY。** 卖方在挂单输入上使用的签名类型。它只对这一个输入和所有输出作出承诺，因此挂单可以留在订单簿上，而不会锁定卖方钱包的其余部分。
 
-**Sat, sats.** The smallest Bitcoin unit. 100,000,000 sats equal 1 BTC. Listing prices
-here are quoted in sats per token.
+**来源映射（Source map）。** 市场每一行旁边的对象，写明每个数字来自哪里：`stampchain`、`stampdex` 或 `none`。
 
-**服务费.** StampDEX's own fee: 1.5% per side of an SRC-20 trade with a 500 sat
-minimum per side, or a flat 1,500 sats on a mint, deploy, or transfer. See
-[Fees](/docs-stampdex/zh-cn/reference/fees/).
+**SRC-20。** 建立在比特币 Stamps 之上的代币标准。部署、铸造和转账都是由索引读取的 Stamp 交易。
 
-**SIGHASH_ALL | ANYONECANPAY.** The signature type a seller uses on their listing
-input. It commits to that one input and to all the outputs, which is why a listing can
-sit on the book without locking the rest of the seller's wallet.
+**SRC-101。** 同一系列中的名称标准，用于链上域名。
 
-**Source map.** The object beside every market row naming where each figure came from:
-`stampchain`, `stampdex`, or `none`.
+**代码（Ticker）。** SRC-20 代币的简称，例如 KEVIN。代码不等于身份。请参阅[资产身份](/docs-stampdex/zh-cn/concepts/asset-identity/)。
 
-**SRC-20.** A token standard built on Bitcoin Stamps. Deploys, mints, and transfers are
-stamp transactions the index reads.
+**不可用（Unavailable）。** 我们无法向来源查询。与未知不同。
 
-**SRC-101.** A name standard in the same family, used for on-chain domain names.
+**未知（Unknown）。** 来源没有给出答案。绝不会显示为 0。
 
-**Ticker.** The short name of an SRC-20 token, such as KEVIN. A ticker is not an
-identity. See [Asset identity](/docs-stampdex/zh-cn/concepts/asset-identity/).
-
-**Unavailable.** We could not ask the source. Different from unknown.
-
-**Unknown.** The source had no answer. Never rendered as 0.
-
-**UTXO.** An unspent output, the unit of Bitcoin ownership a transaction spends.
+**UTXO。** 未花费的输出，即交易所花费的比特币所有权单位。

@@ -1,6 +1,6 @@
 ---
 title: 如何浏览市场行情
-description: 搜索代币、查看历史成交图表、筛选稀缺 Stamps 与分析订单簿深度。
+description: "如何阅读 StampDEX 的 SRC-20 市场看板：每一列的含义、合计为什么要写明覆盖范围，以及未知值为什么绝不会按零排序。"
 source:
   path: market aggregation, src20 hub map, market controller
   verified: "2026-12-22"
@@ -15,91 +15,75 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/browse-the-market/)
-:::
-
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-**For:** anyone, with or without a wallet.
-**Goal:** find a token and understand its numbers before you open its page.
+**适合：** 任何人，有没有钱包都可以。
+**目标：** 在打开代币页面之前，先找到它并看懂它的数字。
 
-**Safety:** reading only, nothing is signed.
+**安全：** 仅供阅读，不需要签署任何内容。
 
-## Where it is
+## 在哪里
 
-[stampdex.fun](https://stampdex.fun) opens the board. `/src20` and `/markets` are the
-same view.
+[stampdex.fun](https://stampdex.fun) 会打开市场看板。`/src20` 和 `/markets` 是同一个视图。
 <ProductShot
   id="market-desktop-light"
-  alt="浅色主题下的 StampDEX 首页：标题、钱包图标、实时数据和六张代币邮票，下方是 SRC-20、Pools、Loans、Names、Auctions、Atomic 和 Swap 标签页以及代币表。"
-  caption="浅色主题下的市场。每一行显示代币图像、价格、供应量和持有人数。"
+  alt="浅色主题下的 StampDEX 首页：标题、钱包标志、实时数据和六枚代币 Stamp，下方是 SRC-20、Pools、Loans、Names、Auctions、Atomic 和 Swap 标签页以及代币表。"
+  caption="浅色主题下的市场。每一行显示代币图像、价格、供应量和持有者。"
 />
 
-## The columns
+## 各列说明
 
-| Column | What it is | When it is unknown |
+| 列 | 内容 | 何时为未知 |
 | --- | --- | --- |
-| Asset | The token artwork and ticker. Open the row to see its deployment transaction | Never |
-| Price | Sats per token, with dollars below. A live listing is marked Ask; anything else is a reference price | When no source priced it. Not shown as 0 |
-| Supply | The token's supply | When supply figures are missing |
-| Holders | Addresses holding a balance | When no source answered. A genuine 0 is shown as 0 |
-| 24h change, 24h volume, market cap | Shown as extra columns only while a source reports them | The whole column is hidden rather than filled with dashes |
+| 资产 | 代币图像和代码。打开该行可查看其部署交易 | 从不 |
+| 价格 | 每个代币多少 sat，下方显示美元。有效挂单标记为 **Ask**（卖价）；其他都是参考价格 | 没有来源给出价格时。不会显示为 0 |
+| 供应量 | 代币的供应量 | 缺少供应量数据时 |
+| 持有者 | 持有余额的地址数 | 没有来源响应时。真实的 0 会显示为 0 |
+| 24h 涨跌、24h 交易量、市值 | 只有在来源提供数据时才作为附加列显示 | 隐藏整列，而不是用短横线填充 |
 
-A market cap also has a sanity limit. A token declaring an absurd max supply once
-produced one above 200 million BTC. StampDEX reports a cap larger than
-21,000,000 BTC as unknown rather than repeating it.
+市值还有一个合理性上限。曾有一个代币声明了荒谬的最大供应量，算出的市值超过 2 亿 BTC。StampDEX 会把高于 21,000,000 BTC 的市值报告为未知，而不是照搬。
 
-## Every number names its source
+## 每个数字都写明来源
 
-Each row carries a `sources` map with one entry per figure. The values are:
+每一行都带有 `sources` 映射，每个数字对应一项。可能的值有：
 
-| Value | Meaning |
+| 值 | 含义 |
 | --- | --- |
-| `stampchain` | The number came from the stamp index |
-| `stampdex` | The number came from trades and listings made on StampDEX itself |
-| `none` | No source had an answer. The field is unknown |
+| `stampchain` | 数字来自 Stamp 索引 |
+| `stampdex` | 数字来自 StampDEX 自身的成交和挂单 |
+| `none` | 没有来源给出答案。该字段为未知 |
 
-The source map decides what you see, not the number that happened to arrive. A nested
-block can carry a literal zero while the source map says `none`; the source map wins,
-and the field renders as unknown. See
-[Unknown is not zero](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/).
+决定您看到什么的是来源映射，而不是碰巧传来的数字。嵌套的数据块里可能带有字面的零，而来源映射写的是 `none`；此时以来源映射为准，该字段显示为未知。请参阅[未知不等于零](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)。
 
-## Totals name their coverage
+## 合计会写明覆盖范围
 
-A total sums only the tokens a source could answer for. Volume from three of one
-hundred and six tokens is not the volume of the whole market, so read it with the
-coverage the API returns beside it.
+合计只计算来源能够给出答案的代币。一百零六个代币中三个的交易量，并不是整个市场的交易量，因此请结合 API 在旁边返回的覆盖范围来阅读。
 
-To see only tokens with a listing you can fill now, choose **Buyable** above the table.
+如果只想查看现在有可成交挂单的代币，请选择表格上方的 **Buyable**（可购买）。
 
-## Sorting and filtering
+## 排序和筛选
 
-**All**, **Buyable** and **Watchlist** sit above the table. The filter button beside
-them opens ranges for market cap, 24h volume, floor, holders, 24h change and listed
-count. Click a column heading to sort. The star on a row adds it to your watchlist.
+**All**（全部）、**Buyable** 和 **Watchlist**（关注列表）位于表格上方。旁边的筛选按钮可以设置市值、24h 交易量、地板价、持有者、24h 涨跌和挂单数的范围。点击列标题即可排序。点击某一行的星标，可将该代币加入关注列表。
 
-A token nobody has priced does not sort as though its price were zero, and a price
-range filter does not return it as a match. An unknown is excluded from a comparison
-rather than treated as the bottom of it.
+没有人定价的代币不会被当作价格为零来排序，价格范围筛选也不会把它作为匹配结果返回。未知值会被排除在比较之外，而不是当作最低值。
 
-## How to verify
+## 如何验证
 
 ```bash
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/market/tokens?limit=2"
 ```
 
-The `sources` object on each row is the same one the board reads.
+每一行的 `sources` 对象，与市场看板读取的是同一个。
 
-## Common failure states
+## 常见异常状态
 
-| You see | Cause | What to do |
+| 您看到的情况 | 原因 | 怎么办 |
 | --- | --- | --- |
-| Most rows unknown | The index did not answer | Check [the status endpoint](/docs-stampdex/zh-cn/api/status/) |
-| Numbers look old | Server-side caches, 20 to 300 seconds depending on the surface | Wait. Polling faster returns the same answer |
-| HTTP 429 from the API | Over 300 requests per minute | Slow down. See [Rate limits](/docs-stampdex/zh-cn/api/rate-limits/) |
+| 大多数行为未知 | 索引没有响应 | 查看[状态接口](/docs-stampdex/zh-cn/api/status/) |
+| 数字看起来很旧 | 服务器端缓存，视界面不同为 20 到 300 秒 | 等待。更频繁地轮询只会得到同样的结果 |
+| API 返回 HTTP 429 | 每分钟超过 300 次请求 | 放慢速度。请参阅[频率限制](/docs-stampdex/zh-cn/api/rate-limits/) |
 
-## Related
+## 相关内容
 
-- [Token pages](/docs-stampdex/zh-cn/guides/token-pages/)
-- [Market data](/docs-stampdex/zh-cn/concepts/market-data/)
+- [代币页面](/docs-stampdex/zh-cn/guides/token-pages/)
+- [市场数据](/docs-stampdex/zh-cn/concepts/market-data/)

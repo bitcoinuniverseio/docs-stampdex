@@ -1,104 +1,138 @@
 ---
-import Legend from '../Legend.astro';
 import { isZh, docsBase } from '../locale';
 
-const zh = isZh(Astro.url);
-const zhStages = [
-  ['挂单', '在任何人付款之前，卖方的代币已进入托管，不能挪作他用。'],
-  ['您签名', '您的 BTC 进入该挂单的托管地址。StampDEX 仅在这一笔交易期间控制该地址。'],
-  ['结算确认', '代币转账已广播，等待两次确认。确认之前，您的 BTC 一直留在托管中。'],
-  ['卖方收款', '托管将 BTC 扣除服务费后释放给卖方。任何一方都不会同时持有交易的两端。'],
-];
-
 /**
- * The custody summary on the homepage: the four colours and one sentence per
- * stage, static in the HTML. Wording follows concepts/custody, which is the
- * page of record for every claim here.
+ * Where the money is in an SRC-20 purchase, as four linked pictures. Wording
+ * follows concepts/custody, which is the page of record for every claim here.
  */
+const zh = isZh(Astro.url);
+const href = `${docsBase(zh)}/concepts/custody/`;
 const stages = [
-  {
-    name: 'The listing',
-    body: 'Before anyone pays, the seller\u2019s tokens are already in escrow and cannot be spent elsewhere.',
-  },
-  {
-    name: 'You sign',
-    body: 'Your BTC goes to the listing\u2019s escrow address. StampDEX controls that address for the length of this one trade.',
-  },
-  {
-    name: 'Settlement confirms',
-    body: 'The token transfer is broadcast and waits for two confirmations. Your BTC stays in escrow until it does.',
-  },
-  {
-    name: 'The seller is paid',
-    body: 'Escrow releases the BTC to the seller, minus the service fee. Neither side ever held both sides of the trade.',
-  },
-].map((stage, i) => (zh ? { name: zhStages[i][0], body: zhStages[i][1] } : stage));
+  { icon: 'sell', side: 'seller', en: ['Seller signs', 'The tokens stay in the seller’s wallet.'], zh: ['卖方签名', '代币留在卖方钱包中。'] },
+  { icon: 'sign', side: 'venue', en: ['You pay', 'StampDEX holds your BTC in escrow for this one trade.'], zh: ['您付款', 'StampDEX 仅为这一笔交易保管您的 BTC。'] },
+  { icon: 'blocks', side: 'chain', en: ['Tokens arrive', 'They reach escrow and get two confirmations.'], zh: ['代币到达', '代币进入托管，并获得两次确认。'] },
+  { icon: 'paid', side: 'buyer', en: ['Both delivered', 'One transaction: tokens to you, BTC to the seller.'], zh: ['双方交付', '同一笔交易：代币给您，BTC 给卖方。'] },
+];
 ---
 
-<Legend />
-
-<ol class="sd-custody-stages">
+<ol class="sd-steps">
   {
-    stages.map((s) => (
-      <li>
-        <h3>{s.name}</h3>
-        <p>{s.body}</p>
-      </li>
-    ))
+    stages.map(({ icon, side, en, zh: cn }) => {
+      const [name, body] = zh ? cn : en;
+      return (
+        <li data-side={side}>
+          <span class="sd-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              {icon === 'sell' && <path d="M8 40h32M12 32l4-1 20-20a3 3 0 0 0-4-4L12 27z" />}
+              {icon === 'sign' && <path d="M7 14h30a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4zm0 0 24-6v6M41 23H31a4 4 0 0 0 0 8h10" />}
+              {icon === 'blocks' && <path d="M5 17h12v14H5zM31 17h12v14H31zM17 24h14M34.5 24l2 2 3.5-4M8.5 24l2 2 3.5-4" />}
+              {icon === 'paid' && <path d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zM16 24.500l5.500 5.500L32 19" />}
+            </svg>
+          </span>
+          <h3>{name}</h3>
+          <p>{body}</p>
+        </li>
+      );
+    })
   }
 </ol>
-
-{
-  zh ? (
-    <p>
-      逐阶段的资金记录，包括交易失败时会发生什么，请见{' '}
-      <a href={`${docsBase(zh)}/concepts/custody/`}>资金在哪里</a>。
-    </p>
-  ) : (
-    <p>
-      The stage-by-stage ledger, including what happens when a trade fails, is in{' '}
-      <a href="/docs-stampdex/concepts/custody/">Where your funds are</a>.
-    </p>
-  )
-}
+<p class="sd-steps-note">
+  {zh ? '以上为 SRC-20 购买流程。购买 Stamp 时，付款直接发送至卖方的 dispenser。' : 'This is an SRC-20 purchase. A stamp purchase pays the seller’s dispenser directly.'}{' '}
+  <a href={href}>{zh ? '查看每一步的资金' : 'See every step and failure'}</a>
+</p>
 
 <style>
-  .sd-custody-stages {
-    list-style: none;
-    margin: 1.2rem 0;
-    padding: 0;
+  .sd-steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 0.8rem;
-    counter-reset: stage;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.4rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .sd-custody-stages li {
-    counter-increment: stage;
-    border: 1px solid var(--sd-rule);
-    border-radius: var(--sd-r-md);
-    background: var(--sd-panel);
-    padding: 0.85rem 0.95rem;
-    box-shadow: var(--sd-shadow-1);
+  .sd-steps li {
+    --side: var(--sd-venue);
+    --side-wash: var(--sd-venue-wash);
     position: relative;
-  }
-  .sd-custody-stages li::before {
-    content: counter(stage, decimal-leading-zero);
-    font-family: var(--sd-mono);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--sd-muted);
-    display: block;
-    margin-bottom: 0.3rem;
-  }
-  .sd-custody-stages h3 {
-    margin: 0 0 0.25rem;
-    font-size: 0.95rem;
-  }
-  .sd-custody-stages p {
     margin: 0;
-    font-size: 0.84rem;
+  }
+  .sd-steps li[data-side='chain'] {
+    --side: var(--sd-chain);
+    --side-wash: var(--sd-chain-wash);
+  }
+  .sd-steps li[data-side='seller'] {
+    --side: var(--sd-ask);
+    --side-wash: var(--sd-ask-wash);
+  }
+  .sd-steps li[data-side='buyer'] {
+    --side: var(--sd-bid);
+    --side-wash: var(--sd-bid-wash);
+  }
+  .sd-step-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border: 2px solid var(--side);
+    border-radius: 50%;
+    background: var(--side-wash);
+    color: var(--side);
+  }
+  .sd-steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    left: 5.6rem;
+    right: -0.8rem;
+    border-top: 3px dotted var(--sd-rule-strong);
+  }
+  .sd-steps h3 {
+    margin: 0.9rem 0 0.2rem;
+    font-size: 1.12rem;
+  }
+  .sd-steps p {
+    margin: 0;
     color: var(--sd-muted);
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .sd-steps-note {
+    margin: 1.4rem 0 0;
+    color: var(--sd-muted);
+    font-size: 0.92rem;
+  }
+  @media (max-width: 52rem) {
+    .sd-steps {
+      grid-template-columns: 1fr;
+      gap: 1.3rem;
+    }
+    .sd-steps li {
+      min-height: 4rem;
+      padding-left: 5.1rem;
+    }
+    .sd-step-icon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4rem;
+      height: 4rem;
+    }
+    .sd-step-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+    .sd-steps li:not(:last-child)::before {
+      top: 4.2rem;
+      bottom: -1.1rem;
+      left: calc(2rem - 1px);
+      right: auto;
+      border-top: 0;
+      border-left: 3px dotted var(--sd-rule-strong);
+    }
+    .sd-steps h3 {
+      margin-top: 0.35rem;
+    }
   }
 </style>

@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 
 const ROOT = resolve(process.cwd());
 const DIST = join(ROOT, 'dist');
-const SITE = (process.env.DOCS_SITE || 'https://bitcoinuniverseio.github.io').replace(/\/+$/, '');
+const SITE = (process.env.DOCS_SITE || 'https://docs.stampdex.fun').replace(/\/+$/, '');
 const BASE = '/docs-stampdex';
 
 let version = 'unrecorded';
