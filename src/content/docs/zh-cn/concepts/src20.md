@@ -1,8 +1,8 @@
 ---
-title: SRC-20 代币标准详解
-description: 基于 Stamps 协议的同质化代币规范：部署 (Deploy)、铸造 (Mint) 与转账 (Transfer)。
+title: SRC-20
+description: SRC-20 是什么，代币如何部署和铸造，以及由三笔交易组成的挂单流程如何让交易在比特币上完成。
 source:
-  path: src20 marketplace service, src20 部分签名的比特币交易 (PSBT) service
+  path: src20 marketplace service, src20 PSBT service
   verified: "2026-09-01"
 contentType: reference
 audiences: [traders, collectors, developers]
@@ -15,84 +15,64 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/src20/)
-:::
+SRC-20 是建立在 Bitcoin Stamps 之上的代币标准。代币的部署、铸造和转账都是 Stamp 交易，由索引读取这些交易来得知谁持有什么。
 
+由于账本是从 Stamp 交易推导出来的，而不是来自智能合约，SRC-20 交易无法成为单笔的原子互换。下面的一切都由这个事实决定。
 
+## 代币事实
 
-SRC-20 is a token standard built on Bitcoin Stamps. A token's deploy, its mints, and
-its transfers are all stamp transactions, which an index reads to know who holds what.
-
-Because the ledger is derived from stamp transactions rather than from a smart
-contract, an SRC-20 trade cannot be a single atomic swap. That fact shapes everything
-below.
-
-## Token facts
-
-| Fact | Meaning |
+| 事实 | 含义 |
 | --- | --- |
-| Ticker | The short name, such as KEVIN. Not an identity |
-| Deployment transaction | The transaction that created the token. This is the identity |
-| Deployment block and time | When it happened |
-| Creator | The deploying address |
-| Max supply and minted supply | Together these give mint progress |
-| Mint limit | The maximum a single mint may claim |
-| Holders | Addresses holding a balance, from the index |
+| 代码 | 简短的名称，例如 KEVIN。它不是身份 |
+| 部署交易 | 创建该代币的交易。这才是身份 |
+| 部署区块和时间 | 部署发生的时间 |
+| 创建者 | 进行部署的地址 |
+| 最大供应量和已铸造供应量 | 两者合起来得出铸造进度 |
+| 铸造上限 | 单次铸造最多可以领取的数量 |
+| 持有者 | 持有余额的地址，来自索引 |
 
-Two tokens can share a ticker. StampDEX never merges them. See
-[Deployment identity](/docs-stampdex/zh-cn/concepts/deployment-identity/).
+两个代币可以使用相同的代码。StampDEX 从不合并它们。见[部署身份](/docs-stampdex/zh-cn/concepts/deployment-identity/)。
 
-## The three-transaction listing flow
+## 三笔交易的挂单流程
 
-An SRC-20 sale on StampDEX is three Bitcoin transactions, in this order.
+在 StampDEX 上出售 SRC-20 需要三笔比特币交易，顺序如下。
 
-| | What it does | Who signs |
+| | 它做什么 | 谁签名 |
 | --- | --- | --- |
-| **TX1** | The buyer sends the exact total in BTC to a per-listing address | The buyer |
-| **TX2** | Moves the seller's tokens into the per-listing escrow, funded by TX1 | The seller pre-signed their input at listing time; StampDEX signs the funding input |
-| **TX3** | Delivers the tokens to the buyer, pays the seller, and pays the 服务费 | StampDEX, from the escrow key |
+| **TX1** | 买方把准确总额的 BTC 发送到该挂单专用的地址 | 买方 |
+| **TX2** | 把卖方的代币转入该挂单专用的托管，由 TX1 提供资金 | 卖方在挂单时已预先签署自己的输入；StampDEX 签署提供资金的输入 |
+| **TX3** | 把代币交付给买方，向卖方付款，并支付服务费 | StampDEX，使用托管密钥 |
 
-The seller's input in TX2 is signed with `SIGHASH_ALL | ANYONECANPAY` at the moment
-they create the listing. That signature commits the seller to their side and to nothing
-else, which is why a listing can sit on the book without locking the rest of the
-seller's wallet.
+卖方在 TX2 中的输入，是在创建挂单的那一刻用 `SIGHASH_ALL | ANYONECANPAY` 签署的。这个签名只约束卖方履行自己这一侧，不涉及其他任何东西，因此挂单可以留在订单簿上，而不会锁住卖方钱包的其余部分。
 
-The escrow keys for the per-listing addresses are generated server side, stored
-encrypted, never returned by any API, and nulled when a draft expires.
+每个挂单专用地址的托管密钥在服务器端生成，加密存储，任何 API 都不会返回它们，草稿过期时会被清空。
 
-**This is not an atomic swap and StampDEX does not describe it as one.** See
-[Where your funds are](/docs-stampdex/zh-cn/concepts/custody/).
+**这不是原子互换，StampDEX 也不会这样描述它。** 见[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)。
 
-## Listing constraints
+## 挂单限制
 
-| Rule | Value |
+| 规则 | 值 |
 | --- | --- |
-| Minimum trade total | 2,000 sats |
-| Amount and unit price | Positive integers, and their product must stay exact |
-| Anchor UTXO | The seller needs a small marker output. StampDEX builds one if you have none |
-| Unsigned draft lifetime | 30 minutes |
-| Buyer lock lifetime | 30 minutes |
+| 最低交易总额 | 2,000 sats |
+| 数量和单价 | 正整数，且两者的乘积必须保持精确 |
+| 锚定 UTXO | 卖方需要一个小额标记输出。如果您没有，StampDEX 会构建一个 |
+| 未签名草稿的有效期 | 30 分钟 |
+| 买方锁定的有效期 | 30 分钟 |
 
-A trade at the 2,000 sat minimum pays 500 sats of 服务费 from each side, because
-the per-side floor dominates at that size. Read [Fees](/docs-stampdex/zh-cn/reference/fees/)
-before listing anything small.
+按 2,000 sat 的最低额成交时，每一方要支付 500 sats 的服务费，因为在这个规模下，每方的最低收费起主导作用。挂出任何小额挂单之前，请先阅读[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
-## What is not available for SRC-20
+## SRC-20 不支持的操作
 
-The ecosystem registry records these as unsupported, with reasons:
+生态系统注册表把以下操作记录为不支持，并附有原因：
 
-- `update-listing`: listings must be cancelled and relisted, because no atomic listing
-  update is implemented.
-- `make-offer`, `accept-offer`, `sell`: there is no executable offer workflow on this
-  marketplace surface.
-- `reconcile`: this surface has no reconcile authority.
+- `update-listing`：挂单必须先取消再重新挂出，因为没有实现原子式的挂单更新。
+- `make-offer`、`accept-offer`、`sell`：这个市场界面没有可执行的报价流程。
+- `reconcile`：这个界面没有对账的权限。
 
-`cancel-offer` and `settle` are supported for SRC-20 and are not supported for stamps.
-See [What you can and cannot do](/docs-stampdex/zh-cn/capabilities/).
+`cancel-offer` 和 `settle` 在 SRC-20 上受支持，在 Stamps 上不受支持。见[能做什么，不能做什么](/docs-stampdex/zh-cn/capabilities/)。
 
-## Related
+## 相关内容
 
-- [Buy SRC-20](/docs-stampdex/zh-cn/guides/buy-src20/)
-- [Sell SRC-20](/docs-stampdex/zh-cn/guides/sell-src20/)
-- [Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
+- [购买 SRC-20](/docs-stampdex/zh-cn/guides/buy-src20/)
+- [出售 SRC-20](/docs-stampdex/zh-cn/guides/sell-src20/)
+- [订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)

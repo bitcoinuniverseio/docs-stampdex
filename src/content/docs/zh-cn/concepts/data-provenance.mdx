@@ -1,6 +1,6 @@
 ---
-title: 数据来源与可信溯源
-description: 解释 StampDEX 市场数据如何由比特币全节点与验证索引器共同背书。
+title: 数据来源
+description: StampDEX 上的每个问题由哪个服务回答，其中哪些是第三方，生态系统注册表把什么记录为各项数据的事实来源，以及如何实时核查。
 source:
   repo: bitcoinuniverseio/core registry, and bitcoinuniverseio/stampdex for the client map
   path: MARKETPLACE_PROTOCOL_REGISTRY sourceOfTruth and indexer entries
@@ -16,39 +16,27 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/data-provenance/)
-:::
-
-
-
 import SourceOfTruth from '../../../../components/SourceOfTruth.astro';
 
-StampDEX names the source behind every number it shows. This page says where each kind
-of data comes from, and how to check for yourself.
+StampDEX 会注明它显示的每个数字来自哪里。本页说明各类数据的来源，以及您如何自行核查。
 
-## The map
+## 来源一览
 
-| Data | Source | Operated by |
+| 数据 | 来源 | 运营方 |
 | --- | --- | --- |
-| Bitcoin chain data: UTXOs, fee rates, block height, transaction status, broadcast | Universe Bitcoin node API | Universe |
-| Listings, orders, and trades made on StampDEX | The StampDEX database | Universe |
-| Stamps and SRC-20 index: deployments, supplies, holders, stamp metadata | stampchain.io | A third party |
-| Collection and trait metadata | stampchain.io | A third party |
-| Stamp artwork | stampchain.io, cached and thumbnailed by the StampDEX media cache | A third party, served through Universe |
-| Token logos | OpenStamp and a wallet icon service, resolved server side and cached | Third parties |
-| Counterparty compose for stamp trades | Counterparty API | Universe-operated node |
+| 比特币链上数据：UTXO、费率、区块高度、交易状态、广播 | Universe 比特币节点 API | Universe |
+| 在 StampDEX 上产生的挂单、订单和成交 | StampDEX 数据库 | Universe |
+| Stamps 和 SRC-20 索引：部署、供应量、持有者、Stamp 元数据 | stampchain.io | 第三方 |
+| 合集和特征元数据 | stampchain.io | 第三方 |
+| Stamp 图像 | stampchain.io，由 StampDEX 媒体缓存进行缓存并生成缩略图 | 第三方，经 Universe 提供 |
+| 代币图标 | OpenStamp 和一个钱包图标服务，在服务器端解析并缓存 | 第三方 |
+| Stamp 交易的 Counterparty 交易构建 | Counterparty API | Universe 运营的节点 |
 
-Bitcoin chain reads use Universe-operated services only. When that node is
-unreachable, the affected reads **fail** rather than quietly switching to another
-provider. Changing provenance without saying so would defeat the point of naming
-sources at all.
+比特币链上数据的读取只使用 Universe 运营的服务。该节点无法访问时，受影响的读取会**失败**，而不是悄悄换用另一个提供方。如果更换来源却不说明，注明来源就失去了意义。
 
-## What the registry records
+## 注册表记录了什么
 
-The Bitcoin Universe ecosystem registry records the source of truth for each protocol
-independently of the product's own description. This is the platform's record, not
-StampDEX's.
+Bitcoin Universe 生态系统注册表独立于产品自身的描述，记录每个协议的事实来源。这是平台的记录，不是 StampDEX 的记录。
 
 ### Bitcoin Stamps
 
@@ -58,45 +46,30 @@ StampDEX's.
 
 <SourceOfTruth protocol="src20" />
 
-Two things in those tables deserve saying in plain words.
+这些表格中有两点值得用大白话说清楚。
 
-**The order book depends on the Counterparty data layer.** For stamps, the order book
-is the StampDEX Counterparty 分发器 order book and ownership resolution is
-indexer-backed through StampDEX and Counterparty. If that data layer is wrong or
-behind, the venue is wrong or behind with it.
+**订单簿依赖 Counterparty 数据层。** 对于 Stamps，订单簿就是 StampDEX 的 Counterparty 分发器订单簿，所有权的判定由 StampDEX 和 Counterparty 的索引器支持。如果这个数据层出错或落后，交易场所也会随之出错或落后。
 
-**Universe does not cross-check the provider against Bitcoin.** The registry records,
-for both protocols, that Universe allowlists and validates the exact request it
-forwards, and that StampDEX or Counterparty validates the underlying state, but that
-Universe does not compare the provider's chain tip against Bitcoin's own tip.
+**Universe 不会拿比特币来交叉核对提供方。** 对于两个协议，注册表都记录了：Universe 会对它转发的确切请求进行白名单限制和验证，底层状态由 StampDEX 或 Counterparty 验证，但 Universe 不会把提供方的链顶端与比特币自身的链顶端进行比较。
 
-## The third-party dependence, stated plainly
+## 直说第三方依赖
 
-The Stamps and SRC-20 index StampDEX reads is stampchain.io, run by the Bitcoin Stamps
-project. StampDEX does not hide this. Market rows carry a source object naming the
-origin of each number, and the status endpoint names the operator.
+StampDEX 读取的 Stamps 和 SRC-20 索引是 stampchain.io，由 Bitcoin Stamps 项目运营。StampDEX 不隐瞒这一点。市场数据的每一行都带有一个来源对象，注明每个数字的出处，状态端点也会注明运营方。
 
-A Universe-operated Counterparty node is syncing. Until it is ready and a Universe
-stamps index runs on top of it, index reads stay on stampchain.io. This page will
-change when that changes.
+一个由 Universe 运营的 Counterparty 节点正在同步。在它就绪并且其上运行 Universe 的 Stamps 索引之前，索引读取仍然使用 stampchain.io。情况改变时，本页也会随之更新。
 
-## Check it live
+## 实时核查
 
 ```bash
 curl https://stamp.api.bitcoinuniverse.io/api/v1/indexer/status
 ```
 
-The answer names the mempool source, the stamp index source and its lag behind the
-Bitcoin tip, the per-kind sources for index, collections, and media, and an `operator`
-field that reads `universe` only when every stamp source is a Universe host. It also
-states the freshness in plain words.
+返回结果会注明内存池来源、Stamp 索引来源及其落后比特币链顶端的程度、索引、合集和媒体各自的来源，以及一个 `operator` 字段。只有当每个 Stamp 来源都是 Universe 主机时，该字段才为 `universe`。它还会用通俗的文字说明数据的新鲜度。
 
-There is a per-transaction version too, which traces a single transaction through
-signed, broadcast, mempool, confirmed, and indexed. See
-[Status and version](/docs-stampdex/zh-cn/api/status/).
+另外还有针对单笔交易的版本，可以跟踪一笔交易从已签名、已广播、进入内存池、已确认到已索引的过程。见[状态与版本](/docs-stampdex/zh-cn/api/status/)。
 
-## Related
+## 相关内容
 
-- [Freshness](/docs-stampdex/zh-cn/concepts/freshness/)
-- [Unknown is not zero](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)
-- [What you can and cannot do](/docs-stampdex/zh-cn/capabilities/)
+- [数据新鲜度](/docs-stampdex/zh-cn/concepts/freshness/)
+- [未知不等于零](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)
+- [能做什么，不能做什么](/docs-stampdex/zh-cn/capabilities/)

@@ -1,6 +1,6 @@
 ---
-title: 购买 SRC-20 代币指南
-description: 从选定价格、连接钱包、审查部分签名的比特币交易 (PSBT) 到完成支付的全流程。
+title: 购买 SRC-20
+description: 在 StampDEX 上购买 SRC-20 代币的每一个步骤、签名前要核对什么，以及每种可能出现的问题究竟意味着什么。
 source:
   path: orders module, src20 marketplace service, buy panel
   verified: "2026-12-22"
@@ -15,90 +15,63 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/buy-src20/)
-:::
-
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-**For:** a trader with a supported wallet.
-**Goal:** own an amount of an SRC-20 token, having paid a known total.
+**适合**：拥有受支持钱包的交易者。
+**目标**：以已知的总价，获得一定数量的 SRC-20 代币。
 
-**Safety:** your BTC leaves your wallet before the tokens arrive, and sits in a
-StampDEX-controlled escrow in between. Read
-[Where your funds are](/docs-stampdex/zh-cn/concepts/custody/) first. It is the single most
-important thing to understand about buying here.
+**安全**：您的 BTC 会在代币到达之前离开您的钱包，其间存放在由 StampDEX 控制的托管中。请先阅读[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)。这是在这里购买时最需要理解的一件事。
 
-## Prerequisites
+## 准备工作
 
-- A [supported wallet](/docs-stampdex/zh-cn/reference/wallets/) that can sign a Bitcoin
-  payment here. Universe Wallet and UniSat are the two where buying has been run end to
-  end.
-- Enough BTC for the trade total, the 1.5% buyer 服务费 with its 500 sat minimum,
-  and the 网络费用. See [Fees](/docs-stampdex/zh-cn/reference/fees/).
-- The token's identity, not just its ticker. See
-  [Asset identity](/docs-stampdex/zh-cn/concepts/asset-identity/).
+- 一个可以在这里签署比特币付款的[受支持钱包](/docs-stampdex/zh-cn/reference/wallets/)。钱包表格列出了哪些尚未有人测试。
+- 足够的 BTC，用于支付交易总价、1.5% 的买方服务费（最低 500 sat）以及网络费。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
+- 代币的身份，而不只是它的代码。请参阅[资产身份](/docs-stampdex/zh-cn/concepts/asset-identity/)。
 
-## Steps
+## 步骤
 
-1. **Open the token page.** From the market board, or directly at
-   `stampdex.fun/trade/src20/<ticker>/<deploy transaction>`. Confirm the deployment
-   transaction and block match the token you researched.
-2. **Pick a listing.** The book shows real signed listings with amount, unit price in
-   sats per token, and total. Unit price times amount always equals the total.
-3. **核对交易。** 钱包打开之前，StampDEX 会显示数量、价格、合并为一行的全部费用
-   （包括服务费和网络费用），以及您需支付的总额，三者相加一致。您的 BTC 会进入由
-   StampDEX 控制的交易地址，只有代币到达您的地址后才会释放给卖家。连接钱包窗口的
-   **主网 · 私钥始终在你的钱包中** 一栏有同样的说明；付款步骤也会显示：**代币到账前，您的 BTC 由 StampDEX 保管。**
-4. **Sign in your wallet.** Your wallet displays the same transaction. Check it against
-   the review panel. See
-   [Review a 部分签名的比特币交易 (PSBT) before signing](/docs-stampdex/zh-cn/guides/psbt-review/). If the numbers
-   differ, refuse and report it.
-5. **Wait.** Your payment confirms, the token balance is verified against the index,
-   and the settlement worker delivers the tokens. The order page names each state and
-   each transaction id.
+1. **打开代币页面**。可以从市场面板进入，也可以直接访问 `stampdex.fun/trade/src20/<ticker>/<deploy transaction>`。请确认部署交易和区块与您研究过的代币一致。
+2. **选择挂单**。订单簿展示真实的已签名挂单，包括数量、单价（每个代币多少 sat）和总价。单价乘以数量始终等于总价。
+3. **审查交易**。在您的钱包打开之前，StampDEX 会展示数量、价格、合并为一行的全部费用，以及您要支付的金额。这三项加起来对得上。您的 BTC 会进入由 StampDEX 控制的交易地址，只有当代币到达您手中时才会放款给卖方。连接钱包窗口在 **Mainnet · your keys stay in your wallet**（主网 · 您的密钥留在您的钱包中）下方说明了这一点，付款步骤会再次提示**：StampDEX holds your BTC until delivery.**（在交付之前，StampDEX 会持有您的 BTC。）
+4. **在钱包中签名**。您的钱包会显示同一笔交易。请对照审查面板进行核对。请参阅[签名前审查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)。如果数字不同，请拒绝并报告。
+5. **等待**。您的付款得到确认，代币余额对照索引得到核实，然后结算程序交付代币。订单页面会列出每个状态和每个交易 ID。
 
-## Expected result
+## 预期结果
 
 <ProductShot id="buy-review" />
 
-The order reaches **Filled**. You hold the tokens, the seller holds the total minus
-their 服务费, and the 服务费 appears as its own output in the settlement
-transaction.
+订单变为 **Filled**（已成交）。您持有代币，卖方获得总价减去其服务费后的金额，服务费在结算交易中显示为单独的输出。
 
-## How to verify
+## 如何核实
 
-- Open your [portfolio](/docs-stampdex/zh-cn/guides/portfolio/) and check the balance.
-- Read the order over the API:
+- 打开您的[投资组合](/docs-stampdex/zh-cn/guides/portfolio/)，查看余额。
+- 通过 API 读取订单：
 
   ```bash
   curl "https://stamp.api.bitcoinuniverse.io/api/v1/orders/ORDER_ID"
   ```
 
-- Take the transaction ids from the order page to any block explorer.
+- 把订单页面上的交易 ID 拿到任何区块浏览器中查询。
 
-## Common failure states
+## 常见失败状态
 
-| You see | What happened | What to do |
+| 您看到的 | 发生了什么 | 该怎么做 |
 | --- | --- | --- |
-| "This item is currently being purchased by another buyer" | Another buyer locked it first | Pick another listing. Your funds never moved |
-| "Purchase session expired" | Your buyer lock passed its 30 minute life | Start again. Nothing moved |
-| "Listing is no longer valid: seller collateral UTXO has been spent" | The seller spent the output backing the listing | The listing is removed automatically. Pick another |
-| "The seller no longer holds ..." | The seller moved the tokens | The listing is removed automatically. Nothing of yours moved |
-| "Could not verify the seller collateral right now" | The index is unreachable. Different from the listing being invalid | Wait a few minutes and retry |
-| The order sits in Awaiting transfer | Bitcoin confirmation times vary with the fee rate | Watch the confirmations. Nothing more is needed from you |
-| The order shows **Failed** | The payment confirmed but the expected token balance was not verified within the grace period | Your BTC is in the listing escrow. See [Recovery](/docs-stampdex/zh-cn/concepts/recovery/) |
+| "This item is currently being purchased by another buyer"（另一位买方正在购买此项） | 另一位买方先锁定了它 | 选择其他挂单。您的资金从未移动 |
+| "Purchase session expired"（购买会话已过期） | 您的买方锁定超过了 30 分钟的有效期 | 重新开始。没有任何资金移动 |
+| "Listing is no longer valid: seller collateral UTXO has been spent"（挂单不再有效：卖方抵押 UTXO 已被花费） | 卖方花费了支撑该挂单的输出 | 该挂单会自动移除。请选择其他挂单 |
+| "The seller no longer holds ..."（卖方不再持有……） | 卖方转走了代币 | 该挂单会自动移除。您的资产没有任何移动 |
+| "Could not verify the seller collateral right now"（目前无法核实卖方抵押） | 无法连接索引。这与挂单无效不同 | 等待几分钟后重试 |
+| 订单停留在 Awaiting transfer（等待转账） | 比特币确认时间会随费率变化 | 关注确认进度。您无需再做任何事 |
+| 订单显示 **Failed**（失败） | 付款已确认，但预期的代币余额未能在宽限期内得到核实 | 您的 BTC 在该挂单的托管中。请参阅[恢复](/docs-stampdex/zh-cn/concepts/recovery/) |
 
-## Recovery path
+## 恢复途径
 
-Nothing here needs you to send a second payment. Repeating a payment confirmation with
-the same transaction id is safe: it returns the answer already recorded rather than
-paying twice. A **Failed** order holds your BTC in a named escrow address until an
-operator completes or returns it. See [Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+这里的任何情况都不需要您再付一次款。使用相同的交易 ID 重复提交付款确认是安全的：它会返回已记录的答案，而不会重复付款。**Failed** 订单会把您的 BTC 保留在一个明确列出的托管地址中，直到运营人员完成交易或将其退回。请参阅[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-## Related
+## 相关内容
 
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
-- [Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
-- [Fees](/docs-stampdex/zh-cn/reference/fees/)
-- [Orders endpoints](/docs-stampdex/zh-cn/api/orders/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
+- [订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
+- [费用](/docs-stampdex/zh-cn/reference/fees/)
+- [订单端点](/docs-stampdex/zh-cn/api/orders/)

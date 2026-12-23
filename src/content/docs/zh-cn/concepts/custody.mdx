@@ -1,6 +1,6 @@
 ---
-title: 资金与资产托管机制
-description: 全方位揭示交易全流程中买卖双方资产的具体存放位置与所有权归属。
+title: 您的资金在哪里
+description: 逐阶段说明一笔 StampDEX 交易中的资金保管情况：资产在哪里，买方的付款在哪里，卖方的收款在哪里，以及结算处于等待或失败状态究竟意味着什么。
 source:
   path: orders module, settlement worker, OrderStatus enum, legal/custodyClaims
   verified: "2026-09-01"
@@ -16,100 +16,65 @@ lastReviewedBy: docs-stampdex maintainers
 
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/custody/)
-:::
-
-
-
 import CustodyExplorer from '../../../../components/explainers/CustodyExplorer.astro';
 
 
 import CustodyLedger from '../../../../components/CustodyLedger.astro';
 
-This is the page to read before you sign anything. A Bitcoin trade is not instant, and
-during the gap your money is somewhere. Somewhere specific, with an address, not
-"in the system".
+在签署任何东西之前，请先读这一页。比特币交易不是即时完成的，在这段间隔里，您的钱总在某个地方。那是一个具体的地方，有地址可查，而不是“在系统里”。
 
-## SRC-20: your BTC passes through StampDEX
+## SRC-20：您的 BTC 会经过 StampDEX
 
 <CustodyExplorer />
 
-An SRC-20 trade uses the three-transaction listing flow. The seller signs the tokens
-into escrow addresses created for that one listing. The buyer pays the exact total to
-that listing's payment address. When the payment confirms and the token balance checks
-out, the settlement worker broadcasts the transfer that delivers the tokens, and the
-seller is paid.
+SRC-20 交易由三笔比特币交易组成。卖方在挂单时签好自己的部分，代币仍留在卖方钱包中。买方向专为这一个挂单创建的地址支付准确的总额。这笔付款会把卖方的代币转入托管。代币在托管中得到确认后，StampDEX 发送最后一笔交易，把代币交付给买方，并向卖方付款。
 
-That design means there is a window where your BTC has left your wallet and has not
-reached the seller. The connect wallet window says so under
-**主网 · 私钥始终在你的钱包中**. The payment step repeats it next to the
-button: **StampDEX holds your BTC until delivery.**
+这种设计意味着，会有一段时间您的 BTC 已经离开您的钱包，但还没有到达卖方。连接钱包的窗口在 **Mainnet · your keys stay in your wallet**（主网 · 您的密钥留在您的钱包里）下方说明了这一点。付款步骤会在按钮旁再次提醒**：StampDEX holds your BTC until delivery.**（在交付之前，StampDEX 持有您的 BTC。）
 
 <CustodyLedger variant="src20" />
 
-### Who holds the escrow keys
+### 谁持有托管密钥
 
-StampDEX generates the per-listing escrow keys server side and holds them encrypted for
-the length of that trade. They are never sent to a browser. Those escrow addresses are
-the only funds StampDEX ever operates, and they exist for one listing at a time.
+StampDEX 在服务器端为每个挂单生成托管密钥，并在该笔交易期间加密保存。这些密钥从不发送到浏览器。这些托管地址是 StampDEX 唯一会操作的资金，而且每次只为一个挂单而存在。
 
-Your own wallet keys never leave your wallet. Every transaction that spends from your
-address is a 部分签名的比特币交易 (PSBT) your wallet displays and signs. See
-[Review a 部分签名的比特币交易 (PSBT) before signing](/docs-stampdex/zh-cn/guides/psbt-review/).
+您自己的钱包密钥从不离开您的钱包。每一笔从您的地址支出的交易，都是由您的钱包显示并签名的 PSBT。见[签名前检查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)。
 
-### What each side risks, plainly
+### 双方各自承担的风险
 
-| | The buyer | The seller |
+| | 买方 | 卖方 |
 | --- | --- | --- |
-| Before payment | Nothing committed | Tokens are in escrow and cannot be spent elsewhere |
-| Payment broadcast, not confirmed | BTC is in the listing escrow, tokens not yet received | Tokens still in escrow, no proceeds yet |
-| Settlement broadcast | Tokens are in a Bitcoin transaction | BTC is in escrow, released on confirmation |
-| Filled | Holds the tokens | Holds the proceeds, less the seller fee |
-| Failed | BTC held in escrow, recoverable | Tokens held in escrow, recoverable |
+| 付款之前 | 没有投入任何资金 | 代币仍在卖方钱包中，转账已预先签名 |
+| 付款已广播，未确认 | BTC 在该挂单的托管中，尚未收到代币 | 代币正在转入托管，尚无收款 |
+| 交付已广播 | 代币在一笔比特币交易中 | 付款也在同一笔交易中 |
+| 已成交 | 持有代币 | 持有扣除卖方费用后的收款 |
+| 失败 | BTC 留在托管中，可以取回 | 代币留在卖方手中；如果已经到达托管，则留在托管中 |
 
-Neither side is ever holding both. That is the point of the escrow: the tokens are
-committed before a buyer is asked for money, and the money is committed before the
-tokens are released.
+买方先付款。这正是托管的意义：只有代币已经到达、并且一笔交易可以同时交付双方时，卖方才会收到付款。如果卖方在此期间转走了代币，代币就不会到达，卖方收不到付款，BTC 会留在托管中等待恢复。
 
-## Bitcoin Stamps: your BTC never passes through StampDEX
+## Bitcoin Stamps：您的 BTC 从不经过 StampDEX
 
-A stamp sale is a Counterparty 分发器. The seller opens a dispenser holding the
-stamp. The buyer sends the asking price to the dispenser address in a Bitcoin
-transaction StampDEX composes and the buyer's wallet signs. When that transaction
-confirms, the dispense and the payment happen together.
+Stamp 的出售通过 Counterparty 分发器进行。卖方开设一个装有该 Stamp 的分发器。买方用一笔由 StampDEX 构建、由买方钱包签名的比特币交易，把要价金额发送到分发器地址。这笔交易确认时，发放和付款同时发生。
 
 <CustodyLedger variant="stamps" />
 
-The registry records this directly: for Bitcoin Stamps, StampDEX has no settle
-authority and no reconcile authority on the marketplace surface. There is nothing to
-settle, because the Bitcoin transaction is the settlement. See
-[What you can and cannot do](/docs-stampdex/zh-cn/capabilities/).
+注册表直接记录了这一点：对于 Bitcoin Stamps，StampDEX 在市场界面上没有结算权限，也没有对账权限。没有什么需要结算，因为这笔比特币交易本身就是结算。见[能做什么，不能做什么](/docs-stampdex/zh-cn/capabilities/)。
 
-## The sentence that stops the panic
+## 让您安心的一句话
 
-If an SRC-20 order shows **Awaiting transfer**, **Settling**, **Awaiting confirmation**,
-or **Failed**, your BTC is in the listing's escrow address. Not spent, not swept, not
-in a queue. You can open the order page, copy the address and the transaction ids, and
-look at them in any block explorer without asking anybody.
+如果一个 SRC-20 订单显示 **Awaiting transfer**（等待转账）、**Settling**（结算中）或 **Failed**（失败），您的 BTC 就在该挂单的托管中，卖方尚未收到付款**。Awaiting confirmation**（等待确认）表示把代币交付给您的交易已经在路上。您可以打开订单页面，复制地址和交易 ID，在任何区块浏览器中查看，不需要询问任何人。
 
-Failed means the payment confirmed but the expected token balance could not be verified
-in time. The order stops there deliberately rather than releasing money against an
-unverified balance. An operator resolves it. See
-[Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+失败表示付款已经确认，但未能及时核实预期的代币余额。订单会有意停在这里，而不是根据未经核实的余额放款。这种情况由运营人员处理。见[交易恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-## What StampDEX cannot do to your funds
+## StampDEX 不能对您的资金做什么
 
-- It cannot spend from your wallet. It has no key of yours.
-- It cannot change a transaction after your wallet signed it. Change one byte and the
-  signature is void.
-- It cannot move a stamp you own. A stamp only moves when a transaction you signed, or
-  a dispenser you opened, moves it.
-- It cannot make a Bitcoin transaction confirm faster than the fee rate you chose buys.
+- 它不能从您的钱包支出。它没有您的任何密钥。
+- 您的钱包签名之后，它不能更改交易。只要改动一个字节，签名就会失效。
+- 它不能转移您拥有的 Stamp。只有您签署的交易或您开设的分发器，才能转移 Stamp。
+- 它不能让比特币交易的确认速度超过您所选费率能换来的速度。
 
-## Related
+## 相关内容
 
-- [Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
-- [Settlement lifecycle](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)
-- [Recovery](/docs-stampdex/zh-cn/concepts/recovery/)
-- [Safety and trust](/docs-stampdex/zh-cn/safety/)
+- [订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
+- [结算生命周期](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)
+- [交易恢复](/docs-stampdex/zh-cn/concepts/recovery/)
+- [安全与信任](/docs-stampdex/zh-cn/safety/)

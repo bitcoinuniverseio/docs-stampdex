@@ -1,6 +1,6 @@
 ---
 title: 支持钱包清单与兼容性
-description: Universe Wallet、UniSat、Leather、Xverse 与 OKX Wallet 的连接与签名支持。
+description: "哪些钱包可与 StampDEX 配合使用、每个钱包在这里究竟能执行哪些操作，以及各钱包需要留意的事项。"
 source:
   path: frontend wallet capabilities table, wallet adapters
   verified: "2026-09-01"
@@ -16,154 +16,122 @@ lastReviewedBy: docs-stampdex maintainers
 
 ---
 
-:::note
-本页说明本地未发布的修复。经典 SRC-20 订单使用托管地址，并非非托管或原子结算。签署部分签名的比特币交易 (PSBT) 前请核对资产、网络和费用。
-:::
-
-
-
 import WalletExplorer from '../../../../components/explainers/WalletExplorer.astro';
 
 
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-You can browse everything without a wallet. Connect one when you want to buy, sell, or
-see your own holdings.
+您不需要钱包就可以浏览所有内容。想要购买、出售或查看自己的持仓时，再连接钱包。
 
-## Supported wallets
+## 支持的钱包
 
 <ProductShot id="wallet-connect" />
 
-| Wallet | Where to get it |
+| 钱包 | 获取地址 |
 | --- | --- |
-| Universe Wallet | [Chrome Web Store](https://chromewebstore.google.com/detail/universe-bitcoin-wallet/fjalkkkbjffhgdoheannkodafhemfdba) |
+| Universe Wallet | [Chrome 应用商店](https://chromewebstore.google.com/detail/universe-bitcoin-wallet/fjalkkkbjffhgdoheannkodafhemfdba) |
 | UniSat | [unisat.io](https://unisat.io) |
 | Leather | [leather.io](https://leather.io) |
 | Xverse | [xverse.app](https://www.xverse.app) |
 | OKX Wallet | [okx.com/web3](https://www.okx.com/web3) |
 
-Connect from the wallet button in the header. StampDEX sees your address and asks your
-wallet to sign when you act. It never sees your keys.
+请使用页眉中的钱包按钮连接。StampDEX 会看到您的地址，并在您操作时请您的钱包签名。它永远看不到您的密钥。
 
-## What each wallet can do here
+## 每个钱包在这里能做什么
 
 <WalletExplorer />
 
 <details>
-<summary>The same list as text</summary>
+<summary>同一列表的文字版</summary>
 
-| Action | Universe Wallet | UniSat | Leather | Xverse | OKX Wallet |
+| 操作 | Universe Wallet | UniSat | Leather | Xverse | OKX Wallet |
 | --- | --- | --- | --- | --- | --- |
-| Detected in the browser | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Connect | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Reconnect after a reload | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Read the current account | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Report an account change | Not tested | Not tested | No | Not tested | Not tested |
-| Report the network | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Sign a message | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Sign a transaction | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Sign a listing transaction | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Send BTC | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Buy SRC-20 | Not tested | Not tested | Not tested | Not tested | Not tested |
-| List SRC-20 | Not tested | Not tested | Not tested | Not tested | No |
-| Cancel a listing | Not tested | Not tested | Not tested | Not tested | No |
-| Transfer SRC-20 | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Buy from a dispenser | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Open a dispenser | Not tested | Not tested | No | No | No |
-| Close a dispenser | Not tested | Not tested | No | No | No |
-| Mint | Not tested | Not tested | Not tested | Not tested | No |
-| Work inside Universe Wallet | Not tested | No | No | No | No |
-| List an asset on Atomic | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Buy on Atomic | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Delist from Atomic | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Create an auction | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Place an auction bid | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Buy an auction now | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Deposit into a pool | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Withdraw from a pool | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Swap through a pool | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Open or cancel a DEX order | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Link a wallet to a profile | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Take part in a FairMinter launch | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Reserve a batch allocation | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Sign a distribution batch | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Borrow BTC against a Stamp | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Repay a Stamp loan | Not tested | Not tested | Not tested | Not tested | Not tested |
-| Claim defaulted loan collateral | Not tested | Not tested | Not tested | Not tested | Not tested |
+| 在浏览器中检测到 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 连接 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 重新加载后重新连接 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 读取当前账户 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 报告账户变更 | 未测试 | 未测试 | 否 | 未测试 | 未测试 |
+| 报告网络 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 签署消息 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 签署交易 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 签署挂单交易 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 发送 BTC | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 购买 SRC-20 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 挂单出售 SRC-20 | 未测试 | 未测试 | 未测试 | 未测试 | 否 |
+| 取消挂单 | 未测试 | 未测试 | 未测试 | 未测试 | 否 |
+| 转账 SRC-20 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 从分发器购买 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 开启分发器 | 未测试 | 未测试 | 否 | 否 | 否 |
+| 关闭分发器 | 未测试 | 未测试 | 否 | 否 | 否 |
+| 铸造 | 未测试 | 未测试 | 未测试 | 未测试 | 否 |
+| 在 Universe Wallet 内使用 | 未测试 | 否 | 否 | 否 | 否 |
+| 在 Atomic 上挂出资产 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 在 Atomic 上购买 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 从 Atomic 下架 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 创建拍卖 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 参与拍卖出价 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 立即买下拍卖品 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 存入资金池 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 从资金池取出 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 通过资金池兑换 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 开启或取消 DEX 订单 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 将钱包关联到个人资料 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 参与 FairMinter 发行 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 预留批量分配份额 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 签署批量分发 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 以 Stamp 为抵押借入 BTC | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 偿还 Stamp 贷款 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
+| 领取违约贷款的抵押品 | 未测试 | 未测试 | 未测试 | 未测试 | 未测试 |
 
 </details>
 
 <details>
-<summary>What each wallet shows and protects</summary>
+<summary>每个钱包会显示和保护什么</summary>
 
-Each dimension keeps its own source date and evidence status in the matrix.
-`adapter` means a source path exists, with source date 2026-09-06 and
-evidence status SOURCE ONLY. `unknown` means no dated proof is retained,
-with evidence status NOT TESTED. Native display observations below use
-SOURCE VERIFIED only for the linked wallet notice. No row is wallet-live proof.
+矩阵中的每个维度都有各自的来源日期和证据状态。`adapter`（适配器）表示存在源代码路径，来源日期为 2026-09-06，证据状态为 SOURCE ONLY（仅有源代码）。`unknown`（未知）表示没有保留带日期的证明，证据状态为 NOT TESTED（未测试）。下方的原生显示观测结果，只有针对所链接的钱包公告才使用 SOURCE VERIFIED（来源已核实）。没有任何一行是真实钱包运行的证明。
 
-| Wallet | Protocol | Native display | Input protection | Provider signing | Display source date | Display evidence |
+| 钱包 | 协议 | 原生显示 | 输入保护 | 提供方签名 | 显示信息的来源日期 | 显示信息的证据 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Universe Wallet | stamps | unknown | unknown | adapter | Not recorded | NOT TESTED |
-| Universe Wallet | src-20 | unknown | unknown | adapter | Not recorded | NOT TESTED |
-| UniSat | stamps | unknown | unknown | adapter | Not recorded | NOT TESTED |
-| UniSat | src-20 | unknown | unknown | adapter | Not recorded | NOT TESTED |
-| Leather | stamps | unsupported | unknown | adapter | 2026-04-17 | SOURCE VERIFIED |
-| Leather | src-20 | unsupported | unknown | adapter | 2026-04-17 | SOURCE VERIFIED |
-| Xverse | stamps | unknown | unknown | adapter | Not recorded | NOT TESTED |
-| Xverse | src-20 | unknown | unknown | adapter | Not recorded | NOT TESTED |
-| OKX Wallet | stamps | unknown | unknown | adapter | Not recorded | NOT TESTED |
-| OKX Wallet | src-20 | unknown | unknown | adapter | Not recorded | NOT TESTED |
+| Universe Wallet | stamps | 未知 | 未知 | 适配器 | 未记录 | 未测试 |
+| Universe Wallet | src-20 | 未知 | 未知 | 适配器 | 未记录 | 未测试 |
+| UniSat | stamps | 未知 | 未知 | 适配器 | 未记录 | 未测试 |
+| UniSat | src-20 | 未知 | 未知 | 适配器 | 未记录 | 未测试 |
+| Leather | stamps | 不支持 | 未知 | 适配器 | 2026-04-17 | 来源已核实 |
+| Leather | src-20 | 不支持 | 未知 | 适配器 | 2026-04-17 | 来源已核实 |
+| Xverse | stamps | 未知 | 未知 | 适配器 | 未记录 | 未测试 |
+| Xverse | src-20 | 未知 | 未知 | 适配器 | 未记录 | 未测试 |
+| OKX Wallet | stamps | 未知 | 未知 | 适配器 | 未记录 | 未测试 |
+| OKX Wallet | src-20 | 未知 | 未知 | 适配器 | 未记录 | 未测试 |
 
-Leather ended Stamps/SRC-20 display and management on April 18, 2026.
-Its notice keeps compatible dApp signing separate.
-[Leather Stamps notice](https://app.leather.io/posts/leather-stamps-src20-wallet).
+Leather 已于 2026 年 4 月 18 日停止显示和管理 Stamps/SRC-20。其公告把兼容 dApp 的签名功能单独说明。[Leather Stamps 公告](https://app.leather.io/posts/leather-stamps-src20-wallet)。
 
-StampDEX must classify selected inputs through its first-party safety service
-before signing. Unknown classification cannot count as ordinary spendable BTC.
-Each wallet variant in the release registry remains a separate release obligation.
+StampDEX 必须在签名前通过其第一方安全服务对所选输入进行分类。分类未知的输入不能算作可正常花费的 BTC。发布注册表中的每个钱包版本仍是一项单独的发布义务。
 
 </details>
 
-## Per-wallet caveats
+## 各钱包的注意事项
 
-**Leather** stopped showing Stamps and SRC-20 on 18 April 2026, but still signs. It mixes Bitcoin and Stacks entries when it reports addresses. StampDEX filters
-out the Stacks entry and uses the payment address, never an ordinals address. Its
-signing returns a signed but unfinalized transaction, which is the shape a listing
-needs. It does not report account changes, so switching accounts inside Leather is not
-something StampDEX can react to.
+**Leather** 已于 2026 年 4 月 18 日停止显示 Stamps 和 SRC-20，但仍可签名。它报告地址时会混合比特币和 Stacks 条目。StampDEX 会过滤掉 Stacks 条目并使用付款地址，绝不使用 ordinals 地址。它的签名会返回已签名但未最终确定的交易，这正是挂单所需的形式。它不会报告账户变更，因此您在 Leather 中切换账户时，StampDEX 无法作出反应。
 
-**Xverse** keeps payment and ordinals addresses separate, and StampDEX pays from the
-payment address only. An Xverse session ends when you switch accounts inside the
-wallet, rather than carrying on with the address you left.
+**Xverse** 将付款地址和 ordinals 地址分开，StampDEX 只从付款地址付款。您在钱包内切换账户时，Xverse 会话会结束，而不会继续使用您离开的那个地址。
 
-**OKX Wallet** exposes generic Bitcoin signing only. Listing, cancelling, minting, and
-all dispenser management are hidden for it because nothing behind them would work.
+**OKX Wallet** 只提供通用的比特币签名。挂单、取消、铸造和所有分发器管理功能都对它隐藏，因为这些功能在它上面都无法工作。
 
-**Universe Wallet** is the first-party target and the only one that embeds the StampDEX
-trading desk. From the wallet you land on the desk with your wallet already connected,
-and token links open the matching StampDEX pages.
+**Universe Wallet** 是第一方目标钱包，也是唯一内嵌 StampDEX 交易台的钱包。从钱包进入交易台时，您的钱包已经连接好，代币链接会打开对应的 StampDEX 页面。
 
-## What connecting shares
+## 连接会分享什么
 
-Your address, and nothing else. StampDEX reads your SRC-20 balances, stamps, open
-orders, and activity for that address from its own API, the same data anyone could read
-for any address. See [Your portfolio](/docs-stampdex/zh-cn/guides/portfolio/).
+只有您的地址，没有别的。StampDEX 从自己的 API 读取该地址的 SRC-20 余额、Stamps、开放订单和活动，这些数据任何人都可以对任何地址查询。请参阅[您的资产组合](/docs-stampdex/zh-cn/guides/portfolio/)。
 
-## Never do this
+## 切勿这样做
 
-No wallet on this page needs your recovery phrase or a private key to work with
-StampDEX, and StampDEX never asks for either. If any page, in any tab, asks you to type
-a recovery phrase or import a seed in order to trade, close it.
+本页上的任何钱包都不需要您的恢复短语或私钥就能与 StampDEX 配合使用，StampDEX 也绝不会索要这两者。如果任何标签页中的任何页面要求您输入恢复短语或导入种子才能交易，请关闭它。
 
-## Disconnecting
+## 断开连接
 
-Disconnect from the wallet menu. StampDEX never has your keys, so disconnecting just
-stops the site reading your address. The only funds StampDEX ever operates are the
-per-listing escrow addresses during an active SRC-20 trade. See
-[Where your funds are](/docs-stampdex/zh-cn/concepts/custody/).
+请从钱包菜单断开连接。StampDEX 从不持有您的密钥，因此断开连接只是让网站停止读取您的地址。StampDEX 唯一会操作的资金，是 SRC-20 交易进行期间每个挂单专用托管地址中的资金。请参阅[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)。
 
-## Related
+## 相关内容
 
-- [Review a 部分签名的比特币交易 (PSBT) before signing](/docs-stampdex/zh-cn/guides/psbt-review/)
-- [Safety and trust](/docs-stampdex/zh-cn/safety/)
+- [签名前检查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)
+- [安全与信任](/docs-stampdex/zh-cn/safety/)

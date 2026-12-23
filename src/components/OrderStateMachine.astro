@@ -10,13 +10,13 @@ import Flow from './Flow.astro';
     { label: 'Draft', sub: 'Not signed yet', side: 'none', next: 'Seller signs',
       end: { why: 'Never signed', label: 'Expired', sub: 'Nothing moved', side: 'none' } },
     { label: 'Open', sub: 'On the book', side: 'none', next: 'Buyer locks it',
-      end: { why: 'Seller cancels', label: 'Cancelled', sub: 'Tokens returned', side: 'none' } },
+      end: { why: 'Seller cancels', label: 'Cancelled', sub: 'Off the book', side: 'none' } },
     { label: 'Pending', sub: 'The buyer still holds the BTC', side: 'bid', next: 'Buyer pays',
       end: { why: 'Buyer stops', label: 'Open again', sub: 'Back on the book', side: 'none' } },
     { label: 'Awaiting transfer', sub: 'BTC in escrow', side: 'venue', next: 'Payment confirms' },
-    { label: 'Settling', sub: 'BTC in escrow', side: 'venue', next: 'Transfer broadcast',
+    { label: 'Settling', sub: 'BTC and tokens in escrow', side: 'venue', next: 'Delivery sent',
       end: { why: 'Balance not verified', label: 'Failed', sub: 'BTC held in escrow', side: 'venue' } },
-    { label: 'Awaiting confirmation', sub: 'BTC in escrow', side: 'venue', next: 'Transfer confirms' },
+    { label: 'Awaiting confirmation', sub: 'Both sides in one delivery', side: 'chain', next: 'Two confirmations' },
     { label: 'Filled', sub: 'Both sides paid', side: 'chain' },
   ]}
 >

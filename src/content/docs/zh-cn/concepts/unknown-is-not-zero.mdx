@@ -1,6 +1,6 @@
 ---
-title: 未知不等于零 (Unknown Is Not Zero)
-description: 核心数据原则：索引未记录或网络未同步的数据标记为未知，严禁显示为 0。
+title: 未知不等于零
+description: 数据源没有回答与数据源回答为零有什么区别，StampDEX 为什么把两者分开，以及如何在 API 中读出这种区别。
 source:
   path: src20 hub map known flags, market aggregation source map
   verified: "2026-09-01"
@@ -15,32 +15,24 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/unknown-is-not-zero/)
-:::
-
-
-
 import UnknownZero from '../../../../components/UnknownZero.astro';
 
-A missing number and a number that is zero mean opposite things. A token with no
-listings has **no floor**. A token that traded nothing yesterday has a volume of
-**zero**. Showing both as `0` turns a gap in the data into a claim about the market.
+缺失的数字和为零的数字，含义截然相反。没有挂单的代币**没有地板价**。昨天没有任何成交的代币，成交量是**零**。如果两者都显示为 `0`，数据的空缺就变成了对市场的断言。
 
-StampDEX keeps them apart everywhere.
+StampDEX 在所有地方都把两者分开。
 
-## How to read it on screen
+## 如何在屏幕上辨别
 
 <UnknownZero />
 
-| You see | It means |
+| 您看到 | 它表示 |
 | --- | --- |
-| `–` | No source answered. A screen reader announces it as Unknown |
-| `0` | A source answered, and the answer was zero |
+| `–` | 没有数据源回答。屏幕阅读器会把它读作 Unknown（未知） |
+| `0` | 有数据源回答，答案就是零 |
 
-## How to read it in the API
+## 如何在 API 中辨别
 
-Every market row carries a `sources` object with one entry per figure:
+市场数据的每一行都带有一个 `sources` 对象，每个数字对应一个条目：
 
 ```json
 {
@@ -58,48 +50,33 @@ Every market row carries a `sources` object with one entry per figure:
 }
 ```
 
-A field whose source reads `none` is unknown. A numeric field with no reading is null
-or absent, never `0`.
+来源为 `none` 的字段就是未知。没有读数的数值字段为 null 或不存在，绝不是 `0`。
 
-**The source map wins over the number.** A nested block can carry a literal zero while
-the source map says `none`. When that happens the field is unknown, and rendering the
-zero would be wrong.
+**来源映射优先于数字。** 嵌套的数据块可能带有一个字面上的零，而来源映射写的是 `none`。遇到这种情况，该字段就是未知，把零显示出来是错误的。
 
-## Why the rule is written down
+## 为什么要把这条规则写下来
 
-This is not a style preference. It came from a measured failure. On one reading of the
-first hundred tokens on the board, the volume source read `none` for ninety-seven rows
-and the volume field was null for the same ninety-seven, while a nested market block
-held a literal `0` for every one of them. A fallback chain that treated the missing
-value as zero was printing a confident zero for ninety-seven tokens that had simply not
-been measured.
+这不是风格偏好，而是源于一次实测到的故障。在对市场列表前一百个代币的一次读取中，有九十七行的成交量来源为 `none`，这九十七行的成交量字段也都是 null，而嵌套的市场数据块却为其中每一行都写了字面上的 `0`。一条把缺失值当作零的回退链，为九十七个根本没有测量过的代币显示了一个言之凿凿的零。
 
-The fix was to derive an explicit known flag for each figure from the source map, and
-to render on that rather than on the number. The behaviour is covered by tests, so it
-cannot quietly regress.
+修复方法是：根据来源映射，为每个数字得出一个明确的“是否已知”标志，并按这个标志而不是按数字来显示。这一行为有测试覆盖，因此不会悄悄退化。
 
-## Where the rule applies
+## 这条规则适用于哪里
 
-- **Fully:** the market board, token pages, search results, collection figures, and
-  the API responses behind all of them.
-- **Partially:** parts of the portfolio are still being brought up to it. When a price
-  is missing there, treat the holding's value as unknown rather than as zero.
+- **完全适用：** 市场列表、代币页面、搜索结果、合集数字，以及支撑它们的所有 API 响应。
+- **部分适用：** 投资组合的某些部分仍在改进，以符合这条规则。如果那里缺少价格，请把该持仓的价值视为未知，而不是零。
 
-Sorting and filtering follow the same rule. An unknown price does not sort as though it
-were zero, and a price range filter does not return it as a match.
+排序和筛选遵循同样的规则。未知的价格不会被当作零来排序，价格区间筛选也不会把它作为匹配项返回。
 
-## The neighbouring distinction
+## 相近的另一个区别
 
-The same discipline applies to two words that are easy to confuse:
+同样的原则也适用于两个容易混淆的词：
 
-- **Unknown**: nobody has an answer.
-- **Unavailable**: we could not ask.
+- **未知**（Unknown）：没有人有答案。
+- **不可用**（Unavailable）：我们没能问到。
 
-They appear together in deployment resolution, where "no deployment exists" and "the
-index did not answer" are different screens. See
-[Deployment identity](/docs-stampdex/zh-cn/concepts/deployment-identity/).
+两者同时出现在部署解析中，“不存在部署”和“索引没有回答”是不同的界面。见[部署身份](/docs-stampdex/zh-cn/concepts/deployment-identity/)。
 
-## Related
+## 相关内容
 
-- [Market data](/docs-stampdex/zh-cn/concepts/market-data/)
-- [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/)
+- [市场数据](/docs-stampdex/zh-cn/concepts/market-data/)
+- [数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)

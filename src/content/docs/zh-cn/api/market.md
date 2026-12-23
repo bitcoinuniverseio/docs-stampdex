@@ -1,6 +1,6 @@
 ---
 title: 市场数据 API
-description: 获取 SRC-20 与比特币 Stamps 的市场概览、价格趋势与全量深度数据。
+description: "StampDEX API 的 SRC-20 市场数据：代币列表、价格历史、成交、费率、部署解析路由，以及每一行附带的来源映射。"
 source:
   path: market controller and market aggregation util
   verified: "2026-09-01"
@@ -15,105 +15,86 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/api/market/)
-:::
+基础路径：`/api/v1/market`。
 
+## 路由
 
-
-Base path: `/api/v1/market`.
-
-## Routes
-
-| Method | Path | Returns |
+| 方法 | 路径 | 返回内容 |
 | --- | --- | --- |
-| GET | `/overview` | Market-wide summary |
-| GET | `/tokens` | The token index: the stamp index merged with the StampDEX order book |
-| GET | `/tokens/priced` | A faster feed of tokens with live exchange prices |
-| GET | `/tokens/:tick` | One token in detail |
-| GET | `/tokens/:tick/context` | Token context including the order book |
-| GET | `/tokens/:tick/prices` | Recorded price history |
-| GET | `/tokens/:tick/trades` | Recent trades |
-| GET | `/tokens/:tick/activity` | Per-token activity |
-| POST | `/tokens/prices` | Prices for a list of tickers in one call |
-| GET | `/deployments/:tick` | Every deployment claiming a ticker |
-| GET | `/deployments/tx/:deployTx` | The deployment behind a transaction |
-| GET | `/fees` | Recommended Bitcoin fee rates |
+| GET | `/overview` | 整个市场的概要 |
+| GET | `/tokens` | 代币索引：Stamp 索引与 StampDEX 订单簿的合并结果 |
+| GET | `/tokens/priced` | 更快的数据流，只含有实时交易价格的代币 |
+| GET | `/tokens/:tick` | 单个代币的详情 |
+| GET | `/tokens/:tick/context` | 代币的上下文信息，包括订单簿 |
+| GET | `/tokens/:tick/prices` | 已记录的价格历史 |
+| GET | `/tokens/:tick/trades` | 近期成交 |
+| GET | `/tokens/:tick/activity` | 单个代币的活动 |
+| POST | `/tokens/prices` | 一次请求获取一组代码的价格 |
+| GET | `/deployments/:tick` | 使用某个代码的所有部署 |
+| GET | `/deployments/tx/:deployTx` | 某笔交易对应的部署 |
+| GET | `/fees` | 推荐的比特币费率 |
 
-## Parameters
+## 参数
 
-| Parameter | Where | Range |
+| 参数 | 适用路由 | 范围 |
 | --- | --- | --- |
-| `page` | `/tokens`, `/tokens/priced`, `/tokens/:tick/activity` | 1 upwards |
-| `limit` | `/tokens` | Up to 500. 0 means every row |
-| `limit` | `/tokens/priced` | Up to 500 |
-| `limit` | `/tokens/:tick/prices` | Up to 500, default 200 |
-| `limit` | `/tokens/:tick/trades` | Default 50 |
+| `page` | `/tokens`、`/tokens/priced`、`/tokens/:tick/activity` | 从 1 开始 |
+| `limit` | `/tokens` | 最大 500。0 表示返回所有行 |
+| `limit` | `/tokens/priced` | 最大 500 |
+| `limit` | `/tokens/:tick/prices` | 最大 500，默认 200 |
+| `limit` | `/tokens/:tick/trades` | 默认 50 |
 
-Tickers are uppercase. The API upcases what you send. An unknown ticker returns an
-empty result, not an error.
+代码均为大写。API 会把您发送的内容转成大写。查询未知代码会返回空结果，而不是错误。
 
-## Example
+## 示例
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/market/tokens/KEVIN"
 ```
 
-## Reading the numbers
+## 如何解读这些数字
 
-- Every row carries a `sources` object naming the origin of each figure:
-  `stampchain`, `stampdex`, or `none`. See
-  [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/).
-- Every row carries `deploy_tx`, `deploy_block`, `deploy_time`, and `creator`.
-  `sources.identity` reads `stampchain` when a source reported one and `none` when none
-  did. `deploy_tx` is null in that case, and the ticker is never used in its place.
-- `mint_progress` is minted supply against max supply, as a percentage.
-- `total_minted` and `max_supply` are strings, so a very large supply does not lose
-  precision.
-- A null or absent value means the source had no answer. It is never replaced with 0.
-- A market cap above 21,000,000 BTC is reported as unknown rather than repeated.
-- Listing prices come from real signed listings. A stored listing whose unit price
-  contradicts its total is left off the book rather than shown at a wrong price.
+- 每一行都带有 `sources` 对象，写明每个数字的来源：`stampchain`、`stampdex` 或 `none`。请参阅[数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)。
+- 每一行都带有 `deploy_tx`、`deploy_block`、`deploy_time` 和 `creator`。有来源报告了部署时，`sources.identity` 为 `stampchain`；没有来源报告时为 `none`。在后一种情况下，`deploy_tx` 为 null，并且绝不会用代码来顶替它。
+- `mint_progress` 是已铸造供应量占最大供应量的百分比。
+- `total_minted` 和 `max_supply` 是字符串，因此极大的供应量也不会丢失精度。
+- 值为 null 或缺失，表示来源没有给出答案。它绝不会被替换为 0。
+- 高于 21,000,000 BTC 的市值会报告为未知，而不是照搬。
+- 挂单价格来自真实的已签名挂单。如果已存储挂单的单价与总价矛盾，它会被排除在订单簿之外，而不是以错误价格显示。
 
-## Deployment resolution
+## 部署解析
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/market/deployments/KEVIN"
 ```
 
-The response carries `resolution` with one of `single`, `ambiguous`, `unknown`, or
-`unavailable`, plus `source`, `source_available`, `observed_at`, and a `deployments`
-array. Each entry names `tick`, `deploy_tx`, `deploy_block`, `deploy_time`, `creator`,
-`max_supply`, and `mint_limit`.
+响应中的 `resolution` 为 `single`、`ambiguous`、`unknown` 或 `unavailable` 之一，此外还有 `source`、`source_available`、`observed_at` 和 `deployments` 数组。数组的每一项都包含 `tick`、`deploy_tx`、`deploy_block`、`deploy_time`、`creator`、`max_supply` 和 `mint_limit`。
 
-Going the other way:
+反向查询：
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/market/deployments/tx/23765f9bc6b87e078b1f93ed213f90b9004998336575f726e46f34ddbea5e5f3"
 ```
 
-That returns `found` and the deployment. A value that is not 64 hex characters returns
-HTTP 400 rather than being searched for.
+它返回 `found` 和对应的部署。如果传入的值不是 64 个十六进制字符，会直接返回 HTTP 400，而不会去搜索。
 
-## Fee rates
+## 费率
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/market/fees"
 ```
 
-Five tiers: fastest, half hour, hour, economy, and minimum. If any tier is missing or is
-not a number, the whole response is rejected with HTTP 502. Partial fee data is never
-served. See [Fees](/docs-stampdex/zh-cn/reference/fees/).
+共五档：最快、半小时、一小时、经济和最低。如果任何一档缺失或不是数字，整个响应都会被拒绝并返回 HTTP 502。绝不会提供不完整的费率数据。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
-## Common failures
+## 常见失败
 
-| Status | Meaning |
+| 状态码 | 含义 |
 | --- | --- |
-| 400 | A malformed parameter, such as a transaction id that is not 64 hex characters |
-| 429 | Over the rate limit. See [Rate limits](/docs-stampdex/zh-cn/api/rate-limits/) |
-| 502 | The upstream node returned fee estimates that did not validate |
+| 400 | 参数格式错误，例如交易 id 不是 64 个十六进制字符 |
+| 429 | 超出频率限制。请参阅[频率限制](/docs-stampdex/zh-cn/api/rate-limits/) |
+| 502 | 上游节点返回的费用估算未通过校验 |
 
-## Related
+## 相关内容
 
-- [Market data](/docs-stampdex/zh-cn/concepts/market-data/)
-- [Deployment identity](/docs-stampdex/zh-cn/concepts/deployment-identity/)
+- [市场数据](/docs-stampdex/zh-cn/concepts/market-data/)
+- [部署身份](/docs-stampdex/zh-cn/concepts/deployment-identity/)

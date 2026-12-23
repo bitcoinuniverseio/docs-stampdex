@@ -36,32 +36,32 @@ const src20: Dataset = {
   stages: [
     {
       state: 'Open',
-      asset: { where: 'Listing escrow', side: 'venue', note: 'signed into escrow' },
+      asset: { where: "Seller's wallet", side: 'ask', note: 'transfer signed in advance' },
       btc: { where: "Buyer's wallet", side: 'bid', note: 'nothing committed' },
       waiting: 'a buyer',
     },
     {
       state: 'Pending',
-      asset: { where: 'Listing escrow', side: 'venue', note: 'locked to a buyer' },
+      asset: { where: "Seller's wallet", side: 'ask', note: 'reserved for a buyer' },
       btc: { where: "Buyer's wallet", side: 'bid', note: 'not yet signed' },
       waiting: 'the buyer to pay',
     },
     {
       state: 'Awaiting transfer',
-      asset: { where: 'Listing escrow', side: 'venue', note: 'still held' },
+      asset: { where: 'On the way to escrow', side: 'chain', note: 'needs two confirmations' },
       btc: { where: 'Listing escrow', side: 'venue', note: 'payment broadcast' },
       waiting: 'Bitcoin',
     },
     {
       state: 'Settling',
-      asset: { where: 'Listing escrow', side: 'venue', note: 'balance verified' },
+      asset: { where: 'Listing escrow', side: 'venue', note: 'being checked' },
       btc: { where: 'Listing escrow', side: 'venue', note: 'not yet released' },
       waiting: 'StampDEX',
     },
     {
       state: 'Awaiting confirmation',
-      asset: { where: 'In the transfer', side: 'chain', note: 'broadcast to chain' },
-      btc: { where: 'Listing escrow', side: 'venue', note: 'held until it confirms' },
+      asset: { where: 'In the delivery', side: 'chain', note: 'going to the buyer' },
+      btc: { where: 'In the delivery', side: 'chain', note: 'going to the seller' },
       waiting: 'Bitcoin',
     },
     {
@@ -73,13 +73,13 @@ const src20: Dataset = {
   ],
   failure: {
     state: 'Failed',
-    asset: { where: 'Listing escrow', side: 'venue', note: 'never transferred' },
+    asset: { where: 'Not delivered', side: 'none', note: 'with the seller, or in escrow' },
     btc: { where: 'Listing escrow', side: 'venue', note: 'held, not lost' },
     waiting: 'an operator',
   },
   title: 'Custody at every stage of an SRC-20 trade on StampDEX',
   caption:
-    'Between <strong>Awaiting transfer</strong> and <strong>Filled</strong>, your BTC has left you and has not reached the seller. It sits in the escrow address made for that one listing, which you can look up on Bitcoin.',
+    'You pay first. The seller is paid by the same transaction that brings you the tokens. Until then, your BTC sits in escrow made for that one listing, which you can look up on Bitcoin.',
 };
 
 const stamps: Dataset = {

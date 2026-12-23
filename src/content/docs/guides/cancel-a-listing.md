@@ -16,7 +16,7 @@ lastReviewedBy: docs-stampdex maintainers
 ---
 
 **For:** a seller with a live listing.
-**Goal:** the listing off the book, tokens back under your sole control.
+**Goal:** the listing off the book.
 
 **Safety:** cancelling requires your signature. Nobody else can cancel your listing,
 and StampDEX cannot cancel it for you without one.
@@ -38,8 +38,8 @@ and StampDEX cannot cancel it for you without one.
 
 ## Expected result
 
-The listing is gone from the book and from your open orders. Your tokens are yours
-alone again.
+The listing is gone from the book and from your open orders. The tokens never left your
+wallet, so nothing has to come back and there is no network fee.
 
 ## How to verify
 

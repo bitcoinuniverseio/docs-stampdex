@@ -8,10 +8,10 @@ import { isZh, docsBase } from '../locale';
 const zh = isZh(Astro.url);
 const href = `${docsBase(zh)}/concepts/custody/`;
 const stages = [
-  { icon: 'lock', side: 'venue', en: ['Tokens locked', 'The seller’s tokens wait in escrow.'], zh: ['代币锁定', '卖方的代币在托管中等待。'] },
-  { icon: 'sign', side: 'venue', en: ['You pay', 'StampDEX holds your BTC for this one trade.'], zh: ['您付款', 'StampDEX 仅为这一笔交易保管您的 BTC。'] },
-  { icon: 'blocks', side: 'chain', en: ['Bitcoin confirms', 'Two confirmations. Your BTC stays in escrow until then.'], zh: ['比特币确认', '两次确认。在此之前，您的 BTC 留在托管中。'] },
-  { icon: 'paid', side: 'seller', en: ['Seller is paid', 'Escrow releases the BTC, minus the service fee.'], zh: ['卖方收款', '托管释放 BTC，扣除服务费。'] },
+  { icon: 'sell', side: 'seller', en: ['Seller signs', 'The tokens stay in the seller’s wallet.'], zh: ['卖方签名', '代币留在卖方钱包中。'] },
+  { icon: 'sign', side: 'venue', en: ['You pay', 'StampDEX holds your BTC in escrow for this one trade.'], zh: ['您付款', 'StampDEX 仅为这一笔交易保管您的 BTC。'] },
+  { icon: 'blocks', side: 'chain', en: ['Tokens arrive', 'They reach escrow and get two confirmations.'], zh: ['代币到达', '代币进入托管，并获得两次确认。'] },
+  { icon: 'paid', side: 'buyer', en: ['Both delivered', 'One transaction: tokens to you, BTC to the seller.'], zh: ['双方交付', '同一笔交易：代币给您，BTC 给卖方。'] },
 ];
 ---
 
@@ -23,7 +23,7 @@ const stages = [
         <li data-side={side}>
           <span class="sd-step-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              {icon === 'lock' && <path d="M12 22h24v18H12zM17 22v-6a7 7 0 0 1 14 0v6M24 29v4" />}
+              {icon === 'sell' && <path d="M8 40h32M12 32l4-1 20-20a3 3 0 0 0-4-4L12 27z" />}
               {icon === 'sign' && <path d="M7 14h30a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4zm0 0 24-6v6M41 23H31a4 4 0 0 0 0 8h10" />}
               {icon === 'blocks' && <path d="M5 17h12v14H5zM31 17h12v14H31zM17 24h14M34.5 24l2 2 3.5-4M8.5 24l2 2 3.5-4" />}
               {icon === 'paid' && <path d="M24 6a18 18 0 1 0 0 36 18 18 0 0 0 0-36zM16 24.500l5.500 5.500L32 19" />}
@@ -63,6 +63,10 @@ const stages = [
   .sd-steps li[data-side='seller'] {
     --side: var(--sd-ask);
     --side-wash: var(--sd-ask-wash);
+  }
+  .sd-steps li[data-side='buyer'] {
+    --side: var(--sd-bid);
+    --side-wash: var(--sd-bid-wash);
   }
   .sd-step-icon {
     position: relative;

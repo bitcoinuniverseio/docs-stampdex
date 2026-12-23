@@ -53,7 +53,7 @@ shows exactly where the floor stops mattering.
 Not in place. The registry records `update-listing` as unsupported for both protocols,
 because no atomic listing update is implemented: listings must be cancelled and
 relisted. StampDEX offers a guided reprice that chains the two steps, and it still
-produces a new order, a new signature, and a second network fee. See
+produces a new order and needs a new signature. See
 [Change a listing price](/docs-stampdex/guides/change-a-listing-price/).
 
 ## Can I make an offer on something?

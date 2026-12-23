@@ -1,6 +1,6 @@
 ---
 title: 代币专属详情页指南
-description: 阅读代币基本面数据、铸造进度、持仓巨鲸分布与实时买卖盘口。
+description: "StampDEX 代币页面的地址如何构成、页面显示什么，以及在向您显示可交易市场之前，部署检查可能处于的七种状态。"
 source:
   path: frontend route manifest, deployment resolution
   verified: "2026-12-22"
@@ -15,88 +15,72 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/token-pages/)
-:::
-
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-**For:** anyone considering a trade.
-**Goal:** open the right token, read its identity, and read its book.
+**适合：** 任何考虑交易的人。
+**目标：** 打开正确的代币，看懂它的身份和订单簿。
 
-**Safety:** reading only.
+**安全：** 仅供阅读。
 
-## The address that means one token
+## 只指向一个代币的地址
 
 ```
 https://stampdex.fun/trade/src20/KEVIN/23765f9bc6b87e078b1f93ed213f90b9004998336575f726e46f34ddbea5e5f3
 ```
 
-Ticker plus deployment transaction. That is the link Copy link gives you, the link the
-tab title and the shared card describe, and the link a market row opens. Send it to
-somebody and they open the token you were looking at.
+代码加上部署交易。**Copy link**（复制链接）给您的就是这个链接，标签页标题和分享卡片描述的是它，点击市场中的一行打开的也是它。把它发给别人，对方打开的就是您正在看的那个代币。
 <ProductShot
   id="token-desktop-dark"
-  alt="深色主题下的 DOGE 代币页：顶部是代币图像、参考价格、持有人数、挂单数和供应量，左侧是价格历史和市场活动，右侧是买入和卖出面板。"
-  caption="代币页。价格和关键信息在顶部，图表和活动在左侧，交易在右侧。"
+  alt="深色主题下的 DOGE 代币页面：顶部是代币图像、参考价格、持有者、挂单和供应量，还有价格历史图表和市场活动，右侧是 Buy 或 Sell 面板。"
+  caption="代币页面。价格和关键信息在顶部，图表和活动在左侧，交易在右侧。"
 />
 
-The shorter `/trade/src20/KEVIN` still works, and so does
-`/trade/src20/by-tx/<deploy transaction>` when you have a transaction and no ticker.
-Both resolve before a market is shown.
+较短的 `/trade/src20/KEVIN` 仍然有效；如果您只有交易而没有代码，也可以使用 `/trade/src20/by-tx/<deploy transaction>`。两者都会先完成解析，再显示市场。
 
-## The seven resolution states
+## 七种解析状态
 
-Only one of them opens a market.
+只有 `resolved` 和 `replace` 会打开市场。
 
-| State | What happened | What you see |
+| 状态 | 发生了什么 | 您会看到什么 |
 | --- | --- | --- |
-| `loading` | The answer has not arrived | A status card |
-| `resolved` | The URL named a transaction the index confirms | The trading terminal |
-| `replace` | The ticker has exactly one deployment | The address changes to the long form and the market opens |
-| `choose` | More than one deployment claims the ticker | Each deployment with its transaction, block, and creator. No market |
-| `unknown` | The index answered and holds no deployment for this ticker | Nothing to price, nothing to trade |
-| `unavailable` | The index did not answer | The page with recorded prices and activity, and a retry. Nothing can be signed until the token is confirmed |
-| `mismatch` | The transaction belongs to a different ticker | A link to that ticker. No market |
+| `loading` | 答案尚未返回 | 状态卡片 |
+| `resolved` | URL 指定的交易已由索引确认 | 交易终端 |
+| `replace` | 该代码恰好只有一个部署 | 地址变为完整形式，并打开市场 |
+| `choose` | 有多个部署使用该代码 | 列出每个部署及其交易、区块和创建者。不显示市场 |
+| `unknown` | 索引已响应，但没有该代码的部署 | 没有可定价的内容，也没有可交易的内容 |
+| `unavailable` | 索引没有响应 | 显示已记录价格和活动的页面，以及重试选项。在代币得到确认之前，无法签署任何内容 |
+| `mismatch` | 该交易属于另一个代码 | 指向那个代码的链接。不显示市场 |
 
-`unknown` and `unavailable` are never shown as each other. One means nobody deployed
-the ticker. The other means StampDEX could not ask.
+`unknown` 和 `unavailable` 绝不会互相混用。前者表示没有人部署过该代码。后者表示 StampDEX 无法查询。
 
-You cannot buy, sell, or sign anything from a ticker that has not resolved to exactly
-one deployment.
+如果代码没有解析为唯一一个部署，您就无法购买、出售或签署任何内容。
 
-## What the page shows
+## 页面显示什么
 
-- **The token.** Artwork, ticker, price, holders, listings, and supply across the top.
-- **Buy and Sell.** Real signed listings, sorted by unit price ascending. Every
-  listing's unit price times its amount equals its total; the API refuses to serve one
-  where that does not hold. A listing marked **Not ready** cannot be filled yet.
-- **Price history.** Recorded prices only. StampDEX does not interpolate a curve for a
-  token with sparse trades, so a thin market draws a thin chart.
-- **Market activity.** Listings, sales, and cancellations, newest first.
-- **Token details.** Open it for the deployment transaction, block, date, and creator,
-  and the source of each figure. While the index is away, one line says the details are
-  offline and offers Try again.
+- **代币**：顶部显示图像、代码、价格、持有者、挂单和供应量。
+- **Buy**（买入）和 **Sell**（卖出）：真实的已签名挂单，按单价从低到高排序。每个挂单的单价乘以数量都等于总价；如果不相等，API 会拒绝提供该挂单。标记为 **Not ready**（未就绪）的挂单暂时无法成交。
+- **Price history**（价格历史）：只显示已记录的价格。对于成交稀少的代币，StampDEX 不会用插值补出曲线，因此清淡的市场只会画出稀疏的图表。
+- **Market activity**（市场活动）：挂单、成交和取消，从新到旧排列。
+- **Token details**（代币详情）：打开后可查看部署交易、区块、日期和创建者，以及每个数字的来源。索引离线时，会有一行文字说明详情处于离线状态，并提供 **Try again**（重试）。
 
-## How to verify
+## 如何验证
 
 ```bash
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/market/deployments/KEVIN"
 ```
 
-The response carries a `resolution` field with the values `single`, `ambiguous`,
-`unknown`, or `unavailable`, matching the states above.
+响应带有 `resolution` 字段，值为 `single`、`ambiguous`、`unknown` 或 `unavailable`，与上述状态对应。
 
-## Common failure states
+## 常见异常状态
 
-| You see | Cause | Recovery |
+| 您看到的情况 | 原因 | 如何恢复 |
 | --- | --- | --- |
-| A chooser instead of a market | Two deployments share the ticker | Pick the deployment you researched |
-| "The index did not answer" | The index is unreachable | Retry. The token is fine, the read is not |
-| A link to a different ticker | The transaction in your URL deploys something else | Follow the link, or check where your URL came from |
+| 显示选择列表而不是市场 | 两个部署使用同一个代码 | 选择您研究过的那个部署 |
+| "The index did not answer"（索引没有响应） | 无法访问索引 | 重试。代币没有问题，只是读取失败 |
+| 指向另一个代码的链接 | 您 URL 中的交易部署的是别的代币 | 点击该链接，或检查您的 URL 来自哪里 |
 
-## Related
+## 相关内容
 
-- [Asset identity](/docs-stampdex/zh-cn/concepts/asset-identity/)
-- [Deployment identity](/docs-stampdex/zh-cn/concepts/deployment-identity/)
-- [Buy SRC-20](/docs-stampdex/zh-cn/guides/buy-src20/)
+- [资产身份](/docs-stampdex/zh-cn/concepts/asset-identity/)
+- [部署身份](/docs-stampdex/zh-cn/concepts/deployment-identity/)
+- [购买 SRC-20](/docs-stampdex/zh-cn/guides/buy-src20/)

@@ -1,6 +1,6 @@
 ---
-title: 新手快速入门指南
-description: 五分钟带您了解 StampDEX：无需钱包浏览市场，安全连接钱包并发起交易。
+title: 从这里开始
+description: 从第一次访问到熟悉 StampDEX 只需五分钟，在您想交易之前都不需要钱包，另有交易前必须知道的三件事。
 sidebar:
   order: 1
 source:
@@ -17,67 +17,51 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/start-here/)
-:::
-
-
-
 import MobileDeviceShot from '../../../components/screens/MobileDeviceShot.astro';
 
-Everything except your own holdings is public. You need a wallet only to buy, sell, or
-see what an address you control holds.
+除了您自己的持仓之外，一切都是公开的。只有在买入、卖出，或查看您所控制的地址持有什么时，才需要钱包。
 
-## 1. Open the market
+## 1. 打开市场
 
-Go to [stampdex.fun](https://stampdex.fun). The landing view is the SRC-20 market
-board: every token with its artwork, price, supply, and holders. `/src20` and `/markets` open the same board.
+前往 [stampdex.fun](https://stampdex.fun)。首页就是 SRC-20 市场面板：列出每个代币及其图案、价格、供应量和持有者。`/src20` 和 `/markets` 打开的是同一个面板。
 
-Click a token to open its page. See [The market board](/docs-stampdex/zh-cn/guides/browse-the-market/).
+点击某个代币即可打开它的页面。请参阅[市场面板](/docs-stampdex/zh-cn/guides/browse-the-market/)。
 
-## 2. Explore stamps
+## 2. 探索 Stamps
 
-[stampdex.fun/stamps](https://stampdex.fun/stamps) is the stamps side: the artwork
-itself, collections, live listings, offers, and search. Every stamp page shows the artwork with
-its on-chain identity, including its number, creator, supply, and file hash.
+[stampdex.fun/stamps](https://stampdex.fun/stamps) 是 Stamps 专区：包括作品本身、合集、在售挂单、出价和搜索。每个 Stamp 页面都会展示作品及其链上身份，包括编号、创作者、供应量和文件哈希。
 
-## 3. Check the market pulse
+## 3. 查看市场动向
 
-`/desk` is the trading desk: the current block and fees, popular tokens, and stamp
-collections in one place, with tabs for ticker lookup and boards. `/activity` shows recent marketplace events.
+`/desk` 是交易台：在一处展示当前区块和手续费、热门代币和 Stamp 合集，并有用于查询代码和查看面板的标签页。`/activity` 展示最近的市场事件。
 
-## 4. Connect a wallet when you want to act
+## 4. 想要操作时再连接钱包
 
-Buying, selling, and seeing your own holdings need a connected wallet. Universe Wallet,
-UniSat, Leather, Xverse, and OKX Wallet are supported, and each can do a different set
-of things here. See [Wallets](/docs-stampdex/zh-cn/reference/wallets/).
+买入、卖出和查看自己的持仓都需要连接钱包。支持 Universe Wallet、UniSat、Leather、Xverse 和 OKX Wallet，每个钱包在这里能做的事情各不相同。请参阅[钱包](/docs-stampdex/zh-cn/reference/wallets/)。
 <MobileDeviceShot
   id="market-mobile-dark"
-  alt="手机上的 StampDEX 首页，深色主题：标题、连接钱包按钮、实时数据、市场标签页和底部导航栏。"
+  alt="手机上的 StampDEX 首页，深色主题：标题、Connect wallet（连接钱包）按钮、实时数据、市场标签页和底部导航栏。"
   caption="手机上的首页。浏览无需钱包，也无需账户。"
 />
 
 
-Connecting shares your address. Nothing else.
+连接钱包只会分享您的地址，除此之外什么都不会分享。
 
-## 5. Know these three things before you trade
+## 5. 交易前要知道的三件事
 
-1. **A ticker is not an identity.** Check the deployment transaction.
-   See [Asset identity](/docs-stampdex/zh-cn/concepts/asset-identity/).
-2. **The fee is 1.5% per side, with a 500 sat floor per side.** Both sides pay, so a
-   trade carries 3% in total. See [Fees](/docs-stampdex/zh-cn/reference/fees/).
-3. **An SRC-20 trade puts your BTC in a StampDEX-controlled escrow while it settles.**
-   See [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/).
+1. **代码不是身份**。请核对部署交易。请参阅[资产身份](/docs-stampdex/zh-cn/concepts/asset-identity/)。
+2. **费用为每一方 1.5%，每一方最低 500 sat**。双方都要支付，因此一笔交易合计承担 3%。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
+3. **SRC-20 交易在结算期间，会把您的 BTC 放入由 StampDEX 控制的托管中**。请参阅[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)。
 
-## By goal
+## 按目标查找
 
-| You want to | Read |
+| 您想要 | 请阅读 |
 | --- | --- |
-| Know what actually works here | [What you can and cannot do](/docs-stampdex/zh-cn/capabilities/) |
-| Buy an SRC-20 token | [Buy SRC-20](/docs-stampdex/zh-cn/guides/buy-src20/) |
-| Sell an SRC-20 token | [Sell SRC-20](/docs-stampdex/zh-cn/guides/sell-src20/) |
-| Move a listing to a new price | [Change a listing price](/docs-stampdex/zh-cn/guides/change-a-listing-price/) |
-| Collect stamps | [Collect Bitcoin Stamps](/docs-stampdex/zh-cn/guides/collect-stamps/) |
-| Track your holdings | [Your portfolio](/docs-stampdex/zh-cn/guides/portfolio/) |
-| Build on the API | [API quick start](/docs-stampdex/zh-cn/api/quickstart/) |
-| Understand the data | [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/) |
+| 了解这里哪些功能真正可用 | [您能做什么、不能做什么](/docs-stampdex/zh-cn/capabilities/) |
+| 购买 SRC-20 代币 | [购买 SRC-20](/docs-stampdex/zh-cn/guides/buy-src20/) |
+| 出售 SRC-20 代币 | [出售 SRC-20](/docs-stampdex/zh-cn/guides/sell-src20/) |
+| 把挂单改为新价格 | [更改挂单价格](/docs-stampdex/zh-cn/guides/change-a-listing-price/) |
+| 收藏 Stamps | [收藏 Bitcoin Stamps](/docs-stampdex/zh-cn/guides/collect-stamps/) |
+| 跟踪您的持仓 | [您的投资组合](/docs-stampdex/zh-cn/guides/portfolio/) |
+| 基于 API 进行开发 | [API 快速入门](/docs-stampdex/zh-cn/api/quickstart/) |
+| 理解数据 | [数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/) |

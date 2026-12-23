@@ -12,7 +12,7 @@ import Flow from './Flow.astro';
       end: { why: 'Never confirms', label: 'Expired', sub: 'Nothing moved', side: 'none' } },
     { label: 'Are the tokens there?', sub: 'Check 2', side: 'none', next: 'Yes',
       end: { why: 'Balance not verified', label: 'Failed', sub: 'BTC held in escrow', side: 'venue' } },
-    { label: 'Transfer sent', sub: 'Broadcast to Bitcoin', side: 'venue', next: 'Transfer confirms' },
+    { label: 'Delivery sent', sub: 'Tokens to the buyer, BTC to the seller', side: 'chain', next: 'Two confirmations' },
     { label: 'Filled', sub: 'Both sides paid', side: 'chain' },
   ]}
 >

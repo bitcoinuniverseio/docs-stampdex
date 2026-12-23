@@ -169,7 +169,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     {
       keywords: ['custody', 'holds funds', 'escrow', 'hold money', 'seller funds', 'buyer funds'],
       question: 'Who holds funds during a StampDEX trade?',
-      answer: 'For an SRC-20 trade, StampDEX does. The seller\u2019s tokens and your BTC sit in an escrow address that StampDEX controls until the tokens reach you. For a stamp purchase, nobody does: you pay the seller\u2019s dispenser directly.',
+      answer: 'For an SRC-20 trade, StampDEX does. You pay into an escrow address that StampDEX controls. The seller is paid when the tokens are delivered to you. For a stamp purchase, nobody does: you pay the seller\u2019s dispenser directly.',
       citations: [
         { label: 'Concepts: Custody', url: '/docs-stampdex/concepts/custody/', release: 'v1.0.0' },
         { label: 'Order Lifecycle', url: '/docs-stampdex/concepts/order-lifecycle/', release: 'v1.0.0' }
@@ -195,7 +195,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     {
       keywords: ['cancel', 'cancellation', 'delist', 'stop listing', 'withdraw'],
       question: 'How do I cancel a listing?',
-      answer: 'Sellers can cancel an open listing at any time before buyer matching occurs. Cancellation constructs a sweep transaction that returns the escrowed asset directly back to the seller payout address.',
+      answer: 'Sellers can cancel an open listing at any time before buyer matching occurs. The tokens never left the seller\u2019s wallet, so nothing has to be returned.',
       citations: [
         { label: 'Guides: Cancel a Listing', url: '/docs-stampdex/guides/cancel-a-listing/', release: 'v1.0.0' }
       ]
@@ -250,6 +250,11 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     holder.textContent = text;
     return holder.innerHTML;
   }
+
+  // Chinese pages keep their reader in Chinese: the same search, their words.
+  const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+  const say = (english: string, chinese: string) => (zh ? chinese : english);
+  const local = (url: string) => (zh ? url.replace(/^\/docs-stampdex\/(?!zh-cn\/)/, '/docs-stampdex/zh-cn/') : url);
 
   class SiteSearch extends HTMLElement {
     private pagefind: any = null;
@@ -352,7 +357,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
         tag.addEventListener('click', () => {
           const alias = tag.dataset.alias;
           if (alias && ALIASES[alias]) {
-            window.location.href = ALIASES[alias];
+            window.location.href = local(ALIASES[alias]);
           }
         });
       });
@@ -388,7 +393,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
         askCard.classList.add('sl-hidden');
         resultsContainer.innerHTML = `
           <div class="sd-results-placeholder">
-            <p class="sd-hint">Type a search term, protocol name (SRC-20, Stamps), API route, or question.</p>
+            <p class="sd-hint">${say('Type a search term, protocol name (SRC-20, Stamps), API route, or question.', '输入关键词、协议名称（SRC-20、Stamps）或 API 路径。')}</p>
           </div>
         `;
         return;
@@ -399,16 +404,16 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       if (ALIASES[lower]) {
         resultsContainer.innerHTML = `
           <div class="sd-alias-hit">
-            <span class="sd-hit-badge">Shortcut match</span>
-            <h3><a href="${ALIASES[lower]}">${shown} &rarr; Direct navigation</a></h3>
-            <p>Press Enter to visit <span class="sd-code">${ALIASES[lower]}</span></p>
+            <span class="sd-hit-badge">${say('Shortcut match', '快捷方式')}</span>
+            <h3><a href="${local(ALIASES[lower])}">${shown} &rarr; ${say('Direct navigation', '直接前往')}</a></h3>
+            <p>${say('Press Enter to visit', '按 Enter 前往')} <span class="sd-code">${local(ALIASES[lower])}</span></p>
           </div>
         `;
         return;
       }
 
       // Check exact error codes
-      if (ERROR_CODES[query.toUpperCase()]) {
+      if (!zh && ERROR_CODES[query.toUpperCase()]) {
         const err = ERROR_CODES[query.toUpperCase()];
         resultsContainer.innerHTML = `
           <div class="sd-alias-hit">
@@ -421,7 +426,8 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       }
 
       // Check Ask StampDEX extractive matching
-      const qaMatch = KNOWLEDGE_BASE.find((k) =>
+      // The answers are written in English, so Chinese pages show results only.
+      const qaMatch = zh ? undefined : KNOWLEDGE_BASE.find((k) =>
         k.keywords.some((kw) => lower.includes(kw))
       );
 
@@ -461,16 +467,16 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
           if (filtered.length === 0) {
             resultsContainer.innerHTML = `
               <div class="sd-no-results">
-                <p class="sd-no-res-title">No direct matches found for &ldquo;${shown}&rdquo;.</p>
+                <p class="sd-no-res-title">${say('No direct matches found for', '没有找到')} &ldquo;${shown}&rdquo;</p>
                 <div class="sd-zero-suggestions">
-                  <p>Suggested alternatives:</p>
+                  <p>${say('Suggested alternatives:', '可以试试：')}</p>
                   <ul>
-                    <li><a href="/docs-stampdex/guides/buy-src20/">Tutorial: Buy SRC-20 tokens</a></li>
-                    <li><a href="/docs-stampdex/concepts/custody/">Concept: Where are your funds?</a></li>
-                    <li><a href="/docs-stampdex/reference/fees/">Reference: Complete fee schedule</a></li>
-                    <li><a href="/docs-stampdex/api/reference/">Interactive OpenAPI Reference</a></li>
+                    <li><a href="${local('/docs-stampdex/guides/buy-src20/')}">${say('Tutorial: Buy SRC-20 tokens', '教程：购买 SRC-20')}</a></li>
+                    <li><a href="${local('/docs-stampdex/concepts/custody/')}">${say('Concept: Where are your funds?', '概念：资金在哪里')}</a></li>
+                    <li><a href="${local('/docs-stampdex/reference/fees/')}">${say('Reference: Complete fee schedule', '参考：完整费用表')}</a></li>
+                    <li><a href="${local('/docs-stampdex/api/reference/')}">${say('Interactive OpenAPI Reference', '交互式 API 参考')}</a></li>
                   </ul>
-                  <p class="sd-feedback-prompt">Could not find what you were looking for? <a href="https://github.com/bitcoinuniverseio/docs-stampdex/issues/new">Tell us on GitHub</a>.</p>
+                  <p class="sd-feedback-prompt">${say('Could not find what you were looking for?', '没有找到需要的内容？')} <a href="https://github.com/bitcoinuniverseio/docs-stampdex/issues/new">${say('Tell us on GitHub', '在 GitHub 上告诉我们')}</a></p>
                 </div>
               </div>
             `;
@@ -481,14 +487,14 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
             .map((item: any) => {
               const excerpt = item.excerpt || '';
               const kind = item.url?.includes('/guides/')
-                ? 'Guide'
+                ? say('Guide', '指南')
                 : item.url?.includes('/concepts/')
-                  ? 'Concept'
+                  ? say('Concept', '概念')
                   : item.url?.includes('/api/')
                     ? 'API'
                     : item.url?.includes('/reference/')
-                      ? 'Reference'
-                      : 'Documentation';
+                      ? say('Reference', '参考')
+                      : say('Documentation', '文档');
               return `
                 <div class="sd-result-item">
                   <a href="${item.url}" class="sd-result-link">
@@ -511,12 +517,12 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     private renderStaticFallback(container: HTMLElement) {
       container.innerHTML = `
         <div class="sd-static-hit">
-          <p>Search is not available right now. Try one of these pages:</p>
+          <p>${say('Search is not available right now. Try one of these pages:', '搜索暂时不可用。请试试以下页面：')}</p>
           <ul>
-            <li><a href="/docs-stampdex/start-here/">Start here: Getting started with StampDEX</a></li>
-            <li><a href="/docs-stampdex/guides/buy-src20/">Buy SRC-20 tokens tutorial</a></li>
-            <li><a href="/docs-stampdex/concepts/custody/">Where your funds sit at every stage</a></li>
-            <li><a href="/docs-stampdex/reference/fees/">Trading fee schedule & network miner fees</a></li>
+            <li><a href="${local('/docs-stampdex/start-here/')}">${say('Start here: Getting started with StampDEX', '从这里开始')}</a></li>
+            <li><a href="${local('/docs-stampdex/guides/buy-src20/')}">${say('Buy SRC-20 tokens tutorial', '购买 SRC-20')}</a></li>
+            <li><a href="${local('/docs-stampdex/concepts/custody/')}">${say('Where your funds sit at every stage', '资金在哪里')}</a></li>
+            <li><a href="${local('/docs-stampdex/reference/fees/')}">${say('Trading fee schedule & network miner fees', '费用')}</a></li>
           </ul>
         </div>
       `;

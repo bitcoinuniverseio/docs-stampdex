@@ -1,6 +1,6 @@
 ---
 title: 系列藏品合集页面指南
-description: 探索合集总市值、底价走势、稀有度排行榜与持有人分布。
+description: "StampDEX 合集页面如何运作、其中的市场数字是什么意思，以及为什么合集成员关系是元数据而不是链上状态。"
 source:
   path: collections controller, stamps market service
   verified: "2026-09-01"
@@ -15,77 +15,63 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/collection-pages/)
-:::
-
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-**For:** collectors comparing sets. **Goal:** read a collection without over-reading its numbers.
-**Safety:** reading only.
+**适合：** 比较不同系列的收藏者**。目标：** 看懂一个合集，又不过度解读它的数字。
+**安全：** 仅供阅读。
 
-## Where they are
+## 在哪里
 
-[stampdex.fun/stamps/collections](https://stampdex.fun/stamps/collections) lists them.
-A single collection is at `/stamps/collection/<id>`.
+[stampdex.fun/stamps/collections](https://stampdex.fun/stamps/collections) 列出所有合集。单个合集位于 `/stamps/collection/<id>`。
 <ProductShot
   id="stamps-desktop-dark"
-  alt="深色主题下的 StampDEX Stamps 页面：Collections、Listings、Offers、Deals 和 Recursive 标签页、搜索框，以及带编号的邮票图像墙。"
-  caption="Stamps 页面。邮票索引重新连接时，页面会说明情况，并显示最新图像，而不是空白页。"
+  alt="深色主题下的 StampDEX Stamps 页面：Collections、Listings、Offers、Deals 和 Recursive 标签页、搜索框，以及带有 Stamp 编号的 Stamp 图像墙。"
+  caption="Stamps 页面。Stamp 索引离线时，页面会如实说明，并显示最新图像，而不是空白屏幕。"
 />
 
-## What a collection actually is
+## 合集究竟是什么
 
-Curated metadata that groups stamps. **Membership is not a chain fact.** It comes from
-the collection index, so StampDEX names the source of collection data on the page. Two
-indexes could disagree about what belongs in a set; neither would be lying about
-Bitcoin.
+合集是把 Stamp 归为一组的人工整理的元数据。**成员关系不是链上事实。** 它来自合集索引，因此 StampDEX 会在页面上写明合集数据的来源。两个索引对某个系列包含哪些 Stamp 可能有不同看法；但在比特币的事实上，两者都没有说谎。
 
-The stamps themselves are chain facts. The grouping is not.
+Stamp 本身是链上事实。分组则不是。
 
-## The figures
+## 各项数字
 
-| Figure | How it is computed | When it is unknown |
+| 数字 | 如何计算 | 何时为未知 |
 | --- | --- | --- |
-| Floor | The lowest reported floor across the collection's stamps | When no stamp in it has a reported floor |
-| Volume | Traded value over the window | When no source answered |
-| Market cap | Floor times the edition count | When there is no floor |
-| Listed market cap | Floor times the listed supply | When there is no floor |
-| Listed | How many are for sale now | When the listing source did not answer |
-| Holders | Distinct owning addresses | When the source did not answer |
+| 地板价 | 合集中所有 Stamp 已报告的最低地板价 | 其中没有任何 Stamp 报告过地板价时 |
+| 交易量 | 该时间窗口内的成交金额 | 没有来源响应时 |
+| 市值 | 地板价乘以版数 | 没有地板价时 |
+| 挂单市值 | 地板价乘以已挂单的供应量 | 没有地板价时 |
+| 挂单数 | 目前在售的数量 | 挂单来源没有响应时 |
+| 持有者 | 不重复的持有地址数 | 来源没有响应时 |
 
-An aggregate floor across collections is a minimum over the collections that reported a
-positive floor, never a zero standing in for silence. An aggregate volume is never a
-sum that quietly treats an unknown as nothing: the response carries a coverage count
-saying how many collections reported.
+跨合集的汇总地板价，是在报告了正数地板价的合集中取最小值，绝不会用零来代替没有响应的数据。汇总交易量也绝不会悄悄把未知当作没有来相加：响应中带有覆盖数，说明有多少个合集提供了数据。
 
-## Reading a collection honestly
+## 如实解读合集
 
-- A collection with no floor shows a dash, not a floor of 0. There is nothing for sale.
-- A high market cap on a thin collection is floor times supply, and the floor may be a
-  single listing. It is arithmetic, not liquidity.
-- Trait and rarity data, where present, comes from the same third-party collection
-  index as membership.
+- 没有地板价的合集会显示短横线，而不是显示地板价为 0。它没有在售的 Stamp。
+- 交易清淡的合集出现高市值，只是地板价乘以供应量的结果，而地板价可能只来自一个挂单。这是算术，不是流动性。
+- 特征和稀有度数据（如有）与成员关系一样，来自同一个第三方合集索引。
 
-## How to verify
+## 如何验证
 
 ```bash
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/collections?includeMarketData=true&limit=3"
 ```
 
-Per-collection market data is attached only when you ask for it, and it is cached
-server side.
+只有在您请求时，才会附上每个合集的市场数据，并且这些数据在服务器端有缓存。
 
-## Common failure states
+## 常见异常状态
 
-| You see | Cause | Recovery |
+| 您看到的情况 | 原因 | 如何恢复 |
 | --- | --- | --- |
-| A collection page with no stamps | The collection index did not answer | Retry. The stamps still exist on chain |
-| A dash where you expected a floor | Nothing in the collection is listed | Nothing to fix. That is the honest answer |
-| Thumbnails missing | The media source could not serve those bytes | The raw bytes are still on chain; the stamp page links the transaction |
+| 合集页面没有 Stamp | 合集索引没有响应 | 重试。这些 Stamp 仍在链上 |
+| 本以为有地板价，却显示短横线 | 合集中没有任何挂单 | 无需修复。这就是如实的答案 |
+| 缩略图缺失 | 媒体来源无法提供这些字节 | 原始字节仍在链上；Stamp 页面提供交易链接 |
 
-## Related
+## 相关内容
 
-- [Bitcoin Stamps](/docs-stampdex/zh-cn/concepts/bitcoin-stamps/)
-- [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/)
-- [Stamps endpoints](/docs-stampdex/zh-cn/api/stamps/)
+- [比特币 Stamps](/docs-stampdex/zh-cn/concepts/bitcoin-stamps/)
+- [数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)
+- [Stamps 接口](/docs-stampdex/zh-cn/api/stamps/)

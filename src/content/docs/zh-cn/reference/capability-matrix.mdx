@@ -1,6 +1,6 @@
 ---
 title: 完整功能能力矩阵
-description: 各项协议资产操作（买入、卖出、转账、铸造）在不同平台与钱包下的支持详情。
+description: "StampDEX 上比特币 Stamps 与 SRC-20 的生态系统注册表原始字段，包括各产品界面、所有权模型，以及每个不支持的操作及其原因。"
 source:
   repo: bitcoinuniverseio/core, published as a snapshot in bitcoinuniverseio/docs-platform
   path: backend/packages/ecosystem-contracts/lib/protocols.js
@@ -17,42 +17,34 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/reference/capability-matrix/)
-:::
-
-
-
 import ActionTable from '../../../../components/ActionTable.astro';
 import SourceOfTruth from '../../../../components/SourceOfTruth.astro';
 import registry from '../../../../data/registry.json';
 
-The prose version of this is
-[What you can and cannot do](/docs-stampdex/zh-cn/capabilities/). This page is the fields
-themselves, for anyone who needs to quote them.
+文字版说明请看[您能做什么、不能做什么](/docs-stampdex/zh-cn/capabilities/)。本页列出的是字段本身，供需要引用它们的人使用。
 
 <div class="sd-ledger">
   <div class="sd-ledger-head">
-    <span>Registry provenance</span>
+    <span>注册表来源</span>
     <span>{registry.provenance.registryCommittedAt}</span>
   </div>
   <div class="sd-ledger-body">
     <table>
       <tbody>
         <tr>
-          <th scope="row">Source repository</th>
+          <th scope="row">源仓库</th>
           <td>{registry.provenance.repository}</td>
         </tr>
         <tr>
-          <th scope="row">Source path</th>
+          <th scope="row">源路径</th>
           <td><code>{registry.provenance.sourcePath}</code></td>
         </tr>
         <tr>
-          <th scope="row">Source commit</th>
+          <th scope="row">源提交</th>
           <td><code>{registry.provenance.sourceCommit}</code></td>
         </tr>
         <tr>
-          <th scope="row">Registry commit</th>
+          <th scope="row">注册表提交</th>
           <td><code>{registry.provenance.registryCommit}</code></td>
         </tr>
       </tbody>
@@ -60,67 +52,63 @@ themselves, for anyone who needs to quote them.
   </div>
 </div>
 
-## Protocol facts
+## 协议事实
 
-| Field | Bitcoin Stamps | SRC-20 |
+| 字段 | Bitcoin Stamps | SRC-20 |
 | --- | --- | --- |
-| Registry id | `stamps` | `src20` |
-| Aliases | `stamp`, `btc-stamps` | `src-20` |
-| Chain | `bitcoin` | `bitcoin` |
-| Ownership model | `utxo` | `balance` |
-| Decimals | `none` | `asset-defined` |
-| Address roles | `payment` | `payment`, `ordinals` |
-| Marketplace owner | `stampdex` | `stampdex` |
-| Availability | `enabled` | `enabled` |
-| Execution mode | `external-execution` | `external-execution` |
-| Feature gate | none | none |
+| 注册表 id | `stamps` | `src20` |
+| 别名 | `stamp`、`btc-stamps` | `src-20` |
+| 链 | `bitcoin` | `bitcoin` |
+| 所有权模型 | `utxo` | `balance` |
+| 小数位 | `none` | `asset-defined` |
+| 地址角色 | `payment` | `payment`、`ordinals` |
+| 市场负责方 | `stampdex` | `stampdex` |
+| 可用性 | `enabled` | `enabled` |
+| 执行模式 | `external-execution` | `external-execution` |
+| 功能开关 | 无 | 无 |
 
-## Surface actions
+## 各产品界面的操作
 
-What each Bitcoin Universe surface offers for these protocols. The StampDEX row is the
-one this site documents.
+以下是每个 Bitcoin Universe 产品界面为这些协议提供的操作。本站文档说明的是 StampDEX 这一行。
 
-| Surface | Bitcoin Stamps | SRC-20 |
+| 产品界面 | Bitcoin Stamps | SRC-20 |
 | --- | --- | --- |
 | Core | view, discover, view-collection, view-activity, view-transaction | view, discover, view-collection, view-activity, view-transaction |
 | Wallet | view, send, receive | view, send, receive |
 | Inscribe | inscribe, transfer | deploy, mint, transfer |
 | StampDEX | view, discover, view-collection, view-activity, view-transaction, list, unlist, buy | view, discover, view-collection, view-activity, view-transaction, list, unlist, buy, cancel-offer, settle |
 
-## Marketplace actions: Bitcoin Stamps
+## 市场操作：Bitcoin Stamps
 
 <ActionTable protocol="stamps" />
 
-## Marketplace actions: SRC-20
+## 市场操作：SRC-20
 
 <ActionTable protocol="src20" />
 
-## Sources of truth: Bitcoin Stamps
+## 权威数据来源：Bitcoin Stamps
 
 <SourceOfTruth protocol="stamps" />
 
-## Sources of truth: SRC-20
+## 权威数据来源：SRC-20
 
 <SourceOfTruth protocol="src20" />
 
-## Enforcement fields
+## 强制执行字段
 
-| Field | Bitcoin Stamps | SRC-20 |
+| 字段 | Bitcoin Stamps | SRC-20 |
 | --- | --- | --- |
-| Freshness enforced by Universe | No | No |
-| Maximum lag in blocks | Not set | Not set |
-| Maximum observation age | Not set | Not set |
-| Listing minimum confirmations | Not set at this layer | Not set at this layer |
-| Settlement minimum confirmations | Not set at this layer | Not set at this layer |
-| Automatic reorg reconciliation | No | No |
+| 由 Universe 强制执行新鲜度 | 否 | 否 |
+| 最大落后区块数 | 未设置 | 未设置 |
+| 观测数据的最长时效 | 未设置 | 未设置 |
+| 挂单最低确认数 | 未在此层设置 | 未在此层设置 |
+| 结算最低确认数 | 未在此层设置 | 未在此层设置 |
+| 自动处理链重组后的对账 | 否 | 否 |
 
-Not set at this layer does not mean zero. It means the number is decided by StampDEX
-and Counterparty rather than by the Universe registry. StampDEX itself settles at two
-confirmations; see
-[Settlement lifecycle](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/).
+“未在此层设置”并不表示零。它表示该数字由 StampDEX 和 Counterparty 决定，而不是由 Universe 注册表决定。StampDEX 本身在两次确认后结算；请参阅[结算生命周期](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)。
 
-## Related
+## 相关内容
 
-- [What you can and cannot do](/docs-stampdex/zh-cn/capabilities/)
-- [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/)
-- [Freshness](/docs-stampdex/zh-cn/concepts/freshness/)
+- [您能做什么、不能做什么](/docs-stampdex/zh-cn/capabilities/)
+- [数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)
+- [新鲜度](/docs-stampdex/zh-cn/concepts/freshness/)

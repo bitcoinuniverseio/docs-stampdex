@@ -1,6 +1,6 @@
 ---
-title: 数据新鲜度与核验周期
-description: 不同文档页面与市场数据的有效期承诺及过期警示机制。
+title: 数据新鲜度
+description: StampDEX 上的数字可能比实时情况落后多少，状态端点会报告什么，以及对于数据滞后，Universe 强制执行什么、不强制执行什么。
 source:
   path: indexer status service, cache key constants
   verified: "2026-09-01"
@@ -15,81 +15,65 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/freshness/)
-:::
+这里的每个数字都有时效。本页说明它最多可能有多旧，以及如何查明。
 
-
-
-Every number here has an age. This page says how old it can be and how to find out.
-
-## The lag report
+## 滞后报告
 
 ```bash frame=none
 curl https://stamp.api.bitcoinuniverse.io/api/v1/indexer/status
 ```
 
-The response compares the index's last block against the Bitcoin tip and reports the
-difference in blocks, with a plain-word summary.
+响应会比较索引的最新区块与比特币链顶端，报告相差的区块数，并附上通俗的文字摘要。
 
-| Lag | Reported freshness |
+| 滞后 | 报告的新鲜度 |
 | --- | --- |
-| Up to 2 blocks | `ok` |
-| Up to 12 blocks | `stale` |
-| More than 12 blocks | `delayed` |
-| Not readable | `missing` |
+| 不超过 2 个区块 | `ok` |
+| 不超过 12 个区块 | `stale` |
+| 超过 12 个区块 | `delayed` |
+| 无法读取 | `missing` |
 
-Those thresholds are StampDEX's own reporting. They describe the number, they do not
-gate it.
+这些阈值是 StampDEX 自己的报告标准。它们只描述数字，不会拦截数字。
 
-## What Universe does not enforce
+## Universe 不强制执行什么
 
-The ecosystem registry records, for both protocols:
+对于两个协议，生态系统注册表都记录了：
 
-> Universe does not enforce a StampDEX-versus-chain lag threshold.
+> Universe 不强制执行 StampDEX 与链之间的滞后阈值。
 
-And, for confirmation policy:
+关于确认策略：
 
-> Confirmation policy is delegated to StampDEX and Counterparty.
-> Confirmation policy is delegated to the StampDEX fill workflow.
+> 确认策略委托给 StampDEX 和 Counterparty。
+> 确认策略委托给 StampDEX 的成交流程。
 
-Read together: nothing at the Universe layer refuses to show you a figure because it is
-too old, and nothing at the Universe layer sets the confirmation depth. The venue
-decides, and the venue reports. Your check is the status endpoint.
+合起来看：Universe 这一层不会因为某个数字太旧而拒绝向您显示，也不会设定确认深度。由交易场所决定，也由交易场所报告。您可以用状态端点来核查。
 
-## Cache ages
+## 缓存时长
 
-Server-side caches mean a fresh index reading can still reach you a little late. The
-ranges you should assume:
+由于服务器端有缓存，即使索引读数是最新的，到您这里也可能稍有延迟。您应当按以下范围估计：
 
-| Surface | Typical cache |
+| 内容 | 通常的缓存时长 |
 | --- | --- |
-| Balances | About 20 seconds |
-| Stamps market overview and rankings | 20 seconds |
-| Transfers, individual stamps, stamp lists, searches | 30 to 60 seconds |
-| Token lists and individual tokens | 60 seconds |
-| Fee rates | 60 seconds |
-| Discovery picks | 60 seconds |
-| Collections | About 2 minutes |
-| The whole-market aggregate | About 5 minutes |
+| 余额 | 约 20 秒 |
+| Stamps 市场概览和排名 | 20 秒 |
+| 转账、单枚 Stamp、Stamp 列表、搜索 | 30 至 60 秒 |
+| 代币列表和单个代币 | 60 秒 |
+| 费率 | 60 秒 |
+| 发现页精选 | 60 秒 |
+| 合集 | 约 2 分钟 |
+| 全市场汇总 | 约 5 分钟 |
 
-Polling faster than the cache returns the same answer. If you are building against the
-API, cache on your side too. See [Rate limits](/docs-stampdex/zh-cn/api/rate-limits/).
+轮询得比缓存更快，只会得到相同的答案。如果您正在基于 API 开发，请在您那一侧也做缓存。见[速率限制](/docs-stampdex/zh-cn/api/rate-limits/)。
 
-## Fee rates are all-or-nothing
+## 费率要么全有，要么全无
 
-Fee estimates arrive as five tiers. If any tier is missing or not a number, the whole
-response is rejected and an error is returned instead. Partial fee data is never
-served, because a partial fee table invites a transaction built at a rate nobody quoted.
+费率估算分为五档。只要有任何一档缺失或不是数字，整个响应就会被拒绝，并返回错误。从不提供不完整的费率数据，因为残缺的费率表会诱使人按一个没有人报出的费率构建交易。
 
-## What a stale reading looks like
+## 过时的读数是什么样子
 
-When the index lags, StampDEX shows the readings it has and their age rather than
-pretending they are current. A number does not silently become unknown because it is
-old, and it does not silently become current because it is displayed.
+索引滞后时，StampDEX 会显示它已有的读数及其时效，而不会假装它们是最新的。数字不会因为旧了就悄悄变成未知，也不会因为显示出来就悄悄变成最新。
 
-## Related
+## 相关内容
 
-- [Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/)
-- [Status and version](/docs-stampdex/zh-cn/api/status/)
-- [Market data](/docs-stampdex/zh-cn/concepts/market-data/)
+- [数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)
+- [状态与版本](/docs-stampdex/zh-cn/api/status/)
+- [市场数据](/docs-stampdex/zh-cn/concepts/market-data/)

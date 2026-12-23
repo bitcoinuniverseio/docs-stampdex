@@ -1,8 +1,8 @@
 ---
-title: 部分签名的比特币交易 (PSBT) 签名审查指引
-description: 逐项核对输入、输出、找零地址与服务费金额的专业防钓鱼教学。
+title: 签名前审查 PSBT
+description: 在 StampDEX 上签署任何内容之前，逐个输出说明要核对钱包所显示交易中的哪些内容，包括固定的服务费地址。
 source:
-  path: src20 marketplace service output layout, 服务费 constants, wallet adapters
+  path: src20 marketplace service output layout, service fee constants, wallet adapters
   verified: "2026-09-01"
 contentType: reference
 audiences: [traders, collectors, developers]
@@ -16,96 +16,75 @@ lastReviewedBy: docs-stampdex maintainers
 
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/psbt-review/)
-:::
-
 import TxAnatomy from '../../../../components/explainers/TxAnatomy.astro';
 
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-**For:** anyone about to sign.
-**Goal:** know that what your wallet is asking you to sign is what StampDEX told you it
-was.
-**Prerequisites:** a transaction on screen.
+**适合**：任何即将签名的人。
+**目标**：确认钱包要求您签署的内容，就是 StampDEX 告诉您的内容。
+**准备工作**：屏幕上有一笔交易。
 
-**Safety:** this is the last point at which anything is reversible. After you sign and
-broadcast, Bitcoin decides.
+**安全**：这是一切仍可撤回的最后时刻。在您签名并广播之后，就由比特币决定了。
 
-## The rule
+## 规则
 
-StampDEX builds transactions. Your wallet displays them and signs them, or refuses.
-Nothing spends your funds without a signature made in your wallet. So the review screen
-and the wallet screen must agree, and if they do not, the correct action is to refuse.
+StampDEX 构建交易。您的钱包展示交易并签名，或者拒绝。没有在您钱包中作出的签名，任何操作都不能花费您的资金。因此，审查界面与钱包界面必须一致，如果不一致，正确的做法就是拒绝。
 
-## What to check on a buy
+## 买入时要核对什么
 
 <TxAnatomy />
 
 <ProductShot id="buy-review" />
 
-| Check | Why |
+| 核对项 | 原因 |
 | --- | --- |
-| The total amount leaving your wallet | It should equal the listing total plus your 服务费 plus the 网络费用 |
-| The destination address | It should match `temp2Address` on the order, read from `GET /api/v1/orders/ORDER_ID` |
-| The fee rate | You chose it. A rate you did not choose is a reason to stop |
-| Nothing else is being spent | A buy should not touch unrelated outputs |
+| 离开您钱包的总金额 | 它应等于挂单总价加上您的服务费，再加上网络费 |
+| 目标地址 | 它应与订单上的 `temp2Address` 一致，该值从 `GET /api/v1/orders/ORDER_ID` 读取 |
+| 费率 | 费率由您选择。如果出现不是您选择的费率，就有理由停下来 |
+| 没有花费其他任何东西 | 买入不应涉及无关的输出 |
 
-## What to check on a listing
+## 挂单时要核对什么
 
-| Check | Why |
+| 核对项 | 原因 |
 | --- | --- |
-| Only your one anchor input is signed | The listing uses `SIGHASH_ALL \| ANYONECANPAY` on your input alone |
-| The token amount | It should match what you typed |
-| The escrow addresses | They are the ones the prepare step returned, not addresses that arrived later |
+| 只签署您的那一个锚定输入 | 挂单仅对您的输入使用 `SIGHASH_ALL \| ANYONECANPAY` |
+| 代币数量 | 它应与您输入的数量一致 |
+| 托管地址 | 它们是准备步骤返回的地址，而不是后来才出现的地址 |
 
-If your wallet cannot show you an unfinalized 部分签名的比特币交易 (PSBT) clearly, that is a wallet
-limitation, not a reason to sign blind.
+如果您的钱包无法清楚地展示未最终完成的 PSBT，那是钱包的局限，不是盲目签名的理由。
 
-## The 服务费 output
+## 服务费输出
 
-Every SRC-20 settlement carries the 服务费 as its own output to a fixed
-pay-to-Taproot address:
+每笔 SRC-20 结算都会把服务费作为单独的输出，发送到一个固定的 pay-to-Taproot 地址：
 
 ```
 bc1pl0xdhr5delrk80d6s5h5qa9awsf7qzc45jl8na6ns8vp3e0vv7wqxattxy
 ```
 
-It is a constant, not a per-user address, and it is visible on chain in every SRC-20
-settlement and in every deploy, mint, or transfer StampDEX builds. You can check it
-yourself in any explorer. A transaction claiming a StampDEX 服务费 to a different
-address is not one of ours.
+它是一个常量，不是每个用户各有一个的地址，在每笔 SRC-20 结算以及 StampDEX 构建的每笔部署、铸造或转账中，都能在链上看到它。您可以在任何浏览器中自行核对。如果某笔交易声称向其他地址支付 StampDEX 服务费，那就不是我们的交易。
 
-## The small outputs are not a mistake
+## 小额输出不是错误
 
-An SRC-20 transaction has several tiny outputs. They carry the protocol's data and
-markers, not value:
+一笔 SRC-20 交易会有几个极小的输出。它们承载的是协议的数据和标记，而不是价值：
 
-| Output | Value | What it is |
+| 输出 | 金额 | 它是什么 |
 | --- | --- | --- |
-| Recipient marker | 330 sats | The output the SRC-20 transfer credits |
-| Data chunks | 330 sats each | The pay-to-witness-script-hash outputs carrying the encoded transfer |
-| Seller anchor | 548 sats | The marker output the listing flow spends and returns |
+| 接收方标记 | 330 sat | SRC-20 转账记入的输出 |
+| 数据块 | 每个 330 sat | 承载已编码转账的 pay-to-witness-script-hash 输出 |
+| 卖方锚定 | 548 sat | 挂单流程花费并返还的标记输出 |
 
-Seeing a handful of 330 and 548 sat outputs in a token transaction is normal. Seeing
-them in a plain BTC send is not.
+在代币交易中看到几个 330 和 548 sat 的输出是正常的。在普通的 BTC 发送中看到它们则不正常。
 
-## Signing a message is not signing a transaction
+## 签署消息不等于签署交易
 
-Cancelling a listing, and every other mutation, asks your wallet to sign a short text
-message rather than a transaction. That message names the action, your address, a hash
-of the exact request, a single-use value, and an expiry. It cannot move funds, and it
-works once. If you are asked to sign the same challenge twice, something failed in
-between; read the order state before retrying.
+取消挂单以及其他所有变更类操作，都会要求您的钱包签署一条简短的文本消息，而不是一笔交易。该消息写明操作、您的地址、该请求确切内容的哈希、一个一次性数值和过期时间。它无法移动资金，并且只能使用一次。如果您被要求两次签署同一个质询，说明中间有环节失败了；请先查看订单状态，再重试。
 
-## Never do this
+## 绝对不要这样做
 
-No wallet needs your recovery phrase or a private key to work with StampDEX, and
-StampDEX never asks for either. If any page, in any tab, asks you to type a recovery
-phrase or import a seed in order to trade, close it.
+没有任何钱包需要您的助记词或私钥才能与 StampDEX 配合使用，StampDEX 也从不索要其中任何一项。如果任何标签页中的任何页面要求您输入助记词或导入种子才能交易，请关闭它。
 
-## Related
+## 相关内容
 
-- [Safety and trust](/docs-stampdex/zh-cn/safety/)
-- [Fees](/docs-stampdex/zh-cn/reference/fees/)
-- [Wallets](/docs-stampdex/zh-cn/reference/wallets/)
+- [安全与信任](/docs-stampdex/zh-cn/safety/)
+- [费用](/docs-stampdex/zh-cn/reference/fees/)
+- [钱包](/docs-stampdex/zh-cn/reference/wallets/)

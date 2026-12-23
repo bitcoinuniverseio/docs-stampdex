@@ -33,7 +33,7 @@ balance could have moved between listing and payment. So settlement reads the in
 looks for the expected balance in the escrow address.
 
 If that balance does not appear within the grace period, the order becomes **Failed**
-and the token transfer is **not** broadcast. The buyer's BTC stays in the escrow
+and the delivery is **not** broadcast. The buyer's BTC stays in the escrow
 address. That is the whole reason the check exists.
 
 ## The clock
@@ -45,7 +45,7 @@ address. That is the whole reason the check exists.
 | Index grace period | 30 minutes | How long settlement waits for the expected balance before marking the order Failed |
 | Payment claim lease | 10 minutes | Makes a repeated payment confirmation safe rather than duplicating work |
 | Settlement claim lease | 10 minutes | Stops two workers settling the same order |
-| Confirmation depth | 2 blocks by default | How deep the settlement transaction must be before the order reads Filled. An operator can raise it |
+| Confirmation depth | 2 blocks by default | How deep the token transfer must be before delivery is sent, and how deep the delivery must be before the order reads Filled. An operator can raise it |
 | Reorg watch window | 24 hours | How far back settled trades are re-checked |
 
 Background passes run on their own schedule: expired locks are released about every

@@ -1,6 +1,6 @@
 ---
-title: 个人资产与持仓看板
-description: 实时追踪钱包中的 SRC-20 余额、Stamps 艺术藏品与累计投资盈亏。
+title: 您的投资组合
+description: 如何在 StampDEX 上查看某个地址持有的 SRC-20 余额、Stamps、未完成订单和动态，连接钱包或完全不用钱包都可以。
 source:
   path: profile view, wallet portfolio route, address holdings route
   verified: "2026-09-01"
@@ -15,61 +15,50 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/guides/portfolio/)
-:::
-
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-**For:** anyone holding stamps or SRC-20. **Goal:** see holdings, open orders, and activity.
-**Prerequisites:** an address. A wallet only if you want StampDEX to know which address is yours.
-**Safety:** reading only, nothing is signed.
+**适合**：持有 Stamps 或 SRC-20 的任何人**。目标**：查看持仓、未完成订单和动态。
+**准备工作**：一个地址。只有当您想让 StampDEX 知道哪个地址属于您时，才需要钱包。
+**安全**：仅读取，不签署任何内容。
 
-## With a wallet
+## 使用钱包
 
-Open [stampdex.fun/profile](https://stampdex.fun/profile) with a wallet connected.
-`/portfolio` opens the same page.
+连接钱包后，打开 [stampdex.fun/profile](https://stampdex.fun/profile)。`/portfolio` 打开的是同一个页面。
 
-It shows:
+页面会展示：
 
-- **SRC-20 balances**, with market data where a source has it.
-- **Stamps you own**, grouped by collection, carrying the same identity facts every
-  stamp page shows.
-- **Open orders**: your live listings and in-progress purchases, each with its state.
-  See [Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/).
-- **Activity**: your trades and marketplace events.
+- **SRC-20 余额**，在有数据源的情况下附带市场数据。
+- **您拥有的 Stamps**，按合集分组，并带有与每个 Stamp 页面相同的身份信息。
+- **未完成订单**：您的有效挂单和进行中的购买，每一项都附有状态。请参阅[订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)。
+- **动态**：您的交易和市场事件。
 
-## Without a wallet
+## 不使用钱包
 
 <ProductShot id="vault-desktop-dark" />
 
-The data behind the portfolio is public chain and marketplace data. Open
-`https://stampdex.fun/address/<address>` for any Bitcoin address. Typing an address into
-search opens the same page. Older `/shelf/<address>` links still work.
+投资组合背后的数据是公开的链上数据和市场数据。对任何比特币地址，都可以打开 `https://stampdex.fun/address/<address>`。在搜索中输入地址也会打开同一个页面。旧的 `/shelf/<address>` 链接仍然有效。
 
-The page states plainly that StampDEX cannot tell who controls an address.
+页面会明确说明，StampDEX 无法判断谁控制某个地址。
 
 ```bash
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/wallet/<address>/portfolio"
 ```
 
-Connecting a wallet is only how the site learns which address is yours.
+连接钱包只是让网站知道哪个地址属于您。
 
-## Honest values
+## 诚实的数值
 
-A value no source can answer shows as unknown, never as 0. Market surfaces apply that
-rule fully today. Parts of the portfolio are still being brought up to it, so when a
-price is missing there, treat the holding's value as unknown rather than as zero.
+没有任何来源能给出答案的数值显示为未知，绝不显示为 0。目前市场页面已完全执行这条规则。投资组合的部分内容仍在改进以达到这一标准，因此如果那里缺少价格，请把该持仓的价值视为未知，而不是零。
 
-## Common failure states
+## 常见失败状态
 
-| You see | Cause | Recovery |
+| 您看到的 | 原因 | 恢复方法 |
 | --- | --- | --- |
-| Balances but no prices | No source priced those tokens | Nothing to fix |
-| An order in a state you do not recognise | See [Order states](/docs-stampdex/zh-cn/reference/order-states/) | Match the state to its row |
-| Nothing at all | The index did not answer for that address | Retry, and check [the status endpoint](/docs-stampdex/zh-cn/api/status/) |
+| 有余额但没有价格 | 没有来源为这些代币提供价格 | 无需修复 |
+| 订单处于您不认识的状态 | 请参阅[订单状态](/docs-stampdex/zh-cn/reference/order-states/) | 将该状态与对应的行进行匹配 |
+| 什么都没有 | 索引没有对该地址作出响应 | 重试，并查看[状态端点](/docs-stampdex/zh-cn/api/status/) |
 
-## Related
+## 相关内容
 
-- [Order lifecycle](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
-- [Wallets](/docs-stampdex/zh-cn/reference/wallets/)
+- [订单生命周期](/docs-stampdex/zh-cn/concepts/order-lifecycle/)
+- [钱包](/docs-stampdex/zh-cn/reference/wallets/)

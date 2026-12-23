@@ -1,6 +1,6 @@
 ---
-title: 异常订单与资产恢复
-description: 因买家超时、网络重组或广播失败导致的未结订单如何安全取回资产。
+title: 交易恢复
+description: StampDEX 交易没有完成时该怎么办：订单失败、交易卡住、挂单从订单簿中移除，或结算因链重组而被撤销。
 source:
   path: settlement worker failure path, mempool accelerate and rebroadcast routes, collateral diagnosis
   verified: "2026-09-01"
@@ -15,116 +15,80 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/concepts/recovery/)
-:::
-
-
-
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-Every way a trade can stop has a named end state and a path out of it. None of them
-involve your funds disappearing.
+交易可能停下来的每一种方式，都有一个有名称的最终状态和一条出路。没有任何一种会让您的资金消失。
 
-## Start here: read the state
+## 从这里开始：查看状态
 
-Open the order page, or read it directly:
+打开订单页面，或直接读取：
 
 ```bash
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/orders/ORDER_ID"
 ```
 
-The `status` field is the answer. Match it against
-[Order states](/docs-stampdex/zh-cn/reference/order-states/), then use the matching section
-below.
+`status` 字段就是答案。请对照[订单状态](/docs-stampdex/zh-cn/reference/order-states/)，然后查看下面对应的部分。
 
-## An order shows Failed
+## 订单显示 Failed（失败）
 
 <ProductShot id="failed-order" />
 
-**What it means.** Your payment confirmed, but the expected token balance did not
-appear on the index within the grace period. Settlement refused to release funds
-against a balance it could not verify.
+**这意味着什么。** 您的付款已确认，但预期的代币余额没有在宽限期内出现在索引中。结算程序拒绝根据无法核实的余额释放资金。
 
-**Where your money is.** In the listing's escrow address. Not spent, not swept. The
-order page shows the address and the transaction ids, and any block explorer will show
-you the balance sitting there.
+**您的钱在哪里。** 在该挂单的托管地址里。没有被花掉，也没有被转走。订单页面会显示地址和交易 ID，任何区块浏览器都能让您看到余额就在那里。
 
-**What resolves it.** An operator completes or returns the trade. This is a manual path
-by design: there is no automatic refund worker, because releasing funds automatically
-is exactly the thing the failed check was protecting against.
+**如何解决。** 由运营人员完成或退回这笔交易。这条路径有意设计为人工处理：没有自动退款程序，因为自动释放资金，恰恰就是那项未通过的检查所要防止的事。
 
-**What you do.** If a Failed order does not resolve, open a
-[GitHub issue](https://github.com/bitcoinuniverseio/stampdex/issues) with the order id.
-Do not send a second payment.
+**您该做什么。** 如果一个失败的订单一直没有解决，请提交一个 [GitHub issue](https://github.com/bitcoinuniverseio/stampdex/issues)，并附上订单 ID。不要发送第二笔付款。
 
-## The order is stuck in Awaiting transfer
+## 订单卡在 Awaiting transfer（等待转账）
 
-Bitcoin confirmation time is set by the fee rate you chose and by demand. The order
-page links the transaction; any explorer shows its confirmations.
+比特币的确认时间取决于您选择的费率和当时的需求。订单页面附有交易链接，任何区块浏览器都会显示它的确认数。
 
-If the transaction is genuinely stuck at a low fee rate, StampDEX can help it along:
+如果交易确实因为费率过低而卡住，StampDEX 可以帮助推动它：
 
-- **Fee bump by child pays for parent.** Spends a change output at a higher rate to pull
-  the parent transaction in.
-- **Rebroadcast.** Puts the transaction back in front of nodes that dropped it.
+- **通过 child pays for parent（子交易为父交易付费）提高费用。** 以更高的费率花费一个找零输出，带动父交易被打包。
+- **重新广播。** 把交易重新发送给已经丢弃它的节点。
 
-Both are rate limited more tightly than ordinary reads, because both touch the network.
+两者的速率限制都比普通读取更严格，因为两者都会触及网络。
 
-## A listing vanished from the book
+## 挂单从订单簿中消失了
 
-Two different causes, and they are not the same thing.
+有两种不同的原因，它们不是一回事。
 
-| Message | Cause | What it means |
+| 提示信息 | 原因 | 含义 |
 | --- | --- | --- |
-| "seller collateral UTXO has been spent" | The output backing the listing was spent | The listing was genuinely invalid and was removed |
-| "seller no longer holds ..." | The tokens moved | The listing was genuinely invalid and was removed |
-| "Could not verify the seller collateral right now" | The index did not answer | The listing may be perfectly good. StampDEX blocked the fill rather than guessing |
+| "seller collateral UTXO has been spent"（卖方的抵押 UTXO 已被花费） | 支撑该挂单的输出已被花费 | 该挂单确实无效，已被移除 |
+| "seller no longer holds ..."（卖方不再持有……） | 代币已被转走 | 该挂单确实无效，已被移除 |
+| "Could not verify the seller collateral right now"（目前无法核实卖方的抵押） | 索引没有回答 | 该挂单可能完全没有问题。StampDEX 阻止了成交，而不是去猜测 |
 
-The third is a refusal to act on missing information, not a verdict about the listing.
-Wait a few minutes and try again.
+第三种是在信息缺失时拒绝操作，而不是对该挂单下的结论。请等几分钟再试。
 
-If you are the seller and want to know precisely what is wrong with your own listing,
-the diagnosis route reports the specific condition: a missing signed listing, a missing
-fingerprint, missing execution addresses, a spent or missing anchor, an insufficient
-token balance, or an unavailable collateral check.
+如果您是卖方，想准确了解自己的挂单出了什么问题，诊断路由会报告具体情况：缺少已签名的挂单、缺少指纹、缺少执行地址、锚定输出已被花费或缺失、代币余额不足，或抵押检查不可用。
 
-## A settled trade was reorganised
+## 已结算的交易遇到链重组
 
-StampDEX records where a trade settled and re-checks trades settled in the last 24
-hours. A settlement transaction that has left the chain sends the order back to
-awaiting confirmation, and the normal settlement pass drives it again.
+StampDEX 会记录交易在哪里结算，并重新检查最近 24 小时内结算的交易。如果结算交易已不在链上，订单会退回到等待确认状态，由正常的结算流程再次推进。
 
-Honest limits: the ecosystem registry records `reconcile` as unsupported for both
-protocols and no local rollback worker in Universe, and the reorg path has unit tests
-but no recorded end-to-end exercise. See
-[Settlement lifecycle](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/).
+坦白说明局限：生态系统注册表把 `reconcile` 记录为两个协议都不支持，并记录 Universe 没有本地回滚程序；重组处理路径有单元测试，但没有端到端演练的记录。见[结算生命周期](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)。
 
-## A stamp purchase did not arrive
+## 购买的 Stamp 没有到账
 
-A stamp purchase has no StampDEX escrow. Either the transaction confirmed and the
-dispense happened, or it did not confirm and nothing happened. Check the transaction in
-an explorer. If it is stuck, use the fee bump or rebroadcast paths above.
+购买 Stamp 没有 StampDEX 托管。要么交易已确认，发放已经发生；要么交易没有确认，什么都没有发生。请在区块浏览器中查看该交易。如果它卡住了，请使用上面的提高费用或重新广播方法。
 
-## What never helps
+## 哪些做法从来没有用
 
-- Sending the payment again. Repeating a payment confirmation with the same transaction
-  id is safe and returns the recorded answer; sending a **new** payment to the same
-  order is refused, and a second payment to a different address is simply lost value.
-- Typing a recovery phrase into anything. StampDEX never asks for one, and no recovery
-  path here requires one.
-- Cancelling an order that already has a payment against it. Settlement owns it.
+- 再次付款。用相同的交易 ID 重复确认付款是安全的，会返回已记录的答案；向同一订单发送一笔**新的**付款会被拒绝，而向另一个地址发送第二笔付款，就只是白白损失。
+- 在任何地方输入助记词。StampDEX 从不索要助记词，这里的任何恢复途径都不需要它。
+- 取消已经有付款的订单。它由结算程序负责。
 
-## Reporting
+## 报告问题
 
-- Bugs and stuck orders:
-  [GitHub issues](https://github.com/bitcoinuniverseio/stampdex/issues), with the order
-  id.
-- A suspected security problem: email `legal@bitcoinuniverse.io`, and do not open a
-  public issue.
+- 程序错误和卡住的订单：提交 [GitHub issue](https://github.com/bitcoinuniverseio/stampdex/issues)，并附上订单 ID。
+- 疑似安全问题：发送电子邮件至 `legal@bitcoinuniverse.io`，不要公开提交 issue。
 
-## Related
+## 相关内容
 
-- [Where your funds are](/docs-stampdex/zh-cn/concepts/custody/)
-- [Order states](/docs-stampdex/zh-cn/reference/order-states/)
-- [Troubleshooting](/docs-stampdex/zh-cn/troubleshooting/)
+- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
+- [订单状态](/docs-stampdex/zh-cn/reference/order-states/)
+- [故障排查](/docs-stampdex/zh-cn/troubleshooting/)

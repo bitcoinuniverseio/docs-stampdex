@@ -1,6 +1,6 @@
 ---
-title: 故障排查指南
-description: 常见交易报错、未决交易卡顿、钱包签名超时与订单状态异常排查指引。
+title: 故障排查
+description: 大家在 StampDEX 上实际遇到的问题、各自的原因和解决办法，从未知数值、频率限制到无法重新挂出的 Stamp。
 source:
   path: error strings across orders, stamps, market, and media modules
   verified: "2026-09-01"
@@ -15,105 +15,66 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/troubleshooting/)
-:::
+如果涉及资金，请先看[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。本页介绍其他所有问题。
 
+## 某个数字显示为未知
 
+数据源对该字段没有给出答案。这是有意为之：StampDEX 从不用 0 代替缺失的数值。请查看[数据来源](/docs-stampdex/zh-cn/concepts/data-provenance/)，了解哪项服务提供哪个数字；要了解数据新鲜度，请查看状态端点。
 
-If money is involved, start at [Recovery](/docs-stampdex/zh-cn/concepts/recovery/). This page
-is for everything else.
-
-## A number shows as unknown
-
-The data source had no answer for that field. This is deliberate: StampDEX never
-replaces a missing value with 0. Check
-[Data provenance](/docs-stampdex/zh-cn/concepts/data-provenance/) for which service answers
-which number, and the status endpoint for freshness.
-
-## The site is up but data looks stale
+## 网站正常，但数据看起来是旧的
 
 ```bash frame=none
 curl https://stamp.api.bitcoinuniverse.io/api/v1/indexer/status
 ```
 
-The `summary` field says in plain words whether the index is at the Bitcoin tip. When
-the index lags, StampDEX shows the readings it has and their age rather than pretending
-they are current. Server-side caches also hold responses for 20 seconds to a few
-minutes; see [Freshness](/docs-stampdex/zh-cn/concepts/freshness/).
+`summary` 字段会用通俗的文字说明索引是否已到达比特币最新区块。索引落后时，StampDEX 会展示它已有的读数及其时间，而不会假装它们是最新的。服务器端缓存也会把响应保留 20 秒到几分钟；请参阅[数据新鲜度](/docs-stampdex/zh-cn/concepts/freshness/)。
 
-## I get HTTP 429 from the API
+## API 返回 HTTP 429
 
-You crossed a rate limit. The default is 300 requests per minute, and some routes are
-much tighter. Wait a minute and slow down. Media routes do not count. See
-[Rate limits](/docs-stampdex/zh-cn/api/rate-limits/).
+您超出了频率限制。默认为每分钟 300 次请求，有些路由要严格得多。请等待一分钟并放慢速度。媒体路由不计入。请参阅[频率限制](/docs-stampdex/zh-cn/api/rate-limits/)。
 
-## My browser application cannot call the API
+## 我的浏览器应用无法调用 API
 
-Cross-origin browser access is allow-listed rather than open, so an arbitrary origin
-will not get a cross-origin response from the JSON API. Call it from your own backend.
-Media routes are the exception and are served to any origin.
+浏览器跨源访问采用白名单，而不是完全开放，因此任意来源都不会从 JSON API 得到跨源响应。请从您自己的后端调用。媒体路由是例外，对任何来源都提供服务。
 
-## My payment confirmed but the order is not Filled
+## 我的付款已确认，但订单还不是 Filled（已成交）
 
-Settlement waits for the payment to confirm, for the token balance to be verified, and
-then for two blocks of depth on the settlement transaction. This usually resolves on its
-own within a few blocks. The fastest way to see where it actually is:
+结算要等待付款确认、代币余额得到核实，然后还要等待结算交易达到两个区块的深度。这通常会在几个区块内自行完成。要查看它实际进行到哪一步，最快的方法是：
 
 ```bash frame=none
 curl https://stamp.api.bitcoinuniverse.io/api/v1/indexer/orders/ORDER_ID
 ```
 
-Five steps, each with a status. See
-[Settlement lifecycle](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/).
+共五个步骤，每一步都有状态。请参阅[结算生命周期](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)。
 
-## An order shows Failed
+## 订单显示 Failed（失败）
 
-The payment confirmed but the index did not show the expected token balance in time.
-Your BTC stays in the listing's escrow address; it is not lost. See
-[Recovery](/docs-stampdex/zh-cn/concepts/recovery/).
+付款已确认，但索引没有及时显示预期的代币余额。您的 BTC 仍在该挂单的托管地址中，没有丢失。请参阅[恢复](/docs-stampdex/zh-cn/concepts/recovery/)。
 
-## A listing I wanted disappeared
+## 我想要的挂单不见了
 
-Either it sold, or a collateral check proved it invalid and removed it. "Could not
-verify the seller collateral right now" is a third thing: the index did not answer, and
-the fill was blocked rather than guessed at. Try again in a few minutes.
+要么它已售出，要么抵押检查证明它无效并将其移除。"Could not verify the seller collateral right now"（目前无法核实卖方抵押）是第三种情况：索引没有响应，因此系统阻止了成交，而没有靠猜测处理。请过几分钟再试。
 
-## I cannot list, cancel, or mint with my wallet
+## 我的钱包无法挂单、取消或铸造
 
-Some wallets expose nothing that performs those actions here, and StampDEX hides the
-action rather than showing a button that fails. OKX Wallet cannot list, cancel, or
-mint. Nobody can open or close a dispenser through Leather, Xverse, or OKX Wallet. See
-[Wallets](/docs-stampdex/zh-cn/reference/wallets/).
+有些钱包没有提供在这里执行这些操作的功能，StampDEX 会隐藏该操作，而不是显示一个会失败的按钮。OKX Wallet 不能挂单、取消或铸造。任何人都无法通过 Leather、Xverse 或 OKX Wallet 开启或关闭 Counterparty 分发器。请参阅[钱包](/docs-stampdex/zh-cn/reference/wallets/)。
 
-## My wallet signed but nothing happened
+## 我的钱包签了名，但什么都没发生
 
-Signing a message and signing a transaction are different. A mutation asks for a short
-message signature first, and that signature by itself moves nothing. If the action then
-failed, the challenge may have expired: challenges live five minutes and work once.
-Retry the action from the start.
+签署消息和签署交易是两回事。变更类操作会先请求一次简短的消息签名，而该签名本身不会转移任何东西。如果操作随后失败，可能是质询已过期：质询的有效期为五分钟，且只能使用一次。请从头重试该操作。
 
-## A stamp image does not load
+## Stamp 图片无法加载
 
-Some stamps reference media the index cannot serve, and some are large files. StampDEX
-shows a labelled missing-media state rather than a broken image. The raw bytes are still
-on the Bitcoin chain, and the stamp page links the transaction.
+有些 Stamps 引用了索引无法提供的媒体，有些则文件很大。StampDEX 会显示带有说明的媒体缺失状态，而不是一张损坏的图片。原始字节仍在比特币链上，Stamp 页面也附有该交易的链接。
 
-## A stamp I delisted has not come back
+## 我下架的 Stamp 还没有回来
 
-Closing a Counterparty 分发器 has a cooldown before the asset returns. It is protocol
-behaviour and nothing at the marketplace layer can shorten it. See
-[List and unlist a stamp](/docs-stampdex/zh-cn/guides/list-a-stamp/).
+关闭分发器后，资产要经过冷却期才会返回。这是 Counterparty 协议的行为，交易市场这一层没有任何办法缩短它。请参阅[上架和下架 Stamp](/docs-stampdex/zh-cn/guides/list-a-stamp/)。
 
-## A dispenser purchase would not build
+## 分发器购买交易无法构建
 
-If the data needed to describe the transaction's inputs could not be recovered, no
-signable transaction is offered and you get a warning instead. That refusal is
-deliberate: a transaction your wallet could not inspect is not one you should sign.
-Try again later.
+如果无法恢复描述交易输入所需的数据，系统就不会提供可签名的交易，而是向您显示警告。这种拒绝是有意为之：您的钱包无法检查的交易，就不是您应该签署的交易。请稍后再试。
 
-## Something else
+## 其他问题
 
-Open a [GitHub issue](https://github.com/bitcoinuniverseio/stampdex/issues) with what
-you did, what you expected, and what happened. For a suspected security problem, email
-`legal@bitcoinuniverse.io` instead.
+请提交 [GitHub issue](https://github.com/bitcoinuniverseio/stampdex/issues)，说明您做了什么、预期结果是什么、实际发生了什么。如果是疑似安全问题，请改为发送邮件至 `legal@bitcoinuniverse.io`。

@@ -1,6 +1,6 @@
 ---
 title: API 快速接入指南
-description: 五分钟内完成第一个 StampDEX API 请求，获取最新市场与订单状态。
+description: "StampDEX 公开只读 API：基础 URL、第一个请求、哪些不需要密钥、哪些需要钱包签名，以及 CORS 对浏览器调用方的影响。"
 source:
   path: backend API surface, app setup, throttler configuration
   verified: "2026-09-01"
@@ -15,28 +15,19 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-:::note
-本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/api/quickstart/)
-:::
+StampDEX API 提供的数据与网站显示的相同。读取路由不需要密钥，也不需要账户。
 
+**基础 URL：** `https://stamp.api.bitcoinuniverse.io`
 
+几乎所有路由都位于 `/api/v1/` 之下。健康状态和版本接口不带该前缀也能响应。
 
-The StampDEX API serves the same data the site shows. Read routes need no key and no
-account.
-
-**Base URL:** `https://stamp.api.bitcoinuniverse.io`
-
-Almost every route lives under `/api/v1/`. Health and version also answer without the
-prefix.
-
-## Your first request
+## 您的第一个请求
 
 ```bash frame=none
 curl "https://stamp.api.bitcoinuniverse.io/api/v1/market/tokens?limit=2"
 ```
 
-You get JSON with a `data` array of SRC-20 tokens. Each token carries its market
-numbers and a `sources` object naming where each number came from:
+您会收到 JSON，其中的 `data` 数组包含 SRC-20 代币。每个代币都带有市场数字，以及一个 `sources` 对象，写明每个数字来自哪里：
 
 ```json
 {
@@ -54,63 +45,47 @@ numbers and a `sources` object naming where each number came from:
 }
 ```
 
-A field the source did not answer is absent or null, never 0. Render null as unknown.
-See [Unknown is not zero](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/).
+来源没有给出答案的字段会缺失或为 null，绝不会是 0。请把 null 显示为未知。请参阅[未知不等于零](/docs-stampdex/zh-cn/concepts/unknown-is-not-zero/)。
 
-## What needs no authentication
+## 哪些不需要身份验证
 
-Everything on the [market](/docs-stampdex/zh-cn/api/market/),
-[stamps](/docs-stampdex/zh-cn/api/stamps/), [media](/docs-stampdex/zh-cn/api/media/), and
-[status](/docs-stampdex/zh-cn/api/status/) pages, plus reading orders.
+[市场](/docs-stampdex/zh-cn/api/market/)、[Stamps](/docs-stampdex/zh-cn/api/stamps/)、[媒体](/docs-stampdex/zh-cn/api/media/)和[状态](/docs-stampdex/zh-cn/api/status/)页面上的所有内容，以及读取订单。
 
-## What needs a wallet signature
+## 哪些需要钱包签名
 
-There are no API keys and no accounts. Two signature schemes exist, both proving
-control of a Bitcoin address:
+没有 API 密钥，也没有账户。共有两种签名方案，都用来证明您控制某个比特币地址：
 
-**A read-scope proof** for a handful of seller-only diagnostics, sent in a single
-header. It is a signed message naming the scope, the address, and an issue time, and it
-is valid for ten minutes.
+**只读范围证明**，用于少数仅限卖方的诊断接口，通过单个请求头发送。它是一条已签名的消息，写明范围、地址和签发时间，有效期为十分钟。
 
-**A one-time action challenge** for every mutation. You request a challenge, your
-wallet signs the message it returns, and you send the mutation with four headers
-carrying the address, the signature, the challenge id, and the nonce. The challenge
-names the action and a hash of the exact request body, expires in five minutes, and can
-be consumed once. Changing the body after signing invalidates it.
+**一次性操作挑战（challenge）**，用于每个写操作。您请求一个挑战，钱包对返回的消息签名，然后您发送写操作请求，并带上四个请求头：地址、签名、挑战 id 和 nonce。挑战写明操作和确切请求体的哈希，五分钟后过期，并且只能使用一次。签名后更改请求体会使其失效。
 
-Mutations build transactions your wallet must sign. Nothing moves without your
-signature. See [Orders endpoints](/docs-stampdex/zh-cn/api/orders/).
+写操作会构建必须由您的钱包签名的交易。没有您的签名，任何资产都不会移动。请参阅[订单接口](/docs-stampdex/zh-cn/api/orders/)。
 
-## Calling from a browser
+## 从浏览器调用
 
-Cross-origin browser access is allow-listed, not open. Server-to-server calls work
-normally; a page on an arbitrary origin will not get a cross-origin response from the
-JSON API. Stamp media routes are the exception and are served to any origin.
+跨源浏览器访问采用允许列表，并不对所有来源开放。服务器到服务器的调用可以正常工作；任意来源的页面则无法从 JSON API 获得跨源响应。Stamp 媒体路由是例外，它们向任意来源提供内容。
 
-If you are building a browser application, proxy the JSON API through your own backend.
+如果您在构建浏览器应用，请通过自己的后端代理 JSON API。
 
-## Limits
+## 限制
 
-- 300 requests per minute, with tighter limits on specific routes. See
-  [Rate limits](/docs-stampdex/zh-cn/api/rate-limits/).
-- Media routes do not count against the limit.
-- JSON responses over 1 KB are compressed when your client sends `Accept-Encoding`.
+- 每分钟 300 次请求，部分路由的限制更严格。请参阅[频率限制](/docs-stampdex/zh-cn/api/rate-limits/)。
+- 媒体路由不计入限制。
+- 如果您的客户端发送 `Accept-Encoding`，超过 1 KB 的 JSON 响应会被压缩。
 
-## Health and version
+## 健康状态与版本
 
 ```bash frame=none
 curl https://stamp.api.bitcoinuniverse.io/api/version
 ```
 
-Returns the exact deployed commit, release id, runtime, and build timestamp.
-`/api/health` reports process and database readiness and answers HTTP 503 when the
-database is unavailable. See [Status and version](/docs-stampdex/zh-cn/api/status/).
+返回确切的已部署提交、发布 id、运行时和构建时间戳。`/api/health` 报告进程和数据库是否就绪，数据库不可用时返回 HTTP 503。请参阅[状态与版本](/docs-stampdex/zh-cn/api/status/)。
 
-## Where next
+## 接下来看什么
 
-- [Rate limits](/docs-stampdex/zh-cn/api/rate-limits/)
-- [Market endpoints](/docs-stampdex/zh-cn/api/market/)
-- [Stamps endpoints](/docs-stampdex/zh-cn/api/stamps/)
-- [Orders endpoints](/docs-stampdex/zh-cn/api/orders/)
-- [Media endpoints](/docs-stampdex/zh-cn/api/media/)
-- [Worked examples](/docs-stampdex/zh-cn/api/examples/)
+- [频率限制](/docs-stampdex/zh-cn/api/rate-limits/)
+- [市场接口](/docs-stampdex/zh-cn/api/market/)
+- [Stamps 接口](/docs-stampdex/zh-cn/api/stamps/)
+- [订单接口](/docs-stampdex/zh-cn/api/orders/)
+- [媒体接口](/docs-stampdex/zh-cn/api/media/)
+- [调用示例](/docs-stampdex/zh-cn/api/examples/)
