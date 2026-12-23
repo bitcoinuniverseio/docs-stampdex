@@ -161,11 +161,6 @@ starlight-toc a[aria-current='true'] { color: var(--sl-color-text-accent); }
   }
 }
 
-@media (max-width: 22rem) {
-  :root { --sl-nav-height: 7rem; }
-  starlight-menu-button button { top: var(--sl-nav-pad-y); }
-}
-
 /* The header navigation replaces the drawer from the desktop breakpoint. */
 @media (min-width: 60rem) and (max-width: 69.999rem) {
   :root { --sl-nav-height: 6.65rem; }
@@ -175,6 +170,8 @@ starlight-toc a[aria-current='true'] { color: var(--sl-color-text-accent); }
 /* The drawer button matches the search button: outlined on the dark header,
  * not a bright disc that outweighs the logo. */
 starlight-menu-button button {
+  align-items: center;
+  justify-content: center;
   background: var(--sd-nav);
   color: var(--sd-ink-inverse);
   border: 1px solid var(--sd-muted-inverse);
@@ -191,4 +188,19 @@ starlight-menu-button[aria-expanded='true'] button {
  * keeps only the logo, search and menu button. */
 @media (max-width: 49.999rem) {
   .sd-header-tools { display: none !important; }
+}
+
+/* The page frame already draws the bar, its line and its edge. The row inside
+ * it must not draw a second, narrower set. */
+.header .sd-header {
+  background: none;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+/* One row: the logo, search and menu button share a centre line. */
+@media (max-width: 59.999rem) {
+  header.header {
+    padding-block: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2) 0;
+  }
 }
