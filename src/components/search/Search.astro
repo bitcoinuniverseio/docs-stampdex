@@ -164,8 +164,8 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       question: 'Who holds funds during a StampDEX trade?',
       answer: 'For an SRC-20 trade, StampDEX does. You pay into an escrow address that StampDEX controls. The seller is paid when the tokens are delivered to you. For a stamp purchase, nobody does: you pay the seller\u2019s dispenser directly.',
       citations: [
-        { label: 'Concepts: Custody', url: '/docs-stampdex/concepts/custody/', release: 'v1.0.0' },
-        { label: 'Order Lifecycle', url: '/docs-stampdex/concepts/order-lifecycle/', release: 'v1.0.0' }
+        { label: 'Concepts: Custody', url: '/docs-stampdex/concepts/custody/' },
+        { label: 'Order Lifecycle', url: '/docs-stampdex/concepts/order-lifecycle/' }
       ]
     },
     {
@@ -173,7 +173,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       question: 'What are the fees on StampDEX?',
       answer: 'SRC-20 trades incur a 1.5% service fee per party (buyer and seller), with a minimum of 500 satoshis each, collected to a dedicated fee address. PSBT mint/deploy/transfer actions require a flat 1,500 satoshi builder fee alongside standard Bitcoin network miner fees.',
       citations: [
-        { label: 'Reference: Fees', url: '/docs-stampdex/reference/fees/', release: 'v1.0.0' }
+        { label: 'Reference: Fees', url: '/docs-stampdex/reference/fees/' }
       ]
     },
     {
@@ -181,8 +181,8 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       question: 'Which wallets are supported by StampDEX?',
       answer: 'Docs list Universe Wallet, UniSat, Leather, Xverse, and OKX Wallet. Check the wallet table for each action and network. These entries do not prove a completed trade.',
       citations: [
-        { label: 'Reference: Wallets', url: '/docs-stampdex/reference/wallets/', release: 'v1.0.0' },
-        { label: 'Capability Matrix', url: '/docs-stampdex/reference/capability-matrix/', release: 'v1.0.0' }
+        { label: 'Reference: Wallets', url: '/docs-stampdex/reference/wallets/' },
+        { label: 'Capability Matrix', url: '/docs-stampdex/reference/capability-matrix/' }
       ]
     },
     {
@@ -190,7 +190,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       question: 'How do I cancel a listing?',
       answer: 'Sellers can cancel an open listing at any time before buyer matching occurs. The tokens never left the seller\u2019s wallet, so nothing has to be returned.',
       citations: [
-        { label: 'Guides: Cancel a Listing', url: '/docs-stampdex/guides/cancel-a-listing/', release: 'v1.0.0' }
+        { label: 'Guides: Cancel a Listing', url: '/docs-stampdex/guides/cancel-a-listing/' }
       ]
     },
     {
@@ -198,7 +198,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
       question: 'Can I change the price of an existing listing?',
       answer: 'Direct price editing cancels the existing order and creates a fresh listing at the new price in one coordinated flow. Old orders cannot be amended in-place on Bitcoin.',
       citations: [
-        { label: 'Guides: Change Listing Price', url: '/docs-stampdex/guides/change-a-listing-price/', release: 'v1.0.0' }
+        { label: 'Guides: Change Listing Price', url: '/docs-stampdex/guides/change-a-listing-price/' }
       ]
     },
   ];
@@ -408,7 +408,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
           ${qaMatch.citations
             .map(
               (c) =>
-                `<a href="${c.url}" class="sd-citation-link">${c.label} <span class="sd-release-tag">${c.release}</span></a>`
+                `<a href="${c.url}" class="sd-citation-link">${c.label}</a>`
             )
             .join(' ')}
         `;
@@ -747,13 +747,6 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
   }
   :root[data-theme='dark'] :global(.sd-citation-link:hover) {
     color: var(--sd-brand-accent);
-  }
-  :global(.sd-release-tag) {
-    font-family: var(--sd-mono);
-    font-size: 0.65rem;
-    background: var(--sd-inset);
-    padding: 0.05rem 0.3rem;
-    border-radius: var(--sd-r-sm);
   }
 
   /* Results */
