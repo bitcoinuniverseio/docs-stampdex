@@ -37,8 +37,9 @@ Not for SRC-20 trades, and it does not claim to be. See
 
 ## What does StampDEX charge?
 
-1.5% per side of an SRC-20 trade or an Atomic stamp sale, so 3% in total.
-A flat 1,500 sats on a mint, deploy, or transfer. Nothing on a dispenser
+1.5% per side of a sale: SRC-20, Atomic stamps, names, auctions, and item offers.
+That is 3% in total.
+A flat 1,500 sats on a mint, single or bulk, a deploy, or a transfer. Nothing on a dispenser
 purchase beyond its price. Network fees go to miners. See
 [Fees](/docs-stampdex/reference/fees/).
 

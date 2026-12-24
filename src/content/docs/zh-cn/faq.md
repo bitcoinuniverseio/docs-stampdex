@@ -31,7 +31,7 @@ lastReviewedBy: docs-stampdex maintainers
 
 ## StampDEX 收取哪些费用？
 
-SRC-20 交易和 Atomic Stamp 出售每一方收取 1.5%，因此合计为 3%。铸造、部署或转账固定收取 1,500 sat。通过分发器购买 Stamp 时，除标价外不收取任何费用。网络费归矿工所有。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
+SRC-20、Atomic Stamp、域名、拍卖和物品报价的每一方收取 1.5%，合计为 3%。铸造（单次或批量）、部署或转账固定收取 1,500 sat。通过分发器购买 Stamp 时，除标价外不收取任何费用。网络费归矿工所有。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
 ## 最低成交额是多少？
 
