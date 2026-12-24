@@ -16,9 +16,14 @@ lastReviewedBy: docs-stampdex maintainers
 ---
 
 import ProductShot from '../../../../components/screens/ProductShot.astro';
+import WalletApprovals from '../../../../components/WalletApprovals.astro';
 
 **适合**：拥有受支持钱包的交易者。
 **目标**：以已知的总价，获得一定数量的 SRC-20 代币。
+
+:::caution[暂时停用]
+StampDEX 目前还无法检查 SRC-20 交易所用的比特币中存有哪些资产，因此会在付款之前拒绝购买。
+:::
 
 **安全**：您的 BTC 会在代币到达之前离开您的钱包，其间存放在由 StampDEX 控制的托管中。请先阅读[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)。这是在这里购买时最需要理解的一件事。
 
@@ -33,14 +38,18 @@ import ProductShot from '../../../../components/screens/ProductShot.astro';
 1. **打开代币页面**。可以从市场面板进入，也可以直接访问 `stampdex.fun/trade/src20/<ticker>/<deploy transaction>`。请确认部署交易和区块与您研究过的代币一致。
 2. **选择挂单**。订单簿展示真实的已签名挂单，包括数量、单价（每个代币多少 sat）和总价。单价乘以数量始终等于总价。
 3. **审查交易**。在您的钱包打开之前，StampDEX 会展示数量、价格、合并为一行的全部费用，以及您要支付的金额。这三项加起来对得上。您的 BTC 会进入由 StampDEX 控制的交易地址，只有当代币到达您手中时才会放款给卖方。连接钱包窗口在 **Mainnet · your keys stay in your wallet**（主网 · 您的密钥留在您的钱包中）下方说明了这一点，付款步骤会再次提示：**StampDEX holds your BTC until delivery**（在交付之前，StampDEX 会持有您的 BTC。）
-4. **在钱包中签名**。您的钱包会显示同一笔交易。请对照审查面板进行核对。请参阅[签名前审查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)。如果数字不同，请拒绝并报告。
+4. **在钱包中确认**。钱包会询问四次，如下图所示。显示付款时，请对照审查面板进行核对。请参阅[签名前审查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)。如果数字不同，请拒绝并报告。
 5. **等待**。您的付款得到确认，代币余额对照索引得到核实，然后结算程序交付代币。订单页面会列出每个状态和每个交易 ID。
+
+<WalletApprovals trade="buy">
+  只有一次确认会签署付款。拒绝前三次中的任何一次，都不会发送任何款项。
+</WalletApprovals>
 
 ## 预期结果
 
 <ProductShot id="buy-review" />
 
-订单变为 **Filled**（已成交）。您持有代币，卖方获得总价减去其服务费后的金额，服务费在结算交易中显示为单独的输出。
+订单变为 **Sold**（已成交）。您持有代币，卖方获得总价减去其服务费后的金额，服务费在结算交易中显示为单独的输出。
 
 ## 如何核实
 
@@ -62,7 +71,7 @@ import ProductShot from '../../../../components/screens/ProductShot.astro';
 | "Listing is no longer valid: seller collateral UTXO has been spent"（挂单不再有效：卖方抵押 UTXO 已被花费） | 卖方花费了支撑该挂单的输出 | 该挂单会自动移除。请选择其他挂单 |
 | "The seller no longer holds ..."（卖方不再持有……） | 卖方转走了代币 | 该挂单会自动移除。您的资产没有任何移动 |
 | "Could not verify the seller collateral right now"（目前无法核实卖方抵押） | 无法连接索引。这与挂单无效不同 | 等待几分钟后重试 |
-| 订单停留在 Awaiting transfer（等待转账） | 比特币确认时间会随费率变化 | 关注确认进度。您无需再做任何事 |
+| 订单停留在 **Settling**（结算中） | 比特币确认时间会随费率变化 | 关注确认进度。您无需再做任何事 |
 | 订单显示 **Failed**（失败） | 付款已确认，但预期的代币余额未能在宽限期内得到核实 | 您的 BTC 在该挂单的托管中。请参阅[恢复](/docs-stampdex/zh-cn/concepts/recovery/) |
 
 ## 恢复途径

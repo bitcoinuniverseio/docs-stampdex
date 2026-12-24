@@ -15,6 +15,8 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
+import WalletApprovals from '../../../../components/WalletApprovals.astro';
+
 **适合**：拥有受支持钱包的 Stamp 所有者。
 **目标**：开启一个以您设定的价格持有您的 Stamp 的 Counterparty 分发器，或者再次关闭该分发器。
 
@@ -33,11 +35,19 @@ lastReviewedBy: docs-stampdex maintainers
 3. **审查交易**。交易由 StampDEX 构建，然后在您的钱包中签名。
 4. 交易确认后，分发器即开启，Stamp 以您的标价上架。
 
+<WalletApprovals trade="stamp-list">
+  拒绝任何一次，都不会上架。
+</WalletApprovals>
+
 ## 下架步骤
 
 1. 从 Stamp 页面或您的分发器列表中找到您的分发器。
 2. 选择关闭它。StampDEX 会构建关闭交易。
 3. 签名，然后等待确认。
+
+<WalletApprovals trade="stamp-unlist">
+  拒绝任何一次，Stamp 都会保持上架。
+</WalletApprovals>
 
 ## 预期结果
 
