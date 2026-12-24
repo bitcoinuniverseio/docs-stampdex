@@ -85,8 +85,8 @@
     },
     {
       "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
-      "docsCommit": "21b30ab",
-      "capturedAt": "2026-12-22T21:05:00Z",
+      "docsCommit": "23a3aa8",
+      "capturedAt": "2026-12-24T00:10:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "historical",
@@ -106,13 +106,13 @@
       "maxAgeDays": 30,
       "category": "trade",
       "mask": [],
-      "alt": "The DOGE token page in the dark theme: token artwork, reference price, holders, listings and supply across the top, a price history chart, market activity, and a Buy or Sell panel on the right.",
-      "caption": "A token page: price, chart, activity and the trade."
+      "alt": "The DOGE token page in the dark theme: token artwork, reference price, holders, listings and supply across the top, a chart of completed sales with volume, market activity, and a Buy or Sell panel on the right.",
+      "caption": "A token page: price, sales, activity and the trade."
     },
     {
       "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
-      "docsCommit": "21b30ab",
-      "capturedAt": "2026-12-22T21:05:00Z",
+      "docsCommit": "23a3aa8",
+      "capturedAt": "2026-12-24T00:10:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "historical",
@@ -132,13 +132,13 @@
       "maxAgeDays": 30,
       "category": "themes",
       "mask": [],
-      "alt": "The DOGE token page in the light theme, with the price chart, market activity and the Buy or Sell panel.",
+      "alt": "The DOGE token page in the light theme, with the sales chart, market activity and the Buy or Sell panel.",
       "caption": "The token page in the light theme."
     },
     {
       "appCommit": "d3cacbcae3e1dee6f06163ac4500c6e43adc794f",
-      "docsCommit": "21b30ab",
-      "capturedAt": "2026-12-22T21:05:00Z",
+      "docsCommit": "23a3aa8",
+      "capturedAt": "2026-12-24T00:10:00Z",
       "locale": "en",
       "authenticated": false,
       "lifecycle": "historical",
@@ -158,7 +158,7 @@
       "maxAgeDays": 30,
       "category": "mobile",
       "mask": [],
-      "alt": "The DOGE token page on a phone in the dark theme: artwork, reference price and key facts, then the price chart and the Buy or Sell panel stacked below.",
+      "alt": "The DOGE token page on a phone in the dark theme: artwork, reference price and key facts, then the sales chart and the Buy or Sell panel stacked below.",
       "caption": "The token page on a phone."
     },
     {

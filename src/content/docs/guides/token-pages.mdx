@@ -3,7 +3,7 @@ title: Token pages
 description: "How a StampDEX token page is addressed, what it shows, and the seven states the deployment gate can be in before it will show you a tradeable market."
 source:
   path: frontend route manifest, deployment resolution
-  verified: "2026-12-22"
+  verified: "2026-12-24"
 contentType: reference
 audiences: [traders, collectors, developers]
 products: [src20, stamps]
@@ -33,7 +33,7 @@ tab title and the shared card describe, and the link a market row opens. Send it
 somebody and they open the token you were looking at.
 <ProductShot
   id="token-desktop-dark"
-  alt="The DOGE token page in the dark theme: token artwork, reference price, holders, listings and supply across the top, a price history chart, market activity, and a Buy or Sell panel on the right."
+  alt="The DOGE token page in the dark theme: token artwork, reference price, holders, listings and supply across the top, a chart of completed sales with volume, market activity, and a Buy or Sell panel on the right."
   caption="A token page. Price and facts on top, the chart and activity on the left, the trade on the right."
 />
 
@@ -51,7 +51,7 @@ Only `resolved` and `replace` open a market.
 | `resolved` | The URL named a transaction the index confirms | The trading terminal |
 | `replace` | The ticker has exactly one deployment | The address changes to the long form and the market opens |
 | `choose` | More than one deployment claims the ticker | Each deployment with its transaction, block, and creator. No market |
-| `unknown` | The index answered and holds no deployment for this ticker | Nothing to price, nothing to trade |
+| `unknown` | The index answered and holds no deployment for this ticker, and nobody has it listed | Nothing to price, nothing to trade |
 | `unavailable` | The index did not answer | The page with recorded prices and activity, and a retry. Nothing can be signed until the token is confirmed |
 | `mismatch` | The transaction belongs to a different ticker | A link to that ticker. No market |
 
@@ -67,8 +67,10 @@ one deployment.
 - **Buy and Sell.** Real signed listings, sorted by unit price ascending. Every
   listing's unit price times its amount equals its total; the API refuses to serve one
   where that does not hold. A listing marked **Not ready** cannot be filled yet.
-- **Price history.** Recorded prices only. StampDEX does not interpolate a curve for a
-  token with sparse trades, so a thin market draws a thin chart.
+  **Selling is paused** means StampDEX cannot confirm the token right now.
+- **Sales.** One dot for each completed sale, at its real time and price, with the volume
+  below. Asking prices are never drawn, and nothing joins the dots. If a source is away,
+  the chart says that some sales did not load.
 - **Market activity.** Listings, sales, and cancellations, newest first.
 - **Token details.** Open it for the deployment transaction, block, date, and creator,
   and the source of each figure. While the index is away, one line says the details are
