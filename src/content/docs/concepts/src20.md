@@ -62,15 +62,13 @@ encrypted, never returned by any API, and nulled when a draft expires.
 
 | Rule | Value |
 | --- | --- |
-| Minimum trade total | 2,000 sats |
+| Minimum trade total | 10,967 sats |
 | Amount and unit price | Positive integers, and their product must stay exact |
 | Anchor UTXO | The seller needs a small marker output. StampDEX builds one if you have none |
 | Unsigned draft lifetime | 30 minutes |
 | Buyer lock lifetime | 30 minutes |
 
-A trade at the 2,000 sat minimum pays 500 sats of service fee from each side, because
-the per-side floor dominates at that size. Read [Fees](/docs-stampdex/reference/fees/)
-before listing anything small.
+Each side pays a 1.5% service fee. See [Fees](/docs-stampdex/reference/fees/).
 
 ## What is not available for SRC-20
 

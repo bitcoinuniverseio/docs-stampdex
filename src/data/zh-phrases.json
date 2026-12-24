@@ -521,7 +521,7 @@
   "Two signatures, and a short time when nobody can buy it. A stamp also pays a network fee to close and to open its dispenser.": "两次签名，以及一段无人可以购买的短暂时间。Stamp 关闭和开启分发器时，还需支付网络费。",
   "The escrow pays what it holds: the buyer’s payment, now together with the tokens. StampDEX holds the key and signs this transaction.": "托管支付它所保管的资产：买方的付款，以及已到达的代币。StampDEX 持有密钥，并签署这笔交易。",
   "The listing total minus the seller’s service fee. This output pays to an address the seller controls.": "挂单总额减去卖方服务费。此输出付给由卖方控制的地址。",
-  "The buyer’s and the seller’s service fees together, in one output. Each is 1.5%, and at least 500 sats.": "买方与卖方的服务费合并为一个输出。各为 1.5%，且最低 500 sats。",
+  "The buyer’s and the seller’s service fees together, in one output. Each is 1.5%.": "买方与卖方的服务费合并为一个输出。各为 1.5%。",
   "Output: the buyer": "输出：买方",
   "the buyer": "买方",
   "A tiny output that says who receives the tokens. The amount of tokens is in the transfer data, not in these sats.": "一个很小的输出，标明谁收到代币。代币数量写在转账数据中，而不是这些 sats。",

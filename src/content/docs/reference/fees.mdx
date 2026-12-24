@@ -1,6 +1,6 @@
 ---
 title: Fees
-description: Every fee StampDEX charges, who pays it, how the network fee is estimated, and a worked example including the case where the minimum dominates.
+description: Every fee StampDEX charges, who pays it, how the network fee is estimated, the smallest sale, and a worked example.
 source:
   path: src20 marketplace service fee constants, src20 PSBT service, mempool fee normalisation
   verified: "2026-09-01"
@@ -19,8 +19,7 @@ lastReviewedBy: docs-stampdex maintainers
 import FeeExplorer from '../../../components/explainers/FeeExplorer.astro';
 
 
-Every fee is stated before you sign. There are no hidden fees. There is one fee that
-surprises people: the minimum on small trades.
+There are no hidden fees. An SRC-20 trade costs 1.5% per side, at every size.
 
 ## SRC-20 marketplace trades
 
@@ -28,28 +27,27 @@ surprises people: the minimum on small trades.
 
 | Fee | Amount | Who pays |
 | --- | --- | --- |
-| Service fee | 1.5% of the trade total, with a 500 sat minimum, **per side** | The buyer pays one, the seller pays one |
+| Service fee | 1.5% of the trade total, rounded to the nearest sat, **per side** | The buyer pays one, the seller pays one |
 | Network fee | Set by the fee rate you choose, in sat/vB | Whoever signs the transaction that pays it |
 
 Both sides pay, so **a trade carries 3% in total**. The seller's side is deducted from
 their payment; the buyer's side is funded by the extra sats the buyer sends. The two
 fees are paid together as a single output in the settlement transaction.
 
-### The minimum dominates on small trades
+### The smallest sale
 
-The 500 sat floor is per side, and the smallest trade StampDEX will list is 2,000 sats.
+A listing must total at least **10,967 sats**. Both fees are paid as one output, and
+below that price the output is too small for the Bitcoin network to pass on.
 
 | Trade total | Buyer fee | Seller fee | Total fee | As a share of the trade |
 | --- | --- | --- | --- | --- |
-| 2,000 sats | 500 | 500 | 1,000 | 50% |
-| 20,000 sats | 500 | 500 | 1,000 | 5% |
-| 33,334 sats | 500 | 500 | 1,000 | 3% |
+| 10,967 sats | 165 | 165 | 330 | 3% |
+| 20,000 sats | 300 | 300 | 600 | 3% |
 | 100,000 sats | 1,500 | 1,500 | 3,000 | 3% |
 | 460,000 sats | 6,900 | 6,900 | 13,800 | 3% |
 
-Above roughly 33,334 sats the percentage takes over and the all-in cost settles at 3%.
-Below it, the floor is what you are paying. This is arithmetic, not a penalty, but it is
-worth knowing before you list something small.
+An older listing keeps the fee it was signed with: 1.5% per side, and at least 500 sats
+per side.
 
 ## SRC-20 mint, deploy, and transfer
 

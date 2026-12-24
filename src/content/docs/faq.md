@@ -37,16 +37,15 @@ Not for SRC-20 trades, and it does not claim to be. See
 
 ## What does StampDEX charge?
 
-1.5% per side of an SRC-20 trade with a 500 sat minimum per side, so 3% in total.
+1.5% per side of an SRC-20 trade, so 3% in total.
 A flat 1,500 sats on a mint, deploy, or transfer. Nothing on a stamp purchase beyond
 the dispenser price. Network fees go to miners. See
 [Fees](/docs-stampdex/reference/fees/).
 
-## Why is the fee 50% on a tiny trade?
+## What is the smallest sale?
 
-Because the 500 sat minimum per side dominates below about 33,000 sats, and the
-smallest listing allowed is 2,000 sats. The table in [Fees](/docs-stampdex/reference/fees/)
-shows exactly where the floor stops mattering.
+10,967 sats for the whole listing. Below that, the fee output is too small for the
+Bitcoin network to pass on. See [Fees](/docs-stampdex/reference/fees/).
 
 ## Can I change the price of a listing?
 

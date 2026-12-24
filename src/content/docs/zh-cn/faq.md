@@ -31,11 +31,11 @@ lastReviewedBy: docs-stampdex maintainers
 
 ## StampDEX 收取哪些费用？
 
-SRC-20 交易每一方收取 1.5%，每一方最低 500 sat，因此合计为 3%。铸造、部署或转账固定收取 1,500 sat。购买 Stamp 时，除分发器标价外不收取任何费用。网络费归矿工所有。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
+SRC-20 交易每一方收取 1.5%，因此合计为 3%。铸造、部署或转账固定收取 1,500 sat。购买 Stamp 时，除分发器标价外不收取任何费用。网络费归矿工所有。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
-## 为什么很小的交易费用会高达 50%？
+## 最低成交额是多少？
 
-因为交易额低于约 33,000 sat 时，每一方 500 sat 的最低收费占了主导，而允许的最小挂单是 2,000 sat。[费用](/docs-stampdex/zh-cn/reference/fees/)页面中的表格准确列出了最低收费从哪里开始不再起作用。
+整个挂单至少 10,967 sat。低于这个价格时，费用输出太小，比特币网络不会转发。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
 ## 我可以更改挂单的价格吗？
 
