@@ -58,8 +58,19 @@ shows.
 
 ## Bitcoin Stamps
 
-**No StampDEX fee.** A stamp purchase pays the dispenser's asking rate and the Bitcoin
-network fee. Opening and closing a dispenser pays only the network fee.
+| Sale | StampDEX fee |
+| --- | --- |
+| Atomic listing | 1.5% per side |
+| Dispenser | None |
+
+On Atomic the buyer adds 1.5% to the price and the seller receives the price less 1.5%.
+An older listing keeps the fee it was signed with.
+
+A dispenser purchase pays the asking rate and the Bitcoin network fee. Opening and
+closing a dispenser pays only the network fee.
+
+Preparing a stamp for Atomic can also cost XCP. Counterparty sets that amount, and
+StampDEX shows it before you sign.
 
 ## Where the service fee goes
 
