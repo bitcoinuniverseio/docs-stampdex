@@ -15,8 +15,15 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
+import WalletApprovals from '../../../components/WalletApprovals.astro';
+
 **For:** a holder with a supported wallet.
 **Goal:** a live listing on the book at your exact price.
+
+:::caution[Paused for now]
+StampDEX cannot check yet what the coins in an SRC-20 trade hold, so it refuses listings
+before anything is listed.
+:::
 
 **Safety:** your tokens stay in your wallet until a buyer pays. Your signature lets that
 sale move them into escrow then. Keep the tokens there while the listing is live: if you
@@ -45,13 +52,17 @@ signature, so nobody else can cancel or alter your listing.
    rest of your wallet stays free while the listing sits on the book.
 5. **The listing goes live** at your exact price.
 
+<WalletApprovals trade="sell">
+  Refuse any of them and nothing is listed. A missing marker output adds its own approvals.
+</WalletApprovals>
+
 StampDEX checks the signed transaction against a structural fingerprint of the one it
 prepared, and the escrow addresses are read from the stored draft rather than accepted
 from the browser. A transaction that does not match is refused rather than published.
 
 ## Expected result
 
-An order in state **Open**, visible on the book and in your
+An order marked **For sale**, visible on the book and in your
 [portfolio](/docs-stampdex/guides/portfolio/), with your amount and your price.
 
 ## How to verify

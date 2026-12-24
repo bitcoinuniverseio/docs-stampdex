@@ -15,8 +15,14 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
+import WalletApprovals from '../../../../components/WalletApprovals.astro';
+
 **适合**：拥有受支持钱包的持有者。
 **目标**：在订单簿上以您指定的准确价格挂出有效挂单。
+
+:::caution[暂时停用]
+StampDEX 目前还无法检查 SRC-20 交易所用的比特币中存有哪些资产，因此会在上架之前拒绝挂单。
+:::
 
 **安全**：在买方付款之前，您的代币一直留在您的钱包中。您的签名允许届时把代币转入托管。挂单期间请不要移动这些代币：如果移走，交易就无法完成。取消挂单需要您的签名，因此其他任何人都无法取消或更改您的挂单。
 
@@ -34,11 +40,15 @@ lastReviewedBy: docs-stampdex maintainers
 4. **签署挂单**。您的钱包会显示挂单交易。您的签名使用 `SIGHASH_ALL | ANYONECANPAY`，只覆盖您自己的输入，因此挂单留在订单簿上时，您钱包中的其余资产仍可自由使用。
 5. **挂单生效**，价格就是您指定的准确价格。
 
+<WalletApprovals trade="sell">
+  拒绝任何一次，都不会上架。缺少标记输出时，还需要另外确认。
+</WalletApprovals>
+
 StampDEX 会把已签名的交易与它所准备的交易的结构指纹进行核对，托管地址则从已存储的草稿中读取，而不是接受浏览器传来的地址。不匹配的交易会被拒绝，不会发布。
 
 ## 预期结果
 
-一个状态为 **Open**（开放）的订单，在订单簿和您的[投资组合](/docs-stampdex/zh-cn/guides/portfolio/)中可见，数量和价格与您设置的一致。
+一个标记为 **For sale**（挂单中）的订单，在订单簿和您的[投资组合](/docs-stampdex/zh-cn/guides/portfolio/)中可见，数量和价格与您设置的一致。
 
 ## 如何核实
 

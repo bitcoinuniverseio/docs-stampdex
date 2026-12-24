@@ -15,6 +15,8 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
+import WalletApprovals from '../../../components/WalletApprovals.astro';
+
 **For:** a stamp owner with a supported wallet.
 **Goal:** an open dispenser holding your stamp at a price you set, or that dispenser
 closed again.
@@ -42,11 +44,19 @@ mainnet run has not been recorded.
 3. **Review the transaction** StampDEX composes, then sign it in your wallet.
 4. When it confirms, the dispenser is open and the stamp is listed at your rate.
 
+<WalletApprovals trade="stamp-list">
+  Refuse either one and nothing is listed.
+</WalletApprovals>
+
 ## Steps to unlist
 
 1. Find your dispenser, from the stamp page or from your dispensers list.
 2. Choose to close it. StampDEX composes the close.
 3. Sign, and wait for confirmation.
+
+<WalletApprovals trade="stamp-unlist">
+  Refuse either one and the stamp stays listed.
+</WalletApprovals>
 
 ## Expected result
 

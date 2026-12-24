@@ -16,6 +16,7 @@ lastReviewedBy: docs-stampdex maintainers
 ---
 
 import ProductShot from '../../../../components/screens/ProductShot.astro';
+import WalletApprovals from '../../../../components/WalletApprovals.astro';
 
 **适合**：拥有受支持钱包的收藏者。
 **目标**：以已知的价格，获得某一枚特定的 Stamp。
@@ -60,6 +61,10 @@ Stamp 页面会展示购买前重要的事实：
 3. **审查交易**。StampDEX 通过 Counterparty 构建分发交易并将其转换为 PSBT，同时展示价格、分发器地址和手续费。
 4. **在钱包中签名**。请参阅[签名前审查 PSBT](/docs-stampdex/zh-cn/guides/psbt-review/)。
 5. **等待出块**。交易确认后，Counterparty 会把 Stamp 分发到您的地址。
+
+<WalletApprovals trade="stamp-buy">
+  拒绝任何一次，都不会付款。
+</WalletApprovals>
 
 ## 预期结果
 

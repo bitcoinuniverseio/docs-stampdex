@@ -29,12 +29,12 @@ No recorded test with a real wallet covers this page yet.
 | State | What happened | Who can act |
 | --- | --- | --- |
 | **Draft** | The listing is prepared but the seller has not signed it. Buyers never see it | The seller, by signing |
-| **Open** | The listing is live on the book at its exact amount and price | Any buyer, or the seller by cancelling |
-| **Pending** | A buyer locked the listing and is paying. Only an unpaid reservation may release; an associated payment stays in recovery | That one buyer |
-| **Awaiting transfer** | The payment is broadcast and the tokens are moving into escrow. StampDEX waits for confirmation and an index check | Nobody. Bitcoin decides |
+| **Open**<br /><small>App: For sale</small> | The listing is live on the book at its exact amount and price | Any buyer, or the seller by cancelling |
+| **Pending**<br /><small>App: Paying</small> | A buyer locked the listing and is paying. Only an unpaid reservation may release; an associated payment stays in recovery | That one buyer |
+| **Awaiting transfer**<br /><small>App: Settling</small> | The payment is broadcast and the tokens are moving into escrow. StampDEX waits for confirmation and an index check | Nobody. Bitcoin decides |
 | **Settling** | The settlement worker is checking that the tokens arrived and broadcasting the delivery | Nobody |
-| **Awaiting confirmation** | The delivery is broadcast and needs two confirmations | Nobody |
-| **Filled** | The engine recorded finalization. Current completion also needs retained delivery and receipt evidence | Nobody. It is done |
+| **Awaiting confirmation**<br /><small>App: Confirming</small> | The delivery is broadcast and needs two confirmations | Nobody |
+| **Filled**<br /><small>App: Sold</small> | The engine recorded finalization. Current completion also needs retained delivery and receipt evidence | Nobody. It is done |
 | **Cancelled** | The seller cancelled before a sale | Nobody |
 | **Expired** | The listing, or a buyer's lock, ran out of time | Nobody |
 | **Failed** | The payment confirmed but the token balance could not be verified. The BTC is held in escrow | An operator |

@@ -16,6 +16,7 @@ lastReviewedBy: docs-stampdex maintainers
 ---
 
 import ProductShot from '../../../components/screens/ProductShot.astro';
+import WalletApprovals from '../../../components/WalletApprovals.astro';
 
 **For:** a collector with a supported wallet.
 **Goal:** own a specific stamp, having paid a known price.
@@ -72,6 +73,10 @@ Nobody can swap the image after the fact. The file hash proves it.
    [Review a PSBT before signing](/docs-stampdex/guides/psbt-review/).
 5. **Wait for a block.** When the transaction confirms, Counterparty dispenses the
    stamp to your address.
+
+<WalletApprovals trade="stamp-buy">
+  Refuse either one and nothing is paid.
+</WalletApprovals>
 
 ## Expected result
 

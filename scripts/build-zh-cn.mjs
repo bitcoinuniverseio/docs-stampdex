@@ -200,7 +200,7 @@ const TRANSLATIONS = {
     desc: '探索合集总市值、底价走势、稀有度排行榜与持有人分布。',
     note: '利用合集面板进行宏观市场分析与藏品批量管理。'
   },
-  'guides/list-a-stamp.md': {
+  'guides/list-a-stamp.mdx': {
     title: '上架出售比特币 Stamp',
     desc: '设定心理价位、授权专用锁定脚本并发布至全局订单簿。',
     note: '指导卖家如何合理设定价格并确保资产在挂单期间处于安全锁定中。'
@@ -215,7 +215,7 @@ const TRANSLATIONS = {
     desc: '逐项核对输入、输出、找零地址与服务费金额的专业防钓鱼教学。',
     note: '教您看懂钱包弹窗中的每一行十六进制数据，杜绝恶意扣款或找零劫持。'
   },
-  'guides/sell-src20.md': {
+  'guides/sell-src20.mdx': {
     title: '出售 SRC-20 代币指南',
     desc: '将代币挂单至订单簿并坐等买家完成原子结算的全套操作流程。',
     note: '从拆分代币数量、设定单价到资金最终结算回钱包的完整步骤。'
