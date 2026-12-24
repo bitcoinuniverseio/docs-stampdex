@@ -63,9 +63,9 @@ coverage count of how many collections reported.
 
 ## Price history
 
-Charts draw recorded prices only. StampDEX does not interpolate points or fabricate a
-curve for a token with sparse trades. A thin market draws a thin chart, and that is the
-correct picture of a thin market.
+Charts draw completed sales only: one dot for each sale, with the volume below. Asking
+prices are never drawn as trades, and nothing joins the dots, because between two sales
+there was no price. A thin market draws a thin chart, and that is the correct picture.
 
 ## Freshness
 
