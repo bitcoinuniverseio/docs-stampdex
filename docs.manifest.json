@@ -4,7 +4,7 @@
   "name": "StampDEX documentation",
   "classification": "product-docs",
   "repository": "bitcoinuniverseio/docs-stampdex",
-  "documentationUrl": "https://bitcoinuniverseio.github.io/docs-stampdex/",
+  "documentationUrl": "https://docs.stampdex.fun/docs-stampdex/",
   "docsRoot": "src/content/docs",
   "sourceRef": "main",
   "releasedRef": "2443143044448d71f6a2f8f08d2e48e620ca0ff8",

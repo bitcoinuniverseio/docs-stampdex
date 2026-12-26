@@ -3,7 +3,7 @@
 **The public documentation site for [StampDEX](https://stampdex.fun), the trading
 venue for Bitcoin Stamps and SRC-20.**
 
-> **[Read the documentation](https://bitcoinuniverseio.github.io/docs-stampdex/)**
+> **[Read the documentation](https://docs.stampdex.fun/docs-stampdex/)**
 
 This repository holds the source of that site. The product itself is a separate,
 private application; this is its public documentation.
@@ -37,7 +37,7 @@ Earlier screenshots do not verify current native execution.
 
 **Where your money is at every moment.** An SRC-20 trade routes the buyer's payment
 through escrow addresses StampDEX controls until the tokens arrive.
-[Where your funds are](https://bitcoinuniverseio.github.io/docs-stampdex/concepts/custody/)
+[Where your funds are](https://docs.stampdex.fun/docs-stampdex/concepts/custody/)
 draws that stage by stage, for both protocols, so a pending settlement is never
 mistaken for a lost payment.
 
@@ -46,10 +46,10 @@ tables are generated from the Bitcoin Universe ecosystem registry, and every
 unsupported action carries the registry's own recorded reason. SRC-20 uses guarded
 replacement routes for repricing, splitting and repair. Keep the linked old and new
 order IDs when reviewing the result. See
-[What you can and cannot do](https://bitcoinuniverseio.github.io/docs-stampdex/capabilities/).
+[What you can and cannot do](https://docs.stampdex.fun/docs-stampdex/capabilities/).
 
 **What has and has not been verified.**
-[Release evidence](https://bitcoinuniverseio.github.io/docs-stampdex/project/release-evidence/)
+[Release evidence](https://docs.stampdex.fun/docs-stampdex/project/release-evidence/)
 states which paths have accepted evidence and which still need it. A supported
 Signet journey can pass without a mainnet transaction.
 
@@ -86,7 +86,7 @@ JavaScript disabled; JavaScript adds search and the theme toggle only.
 
 Corrections are the most valuable contribution here. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[contributing page](https://bitcoinuniverseio.github.io/docs-stampdex/project/contributing/).
+[contributing page](https://docs.stampdex.fun/docs-stampdex/project/contributing/).
 
 ## Support and security
 

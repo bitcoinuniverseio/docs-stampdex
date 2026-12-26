@@ -96,7 +96,7 @@ function scanText(where, text) {
 
 scanText('screenshots.manifest.json', JSON.stringify(manifest));
 for (const file of readdirSync(join(ROOT, 'scripts', 'fixtures'))) {
-  if (file.endsWith('.html') || file.endsWith('.css')) {
+  if (file.endsWith('.json')) {
     scanText(`scripts/fixtures/${file}`, readFileSync(join(ROOT, 'scripts', 'fixtures', file), 'utf8'));
   }
 }

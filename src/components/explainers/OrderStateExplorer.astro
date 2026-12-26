@@ -59,12 +59,12 @@ const labelOf = (value: string) => states.find((s) => s.value === value)?.label 
             <div><dt>Where the BTC is</dt><dd>{state.btc}</dd></div>
             <div><dt>Where the tokens are</dt><dd>{state.asset}</dd></div>
             <div>
-              <dt>Valid next states</dt>
+              <dt>What comes next</dt>
               <dd>
                 {state.next.length > 0 ? (
                   state.next.map((n) => (
                     <span class="sd-chip" data-side="none">
-                      {labelOf(n)} <code>{n}</code>
+                      {labelOf(n)}
                     </span>
                   ))
                 ) : (

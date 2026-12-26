@@ -98,15 +98,15 @@ function extractEnum(source) {
 // fails if an enum value has no row or a row names a vanished value.
 const READER_MODEL = {
   draft: { public: false, label: 'Preparing', btc: 'Not committed anywhere', asset: 'Seller still holds the tokens', next: ['open', 'expired'] },
-  open: { public: true, label: 'Open', btc: 'Nothing committed by anyone', asset: 'In listing escrow, locked to this listing', next: ['pending', 'cancelled', 'expired'] },
-  pending: { public: true, label: 'Pending', btc: "Buyer's payment in listing escrow", asset: 'In listing escrow', next: ['awaiting_tx3', 'pending', 'failed', 'expired'] },
-  awaiting_tx3: { public: true, label: 'Awaiting transfer', btc: 'In listing escrow', asset: 'Transfer transaction broadcast, waiting for confirmations', next: ['settling_tx3', 'awaiting_tx3_confirmation', 'failed'] },
-  settling_tx3: { public: false, label: 'Settling', btc: 'In listing escrow', asset: 'A settlement worker is verifying and broadcasting the transfer', next: ['awaiting_tx3_confirmation', 'failed'] },
-  awaiting_tx3_confirmation: { public: true, label: 'Awaiting confirmation', btc: 'In listing escrow until confirmations land', asset: 'In the transfer transaction, one confirmation away', next: ['filled', 'failed'] },
+  open: { public: true, label: 'Open', btc: 'Nothing committed by anyone', asset: 'With the seller, transfer signed in advance', next: ['pending', 'cancelled', 'expired'] },
+  pending: { public: true, label: 'Pending', btc: 'With the buyer until the payment is sent', asset: 'With the seller, reserved for this buyer', next: ['awaiting_tx3', 'pending', 'failed', 'expired'] },
+  awaiting_tx3: { public: true, label: 'Awaiting transfer', btc: 'In listing escrow', asset: 'On the way into the listing escrow', next: ['settling_tx3', 'awaiting_tx3_confirmation', 'failed'] },
+  settling_tx3: { public: false, label: 'Settling', btc: 'In listing escrow', asset: 'In listing escrow, being checked', next: ['awaiting_tx3_confirmation', 'failed'] },
+  awaiting_tx3_confirmation: { public: true, label: 'Awaiting confirmation', btc: 'In the delivery, on its way to the seller', asset: 'In the delivery, on its way to the buyer', next: ['filled', 'failed'] },
   filled: { public: true, label: 'Filled', btc: "Paid to the seller, fee deducted", asset: "In the buyer's wallet", next: [] },
-  cancelled: { public: true, label: 'Cancelled', btc: 'Nothing was committed', asset: 'Returned to the seller', next: [] },
+  cancelled: { public: true, label: 'Cancelled', btc: 'Nothing was committed', asset: 'Never left the seller', next: [] },
   expired: { public: true, label: 'Expired', btc: 'Nothing committed, or already recovered', asset: 'Back with the seller', next: [] },
-  failed: { public: true, label: 'Failed', btc: 'In escrow, recoverable by the recovery flow', asset: 'In escrow, recoverable by the recovery flow', next: [] },
+  failed: { public: true, label: 'Failed', btc: 'In escrow, recoverable by the recovery flow', asset: 'With the seller, or in escrow if they arrived', next: [] },
 };
 
 const commit = await appCommit();

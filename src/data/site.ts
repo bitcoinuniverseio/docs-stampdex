@@ -21,10 +21,3 @@ export const SECTION_LINKS: SectionLink[] = [
 export const STAMPDEX_URL = 'https://stampdex.fun';
 export const RELEASE_EVIDENCE_URL = '/docs-stampdex/project/release-evidence/';
 
-export const RELEASE = {
-  releaseId: '20260831T185153Z-38bc2a0e',
-  shortCommit: '38bc2a0e',
-  applicationVersion: '0.0.1',
-  versionEndpoint: 'https://stamp.api.bitcoinuniverse.io/api/version',
-  evidenceHref: RELEASE_EVIDENCE_URL,
-};

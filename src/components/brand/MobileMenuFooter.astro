@@ -1,4 +1,6 @@
 ---
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { SECTION_LINKS, STAMPDEX_URL } from '../../data/site';
 
 /**
@@ -7,6 +9,11 @@ import { SECTION_LINKS, STAMPDEX_URL } from '../../data/site';
  * reader reaches the same destinations the desktop header shows.
  */
 ---
+
+<div class="sd-mobilemenu-tools">
+  <ThemeSelect />
+  <LanguageSelect />
+</div>
 
 <div class="sd-mobilemenu-links">
   <h2>Sections</h2>
@@ -25,6 +32,13 @@ import { SECTION_LINKS, STAMPDEX_URL } from '../../data/site';
 </div>
 
 <style>
+  .sd-mobilemenu-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 0.75rem;
+  }
+
   .sd-mobilemenu-links {
     border-top: 1px solid var(--sd-rule);
     margin-top: 0.9rem;

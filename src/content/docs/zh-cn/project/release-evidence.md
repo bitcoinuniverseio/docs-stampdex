@@ -17,6 +17,10 @@ releaseStatus: preview
 lastReviewedBy: docs-stampdex maintainers
 ---
 
+:::note
+本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/project/release-evidence/)
+:::
+
 ## 2026-10-03：实现源代码
 
 **尚未部署。原生功能验收仍为 NO-GO。** 此节说明 `main` 中的源代码，不代表线上版本。

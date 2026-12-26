@@ -1,0 +1,10 @@
+{
+  "tick": "STAMP",
+  "balanceBtc": 0.0084,
+  "quote": {
+    "orders": [{ "orderId": "example", "amount": "3000", "tick": "STAMP", "totalPriceSats": 15000 }],
+    "fee": 423,
+    "totalOutput": 15500,
+    "inputSafety": { "verified": true }
+  }
+}

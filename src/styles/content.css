@@ -21,6 +21,19 @@ main {
   container-type: inline-size;
 }
 
+h1,
+.sl-markdown-content :is(h2, h3) {
+  font-family: var(--sd-display);
+}
+
+h1 {
+  letter-spacing: -0.03em;
+}
+
+kbd {
+  font-family: var(--sd-mono);
+}
+
 /* ------------------------------------------------------------- headings */
 
 .sl-markdown-content {
@@ -28,16 +41,29 @@ main {
 }
 
 .sl-markdown-content :is(h1, h2, h3, h4) {
-  font-weight: 680;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
-.sl-markdown-content h2 {
+/* Starlight renders a heading inline inside its anchor wrapper, so a border
+   on the h2 itself repeats on every wrapped line and strikes through the line
+   above. The rule belongs to the wrapper (or to a bare h2 with no wrapper). */
+.sl-markdown-content :is(.sl-heading-wrapper.level-h2, h2:not(.sl-heading-wrapper > h2)) {
   margin-top: 2.2rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--sd-rule);
+}
+
+/* The page title already draws a line above the first section. */
+.sl-markdown-content > :is(.sl-heading-wrapper.level-h2, h2):first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sl-markdown-content h2 {
   font-size: 1.34rem;
 }
 
@@ -95,8 +121,13 @@ main {
   vertical-align: top;
 }
 
-.sl-markdown-content tbody tr + tr td {
-  border-top: 1px solid var(--sd-rule);
+.sl-markdown-content tbody :is(td, th) {
+  border-top: 0;
+  border-bottom: 1px solid var(--sd-rule);
+}
+
+.sl-markdown-content tbody:last-child tr:last-child > * {
+  border-bottom: 0;
 }
 
 /* Wide tables scroll inside their own box, never the page. */
@@ -153,6 +184,11 @@ table kbd,
 
 .sl-markdown-content pre code {
   color: var(--sd-code-ink);
+}
+
+/* The code surface is dark in both themes, so both use the dark syntax colors. */
+:root[data-theme='light'] .expressive-code .ec-line span[style^='--0'] {
+  color: var(--0);
 }
 
 .expressive-code .copy button {

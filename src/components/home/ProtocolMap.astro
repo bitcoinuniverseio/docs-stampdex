@@ -1,62 +1,85 @@
 ---
+import { Image } from 'astro:assets';
 import registry from '../../data/registry.json';
+import { isZh, docsBase } from '../locale';
+import { homePicture } from './pictures';
 
-/**
- * The protocol map, generated from the capability registry so the homepage
- * cannot drift from the platform record. Actions shown are the ones the
- * registry records for the StampDEX surface of each protocol.
- */
-const protocols = Object.values(registry.protocols as Record<string, any>).map((entry) => ({
-  id: entry.id,
-  name: entry.displayName,
-  chain: entry.chain,
-  ownership: entry.ownershipModel,
-  stampdexActions: entry.surfaces.stampdex.actions,
-  mode: entry.marketplace?.mode ?? entry.marketplace?.execution ?? 'external execution',
-  href:
-    entry.id === 'stamps'
-      ? '/docs-stampdex/concepts/bitcoin-stamps/'
-      : '/docs-stampdex/concepts/src20/',
-}));
+/** The two protocols, each shown by things that exist on it. Names come from the registry. */
+const zh = isZh(Astro.url);
+const copy: Record<string, { en: string; zh: string; href: string }> = {
+  stamps: { en: 'Artwork written into Bitcoin.', zh: '写入比特币的艺术品。', href: '/concepts/bitcoin-stamps/' },
+  src20: { en: 'Tokens built the same way.', zh: '以相同方式构建的代币。', href: '/concepts/src20/' },
+};
+const protocols = Object.values(registry.protocols as Record<string, { id: string; displayName: string }>).filter(({ id }) => copy[id]);
 ---
 
-<div class="sd-scroll">
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Protocol</th>
-        <th scope="col">What it is</th>
-        <th scope="col">On StampDEX</th>
-        <th scope="col">Execution</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        protocols.map((p) => (
-          <tr>
-            <th scope="row">
-              <a href={p.href}>{p.name}</a>
-            </th>
-            <td>
-              {p.chain}, {p.ownership} ownership
-            </td>
-            <td>
-              {p.stampdexActions.map((a) => (
-                <span class="sd-chip" data-side="none">
-                  {a}
-                </span>
-              ))}
-            </td>
-            <td>{p.mode}</td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
-</div>
+<ul class="sd-protocols">
+  {
+    protocols.map(({ id, displayName }) => (
+      <li>
+        <a href={`${docsBase(zh)}${copy[id].href}`}>
+          <Image src={homePicture(id)} alt="" loading="lazy" />
+          <span class="sd-protocol-name">{displayName}</span>
+          <span class="sd-protocol-line">{copy[id][zh ? 'zh' : 'en']}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
 
 <style>
-  td .sd-chip {
-    margin: 0.1rem 0.15rem 0.1rem 0;
+  .sd-protocols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sd-protocols li {
+    margin: 0;
+  }
+  .sd-protocols a {
+    display: grid;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--sd-rule);
+    border-radius: var(--sd-r-lg);
+    background: var(--sd-panel);
+    padding-bottom: 1rem;
+    text-decoration: none;
+    box-shadow: var(--sd-shadow-1);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .sd-protocols a:hover {
+    border-color: var(--sd-brand);
+    box-shadow: var(--sd-shadow-2);
+  }
+  .sd-protocols a:focus-visible {
+    outline: 3px solid var(--sd-focus);
+    outline-offset: 3px;
+  }
+  .sd-protocols img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4.4;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--sd-rule);
+  }
+  .sd-protocol-name {
+    padding: 0.9rem 1rem 0;
+    color: var(--sd-ink);
+    font-family: var(--sd-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sd-protocol-line {
+    padding: 0 1rem;
+    color: var(--sd-muted);
+    font-size: 0.95rem;
   }
 </style>

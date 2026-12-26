@@ -1,5 +1,6 @@
 ---
 import { getCapture, variantsFor } from '../../lib/screens';
+import { isZh } from '../locale';
 
 /**
  * A screenshot pair that follows the reader's theme. Both images are in the
@@ -46,7 +47,7 @@ const D = widest(dark);
     {caption ?? lightCapture.caption}
     {evidence && (
       <span class="sd-shot-meta">
-        Captured from production, {lightCapture.capturedAt.slice(0, 10)} · light and dark
+        {isZh(Astro.url) ? '实际界面' : 'Live app'} · {lightCapture.capturedAt.slice(0, 10)}
       </span>
     )}
   </figcaption>

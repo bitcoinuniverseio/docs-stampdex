@@ -1,7 +1,6 @@
 ---
-/** The StampDEX product mark: a perforated Bitcoin postage stamp with its
- * teal protocol seal. Drawn inline so it stays crisp in the documentation
- * header and matches the application identity.
+/** The StampDEX product mark: an indigo perforated stamp with the swap
+ * arrows, the same mark as the app favicon. Drawn inline so it stays crisp.
  */
 interface Props {
   class?: string;
@@ -10,22 +9,7 @@ interface Props {
 const { class: className, size = 26 } = Astro.props;
 ---
 
-<svg class={className} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="#0a0a0a" stroke="#2a323e" stroke-width="1.5"></rect>
-  <g transform="translate(32 34) rotate(-5)">
-    <rect x="-23" y="-23" width="46" height="46" rx="3" fill="#e8a020" stroke="#b76e0a" stroke-width="1.4"></rect>
-    <g fill="#0a0a0a">
-      <circle cx="-20" cy="-23" r="2.2"></circle><circle cx="-10" cy="-23" r="2.2"></circle><circle cx="0" cy="-23" r="2.2"></circle><circle cx="10" cy="-23" r="2.2"></circle><circle cx="20" cy="-23" r="2.2"></circle>
-      <circle cx="-20" cy="23" r="2.2"></circle><circle cx="-10" cy="23" r="2.2"></circle><circle cx="0" cy="23" r="2.2"></circle><circle cx="10" cy="23" r="2.2"></circle><circle cx="20" cy="23" r="2.2"></circle>
-      <circle cx="-23" cy="-20" r="2.2"></circle><circle cx="-23" cy="-10" r="2.2"></circle><circle cx="-23" cy="0" r="2.2"></circle><circle cx="-23" cy="10" r="2.2"></circle><circle cx="-23" cy="20" r="2.2"></circle>
-      <circle cx="23" cy="-20" r="2.2"></circle><circle cx="23" cy="-10" r="2.2"></circle><circle cx="23" cy="0" r="2.2"></circle><circle cx="23" cy="10" r="2.2"></circle><circle cx="23" cy="20" r="2.2"></circle>
-    </g>
-    <rect x="-18" y="-16" width="36" height="32" rx="2" fill="#d99a19"></rect>
-    <g stroke="#0a0a0a" stroke-opacity="0.12" stroke-width="1">
-      <line x1="-16" y1="-12" x2="16" y2="-12"></line><line x1="-16" y1="-6" x2="16" y2="-6"></line><line x1="-16" y1="0" x2="16" y2="0"></line><line x1="-16" y1="6" x2="16" y2="6"></line><line x1="-16" y1="12" x2="16" y2="12"></line>
-    </g>
-    <circle cx="0" cy="0" r="9" fill="#14b8a6" stroke="#0d7e75" stroke-width="1.2"></circle>
-    <circle cx="0" cy="0" r="5.5" fill="#0d9488"></circle>
-    <circle cx="0" cy="0" r="2" fill="#e8a020"></circle>
-  </g>
+<svg class={className} width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <path d="M7.5 4L10.23 4A3.1 3.1 0 0 0 16.43 4L19.57 4A3.1 3.1 0 0 0 25.77 4L28.9 4A3.1 3.1 0 0 0 35.1 4L38.23 4A3.1 3.1 0 0 0 44.43 4L47.57 4A3.1 3.1 0 0 0 53.77 4L56.5 4Q60 4 60 7.5L60 10.23A3.1 3.1 0 0 0 60 16.43L60 19.57A3.1 3.1 0 0 0 60 25.77L60 28.9A3.1 3.1 0 0 0 60 35.1L60 38.23A3.1 3.1 0 0 0 60 44.43L60 47.57A3.1 3.1 0 0 0 60 53.77L60 56.5Q60 60 56.5 60L53.77 60A3.1 3.1 0 0 0 47.57 60L44.43 60A3.1 3.1 0 0 0 38.23 60L35.1 60A3.1 3.1 0 0 0 28.9 60L25.77 60A3.1 3.1 0 0 0 19.57 60L16.43 60A3.1 3.1 0 0 0 10.23 60L7.5 60Q4 60 4 56.5L4 53.77A3.1 3.1 0 0 0 4 47.57L4 44.43A3.1 3.1 0 0 0 4 38.23L4 35.1A3.1 3.1 0 0 0 4 28.9L4 25.77A3.1 3.1 0 0 0 4 19.57L4 16.43A3.1 3.1 0 0 0 4 10.23L4 7.5Q4 4 7.5 4Z" fill="#3540F5"/>
+  <path d="M19 26.5h24M37 20.5l6 6-6 6M45 38.5H21M27 32.5l-6 6 6 6" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

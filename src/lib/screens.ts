@@ -39,7 +39,7 @@ export function getCapture(id: string): Capture {
   const capture = SCREENS.find((c) => c.id === id);
   if (!capture) {
     throw new Error(
-      `[screens] unknown screenshot id "${id}". Add it to screenshots.manifest.json (scripts/gen-screens-manifest.mjs) and capture it.`,
+      `[screens] unknown screenshot id "${id}". Add it to screenshots.manifest.json and capture it.`,
     );
   }
   return capture;

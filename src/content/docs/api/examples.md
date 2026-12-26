@@ -77,7 +77,7 @@ curl -s -X POST "https://stamp.api.bitcoinuniverse.io/api/v1/stamps/details" \
 ```
 
 Up to 24 ids per call. More than that returns HTTP 400; batch larger sets into more
-calls. This route has its own, more generous rate limit.
+calls. This route has its own, lower rate limit.
 
 ## Find the cheapest way to buy a stamp
 

@@ -1,0 +1,62 @@
+---
+import { isZh } from './locale';
+
+/**
+ * What the wallet asks during a trade, in order. A pen marks a message, which
+ * moves no coins; a coin marks the one approval that signs a transaction.
+ * Order and count come from the live app and a run with Universe Wallet.
+ */
+interface Props { trade: 'buy' | 'sell' | 'stamp-buy' | 'stamp-list' | 'stamp-unlist' }
+
+const zh = isZh(Astro.url);
+const m = (en: string, cn: string) => ({ tx: false, text: zh ? cn : en });
+const tx = (en: string, cn: string) => ({ tx: true, text: zh ? cn : en });
+const you = m('Prove it is you', '证明是您本人');
+const flows = {
+  buy: [you, tx('Sign the payment', '签署付款'), m('Send it', '发送付款'), m('Get your tokens', '领取代币')],
+  sell: [you, tx('Sign the listing', '签署挂单'), m('Publish it', '发布挂单')],
+  'stamp-buy': [you, tx('Pay', '付款')],
+  'stamp-list': [you, tx('List it', '上架')],
+  'stamp-unlist': [you, tx('Remove it', '下架')],
+};
+const steps = flows[Astro.props.trade];
+const kind = (isTx: boolean) => (isTx ? (zh ? '交易' : 'Transaction') : zh ? '消息，免费' : 'Message, free');
+---
+
+<figure class="sd-ask not-content">
+  <ol style={`--n:${steps.length}`} aria-label={zh ? '钱包确认步骤' : 'Wallet approvals'}>
+    {steps.map((s) => (
+      <li class:list={[s.tx && 'is-tx']}>
+        <span class="sd-ask-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            {s.tx
+              ? <><circle cx="12" cy="12" r="9" /><path d="M9.5 7.5h4a2.2 2.2 0 0 1 0 4.5h-4zm0 4.5h4.5a2.2 2.2 0 0 1 0 4.5H9.5zM11 6v1.5M11 16.5V18M13.5 6v1.5M13.5 16.5V18" /></>
+              : <><path d="M4 20l1-4L16 5l3 3L8 19z" /><path d="M13.5 7.5l3 3M13 20h7" /></>}
+          </svg>
+        </span>
+        <strong>{s.text}</strong>
+        <small>{kind(s.tx)}</small>
+      </li>
+    ))}
+  </ol>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<style>
+  .sd-ask { margin: 1.4rem 0; border: 1px solid var(--sd-rule); border-radius: var(--sd-r-md); background: var(--sd-panel); overflow: hidden; }
+  .sd-ask ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 1.4rem 0.75rem; list-style: none; }
+  .sd-ask li { position: relative; display: grid; justify-items: center; align-content: start; gap: 0.15rem; margin: 0; padding: 0 0.4rem; text-align: center; }
+  .sd-ask li + li::before { content: ''; position: absolute; top: 1.6rem; right: calc(50% + 2.1rem); left: calc(-50% + 2.1rem); border-top: 2px solid var(--sd-rule); }
+  .sd-ask-icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-bottom: 0.45rem; border-radius: 50%; background: var(--sd-panel-2); color: var(--sd-muted); }
+  .is-tx .sd-ask-icon { background: var(--sd-bid-wash); color: var(--sd-bid); }
+  .sd-ask strong { color: var(--sd-ink); font-size: 0.95rem; line-height: 1.3; }
+  .sd-ask small { color: var(--sd-muted); font-size: 0.82rem; line-height: 1.35; }
+  .sd-ask figcaption { margin: 0; padding: 0.8rem 1.25rem; border-top: 1px solid var(--sd-rule); background: var(--sd-panel-2); color: var(--sd-muted); font-size: 0.88rem; line-height: 1.5; }
+  @media (max-width: 34rem) {
+    .sd-ask ol { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem; }
+    .sd-ask li { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-content: center; column-gap: 0.9rem; padding: 0; text-align: start; }
+    .sd-ask-icon { grid-row: 1 / 3; margin: 0; width: 2.75rem; height: 2.75rem; }
+    .sd-ask strong { align-self: end; }
+    .sd-ask li + li::before { top: -1rem; right: auto; left: 1.32rem; height: 0.9rem; border-top: 0; border-left: 2px solid var(--sd-rule); }
+  }
+</style>

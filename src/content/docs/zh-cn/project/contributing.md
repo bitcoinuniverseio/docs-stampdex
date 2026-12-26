@@ -16,8 +16,9 @@ releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
 ---
 
-> [!NOTE]
-> **简体中文官方文档**：包含代码风格、无破折号约束、术语表规范与自动化流水线运行说明。 核心交易规则为非托管模式，买卖双方按标准费率收取服务费，并于比特币主网进行原子结算。
+:::note
+本页尚未完整翻译，部分内容仍为英文。[查看英文原文](/docs-stampdex/project/contributing/)
+:::
 
 
 
@@ -107,14 +108,12 @@ by a gate.
 
 To add or refresh a capture:
 
-1. Add or edit its record in scripts/gen-screens-manifest.mjs and run
-   `npm run gen:screens-manifest`. A production capture records the
-   application commit it expects; the runner refuses to capture anything else.
-2. Run `npm run capture:screens`. Production mode opens the public,
-   read-only screen, waits for its heading, masks the volatile regions the
-   manifest declares, and saves the master. Fixture mode records a
-   deterministic page from scripts/fixtures and is always visibly labelled as
-   a controlled recorded state.
+1. Add or edit its record in screenshots.manifest.json. A live capture records
+   the application commit it expects.
+2. Run `npm run capture:screens` for a public screen. For a screen that needs a
+   trade in progress, run `npm run capture:examples -- PATH_TO_APP_FRONTEND`. It
+   opens the real interface with the example numbers in scripts/fixtures, and the
+   caption says "Example data".
 3. Run `npm run make:responsive-screens` to generate the served variants.
 4. Run `npm run check:screens`. It fails on missing masters or variants,
    images over the size budget, captures past their freshness window,
@@ -122,8 +121,7 @@ To add or refresh a capture:
 
 Reference a capture in a page with the screenshot components, which read the
 same manifest: `<ProductShot id="market-desktop-dark" />`. The
-[Visual product atlas](/docs-stampdex/product-atlas/) lists every capture with
-its evidence.
+[screenshot gallery](/docs-stampdex/product-atlas/) shows them all.
 
 The documentation's own look is guarded by visual baselines. A screenshot that
 changed is a review event, never an automatic approval: refresh baselines only

@@ -3,7 +3,7 @@ title: Token pages
 description: "How a StampDEX token page is addressed, what it shows, and the seven states the deployment gate can be in before it will show you a tradeable market."
 source:
   path: frontend route manifest, deployment resolution
-  verified: "2026-09-01"
+  verified: "2026-12-24"
 contentType: reference
 audiences: [traders, collectors, developers]
 products: [src20, stamps]
@@ -19,7 +19,7 @@ import ProductShot from '../../../components/screens/ProductShot.astro';
 
 **For:** anyone considering a trade.
 **Goal:** open the right token, read its identity, and read its book.
-**Prerequisites:** none. **Chain and network:** Bitcoin mainnet.
+
 **Safety:** reading only.
 
 ## The address that means one token
@@ -33,10 +33,9 @@ tab title and the shared card describe, and the link a market row opens. Send it
 somebody and they open the token you were looking at.
 <ProductShot
   id="token-desktop-dark"
-  alt="The DOGE token page. A panel titled What this token is shows the deploy transaction, deploy block, date, and creator. A section named Where these numbers came from lists the source of each figure."
-  caption="A token page. Identity first, price second, and a section naming the source of every number on the page."
+  alt="The DOGE token page in the dark theme: token artwork, reference price, holders, listings and supply across the top, a chart of completed sales with volume, market activity, and a Buy or Sell panel on the right."
+  caption="A token page. Price and facts on top, the chart and activity on the left, the trade on the right."
 />
-
 
 The shorter `/trade/src20/KEVIN` still works, and so does
 `/trade/src20/by-tx/<deploy transaction>` when you have a transaction and no ticker.
@@ -44,7 +43,7 @@ Both resolve before a market is shown.
 
 ## The seven resolution states
 
-Only one of them opens a market.
+Only `resolved` and `replace` open a market.
 
 | State | What happened | What you see |
 | --- | --- | --- |
@@ -52,8 +51,8 @@ Only one of them opens a market.
 | `resolved` | The URL named a transaction the index confirms | The trading terminal |
 | `replace` | The ticker has exactly one deployment | The address changes to the long form and the market opens |
 | `choose` | More than one deployment claims the ticker | Each deployment with its transaction, block, and creator. No market |
-| `unknown` | The index answered and holds no deployment for this ticker | Nothing to price, nothing to trade |
-| `unavailable` | The index did not answer | A retry. No market |
+| `unknown` | The index answered and holds no deployment for this ticker, and nobody has it listed | Nothing to price, nothing to trade |
+| `unavailable` | The index did not answer | The page with recorded prices and activity, and a retry. Nothing can be signed until the token is confirmed |
 | `mismatch` | The transaction belongs to a different ticker | A link to that ticker. No market |
 
 `unknown` and `unavailable` are never shown as each other. One means nobody deployed
@@ -64,15 +63,18 @@ one deployment.
 
 ## What the page shows
 
-- **Identity first.** Deployment transaction, deployment block, date, and creator, above
-  the price.
-- **The order book.** Real signed listings, sorted by unit price ascending. Every
+- **The token.** Artwork, ticker, price, holders, listings, and supply across the top.
+- **Buy and Sell.** Real signed listings, sorted by unit price ascending. Every
   listing's unit price times its amount equals its total; the API refuses to serve one
-  where that does not hold.
-- **Price history.** Recorded prices only. StampDEX does not interpolate a curve for a
-  token with sparse trades, so a thin market draws a thin chart.
-- **Where these numbers came from.** A section naming the source of each figure.
-- **Trades and activity.** What actually happened, with transaction ids.
+  where that does not hold. A listing marked **Not ready** cannot be filled yet.
+  **Selling is paused** means StampDEX cannot confirm the token right now.
+- **Sales.** One dot for each completed sale, at its real time and price, with the volume
+  below. Asking prices are never drawn, and nothing joins the dots. If a source is away,
+  the chart says that some sales did not load.
+- **Market activity.** Listings, sales, and cancellations, newest first.
+- **Token details.** Open it for the deployment transaction, block, date, and creator,
+  and the source of each figure. While the index is away, one line says the details are
+  offline and offers Try again.
 
 ## How to verify
 

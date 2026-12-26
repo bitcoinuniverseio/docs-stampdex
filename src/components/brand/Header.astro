@@ -7,7 +7,7 @@ import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 
-import { SECTION_LINKS, STAMPDEX_URL, RELEASE } from '../../data/site';
+import { SECTION_LINKS, STAMPDEX_URL } from '../../data/site';
 
 /**
  * Starlight Header override.
@@ -63,46 +63,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
         ))
       }
     </nav>
-
-    <a
-      class="sd-release-chip"
-      href={RELEASE.evidenceHref}
-      title={`Documentation describes StampDEX release ${RELEASE.releaseId}. Open release evidence.`}
-    >
-      <span class="sd-release-dot" aria-hidden="true"></span>
-      <span class="sd-release-label">Docs release</span>
-      <span class="sd-release-value">{RELEASE.shortCommit}</span>
-      <span class="sd-release-live" data-release-live data-expected-commit={RELEASE.shortCommit} hidden></span>
-    </a>
   </div>
-
-<script>
-  import { releaseStatus } from '../../data/release-status.mjs';
-  // Live API health: read-only, quick timeout, never blocks rendering,
-  // shows Unknown on any failure, and sleeps while the tab is hidden.
-  const el = document.querySelector("[data-release-live]");
-  if (el) {
-    const set = (t, cls) => { el.hidden = false; el.textContent = t; el.className = "sd-release-live " + cls; };
-    const check = async () => {
-      if (document.hidden) return;
-      try {
-        const res = await fetch("https://stamp.api.bitcoinuniverse.io/api/version", { signal: AbortSignal.timeout(4000) });
-        if (!res.ok) throw new Error(res.status);
-        const body = await res.json();
-        const status = releaseStatus(body.gitCommit, el.getAttribute('data-expected-commit'));
-        set(status, status === 'Matches' ? 'is-ok' : status === 'Differs' ? 'is-drift' : '');
-        el.title = status === 'Matches' ? 'The running release matches this docs snapshot.'
-          : status === 'Differs' ? 'The running release differs from this docs snapshot.'
-          : 'The running release could not be verified.';
-      } catch {
-        set('Unknown', '');
-        el.title = 'The running release could not be read.';
-      }
-    };
-    check();
-    document.addEventListener("visibilitychange", check);
-  }
-</script>
 </div>
 
 <style>
@@ -170,72 +131,27 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
     }
     .sd-nav a[aria-current='true'] {
       color: var(--sd-ink-inverse);
-      border-color: rgba(247, 147, 26, 0.58);
-      background: rgba(247, 147, 26, 0.12);
-    }
-    .sd-release-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      min-height: 1.75rem;
-      font-size: 0.68rem;
-      color: var(--sd-muted-inverse);
-      border-radius: 999px;
-      padding: 0.1rem 0.55rem;
-      background: rgba(255, 255, 255, 0.045);
-      white-space: nowrap;
-      text-decoration: none;
-    }
-    .sd-release-chip:hover {
-      border-color: var(--sd-muted-inverse);
-      color: var(--sd-ink-inverse);
-    }
-    .sd-release-dot {
-      width: 0.42rem;
-      height: 0.42rem;
-      border-radius: 50%;
-      background: var(--sd-brand);
-      flex: none;
-    }
-    .sd-release-label {
-      font-weight: 640;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-size: 0.58rem;
-    }
-    .sd-release-value {
-      font-family: var(--sd-mono);
-    }
-    .sd-release-live {
-      font-family: var(--sd-mono);
-      margin-left: 0.25rem;
-      padding-left: 0.4rem;
-      border-left: 1px solid rgba(185, 195, 208, 0.42);
-    }
-    .sd-release-live.is-ok {
-      color: #6fcb80;
-    }
-    .sd-release-live.is-drift {
-      color: var(--sd-brand-accent);
+      border-color: rgba(74, 85, 255, 0.58);
+      background: rgba(74, 85, 255, 0.12);
     }
     .sd-cta {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
       background: var(--sd-brand);
-      color: #07090d;
+      color: var(--sd-on-brand);
       min-height: 2.75rem;
       font-size: 0.78rem;
       font-weight: 720;
       text-decoration: none;
       padding: 0.4rem 0.7rem;
       border-radius: var(--sd-r-md);
-      box-shadow: 0 2px 8px rgba(247, 147, 26, 0.2);
+      box-shadow: 0 2px 8px rgba(74, 85, 255, 0.2);
       white-space: nowrap;
     }
     .sd-cta:hover {
       background: var(--sd-brand-accent);
-      box-shadow: 0 3px 12px rgba(247, 147, 26, 0.32);
+      box-shadow: 0 3px 12px rgba(74, 85, 255, 0.32);
     }
     .sd-header-search :global(.sd-search-btn) {
       min-height: 2.75rem;
@@ -336,16 +252,6 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
       }
       .sd-header-tools :global(starlight-lang-select select) {
         width: 6rem;
-      }
-    }
-    @media (max-width: 22rem) {
-      .sd-header-primary {
-        flex-wrap: wrap;
-        gap: 0.25rem;
-      }
-      .sd-header-actions {
-        flex-basis: 100%;
-        justify-content: flex-end;
       }
     }
     :focus-visible {

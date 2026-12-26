@@ -2,152 +2,325 @@
 import feePolicy from '../../generated/fee-policy.json';
 
 /**
- * The fee explorer. Type example numbers, read the arithmetic. Everything is
- * computed locally in the browser from the checked-in fee snapshot; nothing
- * is sent anywhere and no live quote exists. The venue's review panel is the
- * only number that is real for a trade you are about to sign.
- *
- * Without JavaScript the table below shows the same arithmetic worked for
- * example amounts.
+ * The fee calculator. Type a trade total and see what each side ends up with.
+ * It runs in the browser from the checked-in fee snapshot and sends nothing.
+ * The first result is worked out at build time, so it reads without JavaScript.
  */
 const rates = feePolicy.networkFeeRatesSatVb;
-const perSide = 0.015; // 1.5% per side
-const minFee = 500; // sats, per side
+const START = { total: 12000, vb: 141, rate: Math.max(rates.halfHour, rates.minimum) };
+const PRESETS = [2000, 12000, 100000, 1000000];
 
-const examples = [2000, 12000, 100000, 1000000];
+const side = Math.max(Math.round(START.total * 0.015), 500);
+const network = START.vb * START.rate;
+const pays = START.total + side + network;
+const gets = START.total - side;
+const share = (n: number) => `${(n / pays) * 100}%`;
+const fmt = (n: number) => n.toLocaleString('en-US');
+const percent = ((side * 2 * 100) / START.total).toFixed(1).replace(/\.0$/, '');
 ---
 
-<section class="sd-explorer-box sd-fee" aria-label="Interactive fee explorer">
-  <form class="sd-fee-form" data-sd-fee>
-    <label>
-      <span>Listing total (sats)</span>
-      <input type="number" inputmode="numeric" min="2000" step="1000" value="12000" data-fee-total />
+<section class="sd-explorer-box sd-fee" aria-label="Fee calculator" data-sd-fee>
+  <div class="sd-fee-top">
+    <label class="sd-fee-total">
+      <span>Trade total</span>
+      <span class="sd-fee-field">
+        <input type="number" inputmode="numeric" min="2000" step="1000" value={START.total} data-fee-total />
+        <span aria-hidden="true">sats</span>
+      </span>
     </label>
-    <label>
-      <span>Assumed payment size (vB)</span>
-      <input type="number" inputmode="numeric" min="100" step="1" value="141" data-fee-vb />
-    </label>
-    <label>
-      <span>Fee rate (sat/vB, half hour tier today)</span>
-      <input type="number" inputmode="numeric" min="1" step="1" value={rates.halfHour} data-fee-rate />
-    </label>
-    <output class="sd-fee-out" data-fee-out aria-live="polite"></output>
-  </form>
-
-  <dl class="sd-tape" data-fee-facts>
-    <div><dt>Buyer service fee</dt><dd>1.5%, 500 sat minimum</dd></div>
-    <div><dt>Seller service fee</dt><dd>1.5%, 500 sat minimum</dd></div>
-    <div><dt>Network fee</dt><dd>set by the fee rate, paid by whoever signs</dd></div>
-    <div>
-      <dt>Source</dt>
-      <dd>
-        fee snapshot, app <code>{feePolicy.provenance.sourceCommit.slice(0, 7)}</code>
-      </dd>
+    <div class="sd-fee-presets" role="group" aria-label="Example totals">
+      {PRESETS.map((n) => (
+        <button type="button" data-fee-preset={n} aria-pressed={n === START.total ? 'true' : 'false'}>{fmt(n)}</button>
+      ))}
     </div>
-  </dl>
+  </div>
 
-  <p class="sd-footnote">
-    Estimates only. No quote is requested and none exists here: the review
-    panel in StampDEX is the real arithmetic for a trade you are about to
-    sign. The minimum per-side fee reaches a large share of a trade at the
-    2,000 sat listing floor; see <a href="/docs-stampdex/reference/fees/">Fees</a>.
-  </p>
+  <div class="sd-fee-result" aria-live="polite">
+    <div>
+      <span>Buyer pays</span>
+      <strong><span data-fee-pays>{fmt(pays)}</span> <small>sats</small></strong>
+    </div>
+    <div>
+      <span>Seller gets</span>
+      <strong><span data-fee-gets>{fmt(gets)}</span> <small>sats</small></strong>
+    </div>
+  </div>
+
+  <div class="sd-fee-bar" aria-hidden="true">
+    <span data-part="seller" style={{ width: share(gets) }}></span>
+    <span data-part="service" style={{ width: share(side * 2) }}></span>
+    <span data-part="network" style={{ width: share(network) }}></span>
+  </div>
+  <ul class="sd-fee-key">
+    <li data-part="seller">Seller</li>
+    <li data-part="service">StampDEX <b data-fee-service>{fmt(side * 2)}</b> <em data-fee-share>{percent}%</em></li>
+    <li data-part="network">Bitcoin network <b data-fee-network>{fmt(network)}</b></li>
+  </ul>
+
+  <details class="sd-fee-more">
+    <summary>Change the network fee</summary>
+    <div>
+      <label>
+        <span>Fee rate (sat/vB)</span>
+        <input type="number" inputmode="decimal" min="1" step="1" value={START.rate} data-fee-rate />
+      </label>
+      <label>
+        <span>Payment size (vB)</span>
+        <input type="number" inputmode="numeric" min="100" step="1" value={START.vb} data-fee-vb />
+      </label>
+    </div>
+  </details>
+
+  <p class="sd-footnote">An estimate. StampDEX shows the exact amounts before you sign.</p>
 </section>
 
-<div class="sd-scroll">
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Listing total</th>
-        <th scope="col">Buyer fee</th>
-        <th scope="col">Seller fee</th>
-        <th scope="col">Both sides</th>
-        <th scope="col">Fees as a share</th>
-        <th scope="col">Network fee (141 vB at half hour)</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        examples.map((total) => {
-          const fee = Math.max(Math.round(total * perSide), minFee);
-          const net = Math.max(rates.halfHour, rates.minimum) * 141;
-          return (
-            <tr>
-              <td class="sd-num">{total.toLocaleString('en-US')} sats</td>
-              <td class="sd-num">{fee.toLocaleString('en-US')} sats</td>
-              <td class="sd-num">{fee.toLocaleString('en-US')} sats</td>
-              <td class="sd-num">{(fee * 2).toLocaleString('en-US')} sats</td>
-              <td class="sd-num">{((fee * 2 * 100) / total).toFixed(1)}%</td>
-              <td class="sd-num">{net.toLocaleString('en-US')} sats</td>
-            </tr>
-          );
-        })
-      }
-    </tbody>
-  </table>
-</div>
-
 <style>
-  .sd-fee-form {
+  .sd-fee {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .sd-fee :global(*) {
+    margin-block: 0;
+  }
+  .sd-fee-top {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.7rem 1rem;
     align-items: end;
-    padding-bottom: 0.8rem;
+    gap: 0.75rem 1rem;
   }
-  .sd-fee-form label {
+  .sd-fee label {
     display: grid;
-    gap: 0.2rem;
-    font-size: 0.76rem;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
     color: var(--sd-muted);
-    font-weight: 620;
   }
-  .sd-fee-form input {
+  .sd-fee-total {
+    flex: 1 1 13rem;
+  }
+  .sd-fee-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--sd-rule-strong);
+    border-radius: var(--sd-r-md);
+    background: var(--sd-panel-2);
+  }
+  .sd-fee-field:focus-within {
+    outline: 2px solid var(--sd-focus);
+    outline-offset: 1px;
+  }
+  .sd-fee input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
     border: 1px solid var(--sd-rule-strong);
     border-radius: var(--sd-r-sm);
     background: var(--sd-panel-2);
     color: var(--sd-ink);
-    font-family: var(--sd-mono);
+    font: inherit;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    padding: 0.35rem 0.75rem;
+    appearance: textfield;
+  }
+  .sd-fee input::-webkit-inner-spin-button {
+    display: none;
+  }
+  .sd-fee-field input {
+    border: 0;
+    outline: 0;
+    background: none;
+    min-height: 3.25rem;
+    padding: 0;
+    font-size: 1.35rem;
+    font-weight: 680;
+  }
+  .sd-fee-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-block-end: 0.35rem;
+  }
+  .sd-fee-presets button {
+    min-height: 2.5rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid var(--sd-rule-strong);
+    border-radius: 999px;
+    background: none;
+    color: var(--sd-ink);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .sd-fee-presets button:hover {
+    border-color: var(--sd-muted);
+  }
+  .sd-fee-presets button[aria-pressed='true'] {
+    background: var(--sd-ink);
+    border-color: var(--sd-ink);
+    color: var(--sd-bg);
+  }
+  .sd-fee-result {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .sd-fee-result > div {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .sd-fee-result > div > span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sd-muted);
+  }
+  .sd-fee-result strong {
+    font-size: clamp(1.45rem, 5.5vw, 2.1rem);
+    font-weight: 720;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .sd-fee-result small {
     font-size: 0.9rem;
-    padding: 0.35rem 0.55rem;
-    width: 9rem;
+    font-weight: 560;
+    letter-spacing: 0;
+    color: var(--sd-muted);
   }
-  .sd-fee-form input:focus-visible {
-    outline: 2px solid var(--sd-focus);
-    outline-offset: 1px;
+  .sd-fee-bar {
+    display: flex;
+    gap: 3px;
+    height: 0.75rem;
+    border-radius: 999px;
+    overflow: hidden;
   }
-  .sd-fee-out {
-    font-family: var(--sd-mono);
-    font-size: 0.84rem;
-    line-height: 1.6;
-    border: 1px dashed var(--sd-rule-strong);
-    border-radius: var(--sd-r-sm);
-    padding: 0.4rem 0.7rem;
-    max-width: 100%;
-    white-space: pre-line;
+  .sd-fee-bar span {
+    min-width: 3px;
+    transition: width 220ms ease;
+  }
+  .sd-fee [data-part='seller'] {
+    --part: var(--sd-rule-strong);
+  }
+  .sd-fee [data-part='service'] {
+    --part: var(--sd-brand-text);
+  }
+  .sd-fee [data-part='network'] {
+    --part: var(--sd-ask);
+  }
+  .sd-fee-bar span,
+  .sd-fee-key li::before {
+    background: var(--part);
+  }
+  .sd-fee-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    padding: 0;
+    margin: -0.5rem 0 0;
+    list-style: none;
+    font-size: 0.88rem;
+    color: var(--sd-muted);
+  }
+  .sd-fee-key li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .sd-fee-key li::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+  }
+  .sd-fee-key b {
+    color: var(--sd-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .sd-fee-key em {
+    font-style: normal;
+  }
+  .sd-fee-key em.is-high {
+    color: var(--sd-warn);
+    font-weight: 660;
+  }
+  .sd-fee-more {
+    border: 0;
+    padding: 0;
+  }
+  .sd-fee-more summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--sd-ink);
+    cursor: pointer;
+  }
+  .sd-fee-more > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 26rem;
+    padding-top: 0.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sd-fee-bar span,
+    .sd-fee-presets button {
+      transition: none;
+    }
   }
 </style>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('[data-sd-fee]');
-  const out = form?.querySelector<HTMLElement>('[data-fee-out]');
-  if (form && out) {
-    const total = form.querySelector<HTMLInputElement>('[data-fee-total]')!;
-    const vb = form.querySelector<HTMLInputElement>('[data-fee-vb]')!;
-    const rate = form.querySelector<HTMLInputElement>('[data-fee-rate]')!;
+  const root = document.querySelector<HTMLElement>('[data-sd-fee]');
+  if (root) {
+    const field = (name: string) => root.querySelector<HTMLInputElement>(`[data-fee-${name}]`)!;
+    const text = (name: string, value: string) => {
+      root.querySelector<HTMLElement>(`[data-fee-${name}]`)!.textContent = value;
+    };
+    const total = field('total');
+    const vb = field('vb');
+    const rate = field('rate');
+    const presets = [...root.querySelectorAll<HTMLButtonElement>('[data-fee-preset]')];
+    const highlight = root.querySelector<HTMLElement>('[data-fee-share]')!;
     const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
+
     const render = () => {
       const t = Math.max(0, Number(total.value) || 0);
-      const buyer = Math.max(Math.round(t * 0.015), 500);
-      const seller = Math.max(Math.round(t * 0.015), 500);
-      const network = (Math.max(1, Number(rate.value) || 0)) * Math.max(0, Number(vb.value) || 0);
-      out.textContent = [
-        `buyer pays   ${fmt(t + buyer + network)} sats`,
-        `seller gets  ${fmt(Math.max(0, t - seller))} sats`,
-        `fees total   ${fmt(buyer + seller)} sats + network`,
-      ].join('\n');
+      const side = t ? Math.max(Math.round(t * 0.015), 500) : 0;
+      const network = !t ? 0 : Math.max(1, Number(rate.value) || 0) * Math.max(0, Number(vb.value) || 0);
+      const pays = t + side + network;
+      const gets = Math.max(0, t - side);
+      const percent = t ? (side * 2 * 100) / t : 0;
+      text('pays', fmt(pays));
+      text('gets', fmt(gets));
+      text('service', fmt(side * 2));
+      text('network', fmt(network));
+      text('share', t ? `${percent.toFixed(1).replace(/\.0$/, '')}%` : '');
+      highlight.classList.toggle('is-high', percent > 5);
+      const parts = { seller: gets, service: side * 2, network };
+      for (const [name, value] of Object.entries(parts)) {
+        root.querySelector<HTMLElement>(`.sd-fee-bar [data-part='${name}']`)!.style.width = `${pays ? (value / pays) * 100 : 0}%`;
+      }
+      for (const button of presets) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.feePreset) === t));
+      }
     };
     for (const input of [total, vb, rate]) input.addEventListener('input', render);
+    for (const button of presets) {
+      button.addEventListener('click', () => {
+        total.value = button.dataset.feePreset!;
+        render();
+      });
+    }
     render();
   }
 </script>

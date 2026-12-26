@@ -17,6 +17,23 @@ lastReviewedBy: docs-stampdex maintainers
 
 ---
 
+## 2026-12-22
+
+A simpler StampDEX, live on [stampdex.fun](https://stampdex.fun).
+
+- The home page leads with the tokens, their artwork, and live prices.
+- Token pages put the price, chart, activity, and trade panel on one screen.
+- The payment step lists the price, all fees, and what you pay. They always add up.
+- Stamps, Names, Loans, Auctions, Atomic, Swap, and the desk use the same short forms.
+- When a data source is away, the page says so in one line, offers Try again, and keeps
+  showing what is still available.
+- Names open with or without `.btc`.
+- Search answers questions such as "Where is my refund?" and opens pages by plain words
+  such as "borrow" or "airdrop".
+- The payment step says StampDEX holds your BTC until delivery.
+- Empty Loans, Auctions, Atomic, Launches, Pools, and Swap pages show how each one works
+  in three steps.
+
 ## 2026-09-23
 
 StampDEX now covers Bitcoin Stamps and SRC-20 only. Counterparty stays only as the

@@ -36,8 +36,8 @@ the asset. Closing one has a protocol cooldown before the asset returns.
 **Dust output.** A small output that carries structure rather than value. SRC-20 data
 chunks are 330 sats each; the seller anchor is 548.
 
-**Escrow addresses.** Addresses created for one listing that hold the tokens and the
-buyer's payment during an SRC-20 trade. StampDEX controls their keys, server side and
+**Escrow addresses.** Addresses created for one listing. Once a buyer pays, they hold
+the payment and then the tokens during an SRC-20 trade. StampDEX controls their keys, server side and
 encrypted, for the length of that trade.
 
 **Execution mode.** How a trade is executed. `external-execution` means the trade runs

@@ -3,7 +3,7 @@ title: Collect Bitcoin Stamps
 description: "How to find, judge, and buy a Bitcoin Stamp on StampDEX through a Counterparty dispenser, and why no StampDEX-controlled address is involved in the purchase."
 source:
   path: stamps module, stamp trading service, dispenser compose routes
-  verified: "2026-09-01"
+  verified: "2026-12-22"
 contentType: reference
 audiences: [traders, collectors, developers]
 products: [stamps]
@@ -16,10 +16,10 @@ lastReviewedBy: docs-stampdex maintainers
 ---
 
 import ProductShot from '../../../components/screens/ProductShot.astro';
+import WalletApprovals from '../../../components/WalletApprovals.astro';
 
 **For:** a collector with a supported wallet.
 **Goal:** own a specific stamp, having paid a known price.
-**Chain and network:** Bitcoin mainnet. **Version:** continuous.
 
 **Safety:** a stamp purchase does not pass through any StampDEX-controlled address.
 The stamp and the payment change hands in one confirmed Bitcoin transaction. See
@@ -28,20 +28,25 @@ The stamp and the payment change hands in one confirmed Bitcoin transaction. See
 ## Prerequisites
 
 - A [supported wallet](/docs-stampdex/reference/wallets/) with enough BTC for the
-  dispenser price and the network fee. Dispenser buying has been run end to end through
-  Universe Wallet and UniSat.
+  dispenser price and the network fee. The wallet table shows what nobody has tested
+  yet.
 - Nothing else. Browsing needs no wallet.
 
 ## Finding stamps
 
 <ProductShot id="stamps-desktop-dark" />
 
-[stampdex.fun/stamps](https://stampdex.fun/stamps) has four ways in:
+[stampdex.fun/stamps](https://stampdex.fun/stamps) has five tabs and a search field:
 
-- **The index**: every stamp, newest first, with fast thumbnails.
 - **Collections**: curated sets with supply, owners, listings, and floor.
-- **Listings and offers**: what is for sale right now.
+- **Listings**: what is for sale right now.
+- **Offers**: offers you made and received.
+- **Deals**: stamps listed below their usual price.
+- **Recursive**: stamps built from other stamps.
 - **Search**: by stamp number, collection, or text.
+
+If the stamp index is away, the page says **Stamp listings are offline** and shows the
+latest artwork until it returns.
 
 ## Judging a stamp
 
@@ -68,6 +73,10 @@ Nobody can swap the image after the fact. The file hash proves it.
    [Review a PSBT before signing](/docs-stampdex/guides/psbt-review/).
 5. **Wait for a block.** When the transaction confirms, Counterparty dispenses the
    stamp to your address.
+
+<WalletApprovals trade="stamp-buy">
+  Refuse either one and nothing is paid.
+</WalletApprovals>
 
 ## Expected result
 
