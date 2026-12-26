@@ -252,7 +252,7 @@ const TRANSLATIONS = {
   },
   'reference/fees.mdx': {
     title: '完整费用费率标准',
-    desc: 'SRC-20 交易服务费（买卖双方各 1.5%，最低 500 satoshis）与网络矿工费解析。',
+    desc: 'SRC-20 交易服务费（买卖双方各 1.5%）与网络矿工费解析。',
     note: '完全公开透明的计费公式、收款地址与平台不收取任何隐性费用的保证。'
   },
   'reference/glossary.md': {

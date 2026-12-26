@@ -8,9 +8,9 @@ import feePolicy from '../../generated/fee-policy.json';
  */
 const rates = feePolicy.networkFeeRatesSatVb;
 const START = { total: 12000, vb: 141, rate: Math.max(rates.halfHour, rates.minimum) };
-const PRESETS = [2000, 12000, 100000, 1000000];
+const PRESETS = [10967, 12000, 100000, 1000000];
 
-const side = Math.max(Math.round(START.total * 0.015), 500);
+const side = Math.round(START.total * 0.015);
 const network = START.vb * START.rate;
 const pays = START.total + side + network;
 const gets = START.total - side;
@@ -24,7 +24,7 @@ const percent = ((side * 2 * 100) / START.total).toFixed(1).replace(/\.0$/, '');
     <label class="sd-fee-total">
       <span>Trade total</span>
       <span class="sd-fee-field">
-        <input type="number" inputmode="numeric" min="2000" step="1000" value={START.total} data-fee-total />
+        <input type="number" inputmode="numeric" min="10967" step="1" value={START.total} data-fee-total />
         <span aria-hidden="true">sats</span>
       </span>
     </label>
@@ -295,7 +295,7 @@ const percent = ((side * 2 * 100) / START.total).toFixed(1).replace(/\.0$/, '');
 
     const render = () => {
       const t = Math.max(0, Number(total.value) || 0);
-      const side = t ? Math.max(Math.round(t * 0.015), 500) : 0;
+      const side = Math.round(t * 0.015);
       const network = !t ? 0 : Math.max(1, Number(rate.value) || 0) * Math.max(0, Number(vb.value) || 0);
       const pays = t + side + network;
       const gets = Math.max(0, t - side);

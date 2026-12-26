@@ -36,14 +36,13 @@ signature, so nobody else can cancel or alter your listing.
   wallet table shows what each wallet can do here and what nobody has tested yet. OKX
   Wallet cannot list here, and StampDEX hides the action.
 - A little BTC for the network fee.
-- A price in sats per token, and a total of at least 2,000 sats.
+- A price in sats per token, and a total of at least 10,967 sats.
 
 ## Steps
 
 1. **Open the token page** and choose to sell.
-2. **Set amount and price.** StampDEX shows the resulting total, the 1.5% seller
-   service fee with its 500 sat minimum, and the network fee, before anything is
-   signed.
+2. **Set amount and price.** The price is per token. StampDEX shows the total for
+   the whole listing. The 1.5% seller fee comes off that total when it sells.
 3. **Provide the marker output if you have none.** The listing flow needs a small
    anchor output of 548 sats. If your wallet has none, StampDEX builds that transaction
    first and your wallet signs it too.

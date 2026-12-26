@@ -148,7 +148,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     'INSUFFICIENT_FEE': {
       title: 'Fee and Gas Requirements',
       link: '/docs-stampdex/reference/fees/',
-      desc: 'Fee breakdown for SRC-20 trades (1.5% min 500 sats) and Bitcoin network transaction fees.',
+      desc: 'Fee breakdown for SRC-20 trades (1.5% per side) and Bitcoin network transaction fees.',
     },
     'ORDER_FAILED': {
       title: 'Order Settlement and Recovery',
@@ -171,7 +171,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
     {
       keywords: ['fee', 'fees', 'cost', 'service fee', 'commission', '1.5%'],
       question: 'What are the fees on StampDEX?',
-      answer: 'SRC-20 trades incur a 1.5% service fee per party (buyer and seller), with a minimum of 500 satoshis each, collected to a dedicated fee address. PSBT mint/deploy/transfer actions require a flat 1,500 satoshi builder fee alongside standard Bitcoin network miner fees.',
+      answer: 'SRC-20 trades incur a 1.5% service fee per party (buyer and seller), collected to a dedicated fee address. PSBT mint/deploy/transfer actions require a flat 1,500 satoshi builder fee alongside standard Bitcoin network miner fees.',
       citations: [
         { label: 'Reference: Fees', url: '/docs-stampdex/reference/fees/' }
       ]
