@@ -69,7 +69,7 @@ replaced. StampDEX re-checks trades settled in the last 24 hours against it.
 here are quoted in sats per token.
 
 **Service fee.** StampDEX's own fee: 1.5% per side of an SRC-20 trade,
-or a flat 1,500 sats on a mint, deploy, or transfer. See
+or a flat 1,500 sats per mint request, deploy, or transfer. See
 [Fees](/docs-stampdex/reference/fees/).
 
 **SIGHASH_ALL | ANYONECANPAY.** The signature type a seller uses on their listing

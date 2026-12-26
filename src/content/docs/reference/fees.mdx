@@ -51,10 +51,14 @@ per side.
 
 ## SRC-20 mint, deploy, and transfer
 
-Every SRC-20 transaction StampDEX builds outside the marketplace, a mint, a deploy, or
-a plain transfer, carries a flat **1,500 sat platform fee**, the same fee the Universe
-Inscribe app charges. It appears as its own output in the transaction your wallet
-shows.
+A mint request costs **1,500 sats** in total, for a single mint or for up to 20. The
+first transaction carries the fee and the others carry none. If you stop halfway and
+continue later, you do not pay it again.
+
+Each deploy and each plain transfer also costs **1,500 sats**.
+
+The fee appears as its own output in the transaction your wallet shows. The Bitcoin
+network fee is separate, and every transaction pays its own.
 
 ## Bitcoin Stamps
 

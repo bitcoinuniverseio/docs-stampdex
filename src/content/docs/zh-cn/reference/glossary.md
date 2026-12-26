@@ -49,7 +49,7 @@ lastReviewedBy: docs-stampdex maintainers
 
 **Sat、sats。** 比特币的最小单位。100,000,000 sat 等于 1 BTC。这里的挂单价格以每个代币多少 sat 报价。
 
-**服务费（Service fee）。** StampDEX 自己的费用：SRC-20 交易每一方收取 1.5%；铸造、部署或转账则固定收取 1,500 sat。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
+**服务费（Service fee）。** StampDEX 自己的费用：SRC-20 交易每一方收取 1.5%；每次铸造请求、部署或转账则固定收取 1,500 sat。请参阅[费用](/docs-stampdex/zh-cn/reference/fees/)。
 
 **SIGHASH_ALL | ANYONECANPAY。** 卖方在挂单输入上使用的签名类型。它只对这一个输入和所有输出作出承诺，因此挂单可以留在订单簿上，而不会锁定卖方钱包的其余部分。
 
