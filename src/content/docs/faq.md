@@ -39,7 +39,8 @@ Not for SRC-20 trades, and it does not claim to be. See
 
 1.5% per side of a sale: SRC-20, Atomic stamps, names, auctions, and item offers.
 That is 3% in total.
-A flat 1,500 sats on a mint, single or bulk, a deploy, or a transfer. Nothing on a dispenser
+A flat 1,500 sats on each SRC-20 mint, deploy, or transfer transaction, so 20 mints pay it
+20 times. A launch mint pays it once, single or bulk. Nothing on a dispenser
 purchase beyond its price. Network fees go to miners. See
 [Fees](/docs-stampdex/reference/fees/).
 
