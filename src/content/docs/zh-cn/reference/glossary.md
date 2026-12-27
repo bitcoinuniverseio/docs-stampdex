@@ -45,7 +45,7 @@ lastReviewedBy: docs-stampdex maintainers
 
 **PSBT。** 部分签名的比特币交易。StampDEX 负责构建，您的钱包负责检查和签名。没有您的签名，任何资产都不会移动。
 
-**链重组（Reorg）。** 原本属于链的某个区块被替换。StampDEX 会针对链重组，重新检查过去 24 小时内结算的交易。
+**链重组（Reorg）。** 原本属于链的某个区块被替换。StampDEX 会针对链重组，持续重新检查已完成的 SRC-20 交易。
 
 **Sat、sats。** 比特币的最小单位。100,000,000 sat 等于 1 BTC。这里的挂单价格以每个代币多少 sat 报价。
 
