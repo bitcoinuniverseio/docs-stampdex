@@ -1,6 +1,6 @@
 ---
-title: 交易恢复
-description: StampDEX 交易没有完成时该怎么办：订单失败、交易卡住、挂单从订单簿中移除，或结算因链重组而被撤销。
+title: 交易卡住了
+description: 查看订单显示什么、您的 BTC 在哪里、接下来做什么。不要重复付款。
 source:
   path: settlement worker failure path, mempool accelerate and rebroadcast routes, collateral diagnosis
   verified: "2026-09-01"
@@ -9,7 +9,7 @@ audiences: [traders, collectors, developers]
 products: [src20, stamps]
 protocols: [src20, stamps, bitcoin]
 difficulty: intro
-estimatedMinutes: 5
+estimatedMinutes: 2
 lifecycle: stable
 releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
@@ -17,78 +17,47 @@ lastReviewedBy: docs-stampdex maintainers
 
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
-交易可能停下来的每一种方式，都有一个有名称的最终状态和一条出路。没有任何一种会让您的资金消失。
+:::danger[不要重复付款]
+再付一次不会更快。如果付到别的地址，那笔钱就丢失了。真正帮助您的人也不需要您的助记词。
+:::
 
-## 从这里开始：查看状态
+在 StampDEX 中打开**查找交易**。它显示什么？
 
-打开订单页面，或直接读取：
+| 显示 | 该怎么做 |
+| --- | --- |
+| **正在发送代币** | 请等待。比特币正在确认您的付款。费用较低时可能需要几个小时。 |
+| **处理中** | 请等待。StampDEX 正在检查代币。 |
+| **正在确认交付** | 请等待。代币正在送往您的钱包。 |
+| **审核中** | 请看下一部分。您的 BTC 还在。 |
 
-```bash
-curl "https://stamp.api.bitcoinuniverse.io/api/v1/orders/ORDER_ID"
-```
-
-`status` 字段就是答案。请对照[订单状态](/docs-stampdex/zh-cn/reference/order-states/)，然后查看下面对应的部分。
-
-## 订单显示 Failed（失败）
+## 审核中
 
 <ProductShot id="failed-order" />
 
-**这意味着什么。** 您的付款已确认，但预期的代币余额没有在宽限期内出现在索引中。结算程序拒绝根据无法核实的余额释放资金。
+您的付款已经到达，但代币没有及时出现。StampDEX 停了下来，所以卖方没有收到付款。您的 BTC 在订单页面显示的地址里。
 
-**您的钱在哪里。** 在该挂单的托管地址里。没有被花掉，也没有被转走。订单页面会显示地址和交易 ID，任何区块浏览器都能让您看到余额就在那里。
+StampDEX 的工作人员会完成这笔交易，或把 BTC 退还给您。如果一直没有进展，请带上订单 ID [提交问题](https://github.com/bitcoinuniverseio/stampdex/issues)。
 
-**如何解决。** 由运营人员完成或退回这笔交易。这条路径有意设计为人工处理：没有自动退款程序，因为自动释放资金，恰恰就是那项未通过的检查所要防止的事。
+## 付款一直没有确认
 
-**您该做什么。** 如果一个失败的订单一直没有解决，请提交一个 [GitHub issue](https://github.com/bitcoinuniverseio/stampdex/issues)，并附上订单 ID。不要发送第二笔付款。
+费用目前太低。在 StampDEX 搜索框中输入 **speed up**，或打开[费用工具](https://stampdex.fun/frontier-lab)。它会用第二笔交易提高费用。
 
-## 订单卡在 Awaiting transfer（等待转账）
+## 我的 Stamp 没有到达
 
-比特币的确认时间取决于您选择的费率和当时的需求。订单页面附有交易链接，任何区块浏览器都会显示它的确认数。
+StampDEX 从未持有您的 BTC。请查看这笔交易：确认之后，Stamp 就是您的。如果没有确认，请按上面的方法提高费用。
 
-如果交易确实因为费率过低而卡住，StampDEX 可以帮助推动它：
+## 我的挂单不见了
 
-- **通过 child pays for parent（子交易为父交易付费）提高费用。** 以更高的费率花费一个找零输出，带动父交易被打包。
-- **重新广播。** 把交易重新发送给已经丢弃它的节点。
+| 提示 | 含义 |
+| --- | --- |
+| **seller collateral UTXO has been spent** | 您花掉了挂单所依据的那枚币。请重新挂单。 |
+| **seller no longer holds** | 代币已离开您的钱包。代币回来后请重新挂单。 |
+| **Could not verify the seller collateral right now** | 您的挂单没有问题。请几分钟后再试。 |
 
-两者的速率限制都比普通读取更严格，因为两者都会触及网络。
+## 已完成的交易又打开了
 
-## 挂单从订单簿中消失了
+比特币有时会替换一个区块。StampDEX 会持续检查已完成的交易，并等待您的交易再次确认。您不需要做任何事。
 
-有两种不同的原因，它们不是一回事。
+## 发现了安全问题？
 
-| 提示信息 | 原因 | 含义 |
-| --- | --- | --- |
-| "seller collateral UTXO has been spent"（卖方的抵押 UTXO 已被花费） | 支撑该挂单的输出已被花费 | 该挂单确实无效，已被移除 |
-| "seller no longer holds ..."（卖方不再持有……） | 代币已被转走 | 该挂单确实无效，已被移除 |
-| "Could not verify the seller collateral right now"（目前无法核实卖方的抵押） | 索引没有回答 | 该挂单可能完全没有问题。StampDEX 阻止了成交，而不是去猜测 |
-
-第三种是在信息缺失时拒绝操作，而不是对该挂单下的结论。请等几分钟再试。
-
-如果您是卖方，想准确了解自己的挂单出了什么问题，诊断路由会报告具体情况：缺少已签名的挂单、缺少指纹、缺少执行地址、锚定输出已被花费或缺失、代币余额不足，或抵押检查不可用。
-
-## 已结算的交易遇到链重组
-
-StampDEX 会记录交易在哪里结算，并重新检查最近 24 小时内结算的交易。如果结算交易已不在链上，订单会退回到等待确认状态，由正常的结算流程再次推进。
-
-坦白说明局限：生态系统注册表把 `reconcile` 记录为两个协议都不支持，并记录 Universe 没有本地回滚程序；重组处理路径有单元测试，但没有端到端演练的记录。见[结算生命周期](/docs-stampdex/zh-cn/concepts/settlement-lifecycle/)。
-
-## 购买的 Stamp 没有到账
-
-购买 Stamp 没有 StampDEX 托管。要么交易已确认，发放已经发生；要么交易没有确认，什么都没有发生。请在区块浏览器中查看该交易。如果它卡住了，请使用上面的提高费用或重新广播方法。
-
-## 哪些做法从来没有用
-
-- 再次付款。用相同的交易 ID 重复确认付款是安全的，会返回已记录的答案；向同一订单发送一笔**新的**付款会被拒绝，而向另一个地址发送第二笔付款，就只是白白损失。
-- 在任何地方输入助记词。StampDEX 从不索要助记词，这里的任何恢复途径都不需要它。
-- 取消已经有付款的订单。它由结算程序负责。
-
-## 报告问题
-
-- 程序错误和卡住的订单：提交 [GitHub issue](https://github.com/bitcoinuniverseio/stampdex/issues)，并附上订单 ID。
-- 疑似安全问题：发送电子邮件至 `legal@bitcoinuniverse.io`，不要公开提交 issue。
-
-## 相关内容
-
-- [您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
-- [订单状态](/docs-stampdex/zh-cn/reference/order-states/)
-- [故障排查](/docs-stampdex/zh-cn/troubleshooting/)
+请写信至 `legal@bitcoinuniverse.io`。请不要公开提交问题。

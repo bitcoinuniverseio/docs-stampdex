@@ -53,7 +53,7 @@ address, and the fees. Your wallet signs it.
 
 **No StampDEX escrow is involved in a stamp trade.** The stamp and the payment change
 hands in one confirmed Bitcoin transaction. See
-[Where your funds are](/docs-stampdex/concepts/custody/).
+[Where is my money?](/docs-stampdex/concepts/custody/).
 
 ### What StampDEX refuses to do
 

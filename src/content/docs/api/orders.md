@@ -133,5 +133,5 @@ The full user-facing walkthrough is in
 ## Related
 
 - [Order states](/docs-stampdex/reference/order-states/)
-- [Where your funds are](/docs-stampdex/concepts/custody/)
+- [Where is my money?](/docs-stampdex/concepts/custody/)
 - [Worked examples](/docs-stampdex/api/examples/)

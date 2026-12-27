@@ -39,7 +39,7 @@ What it says instead, in its own terms:
 > the trade or returns it.
 
 Both halves are true at once. That is why
-[Where your funds are](/docs-stampdex/concepts/custody/) exists as its own page.
+[Where is my money?](/docs-stampdex/concepts/custody/) exists as its own page.
 
 ## Where funds sit during a trade
 
@@ -109,6 +109,6 @@ Names the index source, its operator, and how far behind the Bitcoin tip it is.
 
 ## Related
 
-- [Where your funds are](/docs-stampdex/concepts/custody/)
+- [Where is my money?](/docs-stampdex/concepts/custody/)
 - [Recovery](/docs-stampdex/concepts/recovery/)
 - [Wallets](/docs-stampdex/reference/wallets/)
