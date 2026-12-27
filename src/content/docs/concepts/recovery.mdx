@@ -48,8 +48,13 @@ The fee was too low for now. Type **speed up** in the StampDEX search, or open t
 
 ## My stamp did not arrive
 
-StampDEX never held your BTC. Look up the transaction: once it confirms, the stamp is yours. If it does not
-confirm, raise the fee as above.
+StampDEX never held your BTC. Look up your transaction in a Bitcoin explorer.
+
+| The transaction | What to do |
+| --- | --- |
+| **Not confirmed** | Wait, or raise the fee as above. |
+| **Confirmed a few minutes ago** | Wait a little. The stamp shows up once the block has been read. |
+| **Confirmed, and still no stamp** | Another buyer probably got the last one first. The seller then has your BTC, and it does not come back by itself. Do not pay again. [Open an issue](https://github.com/bitcoinuniverseio/stampdex/issues) with the transaction ID. StampDEX can check what happened, but it cannot take the BTC back. |
 
 ## My listing is gone
 
