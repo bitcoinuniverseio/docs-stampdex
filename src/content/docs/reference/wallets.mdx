@@ -3,7 +3,7 @@ title: Wallets
 description: Which wallets work with StampDEX, exactly which actions each one can perform here, and the per-wallet caveats that matter.
 source:
   path: frontend wallet capabilities table, wallet adapters
-  verified: "2026-09-01"
+  verified: "2026-12-27"
 contentType: reference
 audiences: [traders, collectors, developers]
 products: [src20, stamps]
@@ -23,6 +23,11 @@ import ProductShot from '../../../components/screens/ProductShot.astro';
 
 You can browse everything without a wallet. Connect one when you want to buy, sell, or
 see your own holdings.
+
+:::caution[Universe Wallet cannot sign yet]
+The Chrome version 2.0.26 can connect. When a site asks it to sign, you get an error and nothing is sent. For anything
+that needs a signature, use another wallet below. [What is switched on](https://bitcoinuniverseio.github.io/docs-wallet/assets/support-state/)
+:::
 
 ## Supported wallets
 
@@ -119,43 +124,28 @@ Each wallet variant in the release registry remains a separate release obligatio
 
 </details>
 
-## Per-wallet caveats
+## Good to know
 
-**Leather** stopped showing Stamps and SRC-20 on 18 April 2026, but still signs. It mixes Bitcoin and Stacks entries when it reports addresses. StampDEX filters
-out the Stacks entry and uses the payment address, never an ordinals address. Its
-signing returns a signed but unfinalized transaction, which is the shape a listing
-needs. It does not report account changes, so switching accounts inside Leather is not
-something StampDEX can react to.
+| Wallet | Here |
+| --- | --- |
+| **Universe Wallet** | Connects. Cannot sign yet, so it cannot buy, sell or mint |
+| **Leather** | Signs, but no longer shows Stamps and SRC-20. Changed the account in Leather? Connect again |
+| **Xverse** | Pays from your payment address only. Changed the account? Connect again |
+| **OKX Wallet** | Cannot list, cancel, mint or run a dispenser here |
 
-**Xverse** keeps payment and ordinals addresses separate, and StampDEX pays from the
-payment address only. An Xverse session ends when you switch accounts inside the
-wallet, rather than carrying on with the address you left.
+## What StampDEX sees
 
-**OKX Wallet** exposes generic Bitcoin signing only. Listing, cancelling, minting, and
-all dispenser management are hidden for it because nothing behind them would work.
+Your address, and what it holds. Anyone can look that up. It never sees your keys.
+[Your portfolio](/docs-stampdex/guides/portfolio/)
 
-**Universe Wallet** is the first-party target and the only one that embeds the StampDEX
-trading desk. From the wallet you land on the desk with your wallet already connected,
-and token links open the matching StampDEX pages.
+To disconnect, open the wallet menu.
 
-## What connecting shares
+## Never type your words
 
-Your address, and nothing else. StampDEX reads your SRC-20 balances, stamps, open
-orders, and activity for that address from its own API, the same data anyone could read
-for any address. See [Your portfolio](/docs-stampdex/guides/portfolio/).
+No wallet here needs your recovery phrase to trade. A page that asks for it wants to steal from you. Close it.
 
-## Never do this
-
-No wallet on this page needs your recovery phrase or a private key to work with
-StampDEX, and StampDEX never asks for either. If any page, in any tab, asks you to type
-a recovery phrase or import a seed in order to trade, close it.
-
-## Disconnecting
-
-Disconnect from the wallet menu. StampDEX never has your keys, so disconnecting just
-stops the site reading your address. The only funds StampDEX ever operates are the
-per-listing escrow addresses during an active SRC-20 trade. See
-[Where is my money?](/docs-stampdex/concepts/custody/).
+During an SRC-20 trade, the coins sit at a separate address for that one listing.
+[Where is my money?](/docs-stampdex/concepts/custody/)
 
 ## Related
 

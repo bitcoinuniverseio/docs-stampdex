@@ -3,7 +3,7 @@ title: 支持钱包清单与兼容性
 description: "哪些钱包可与 StampDEX 配合使用、每个钱包在这里究竟能执行哪些操作，以及各钱包需要留意的事项。"
 source:
   path: frontend wallet capabilities table, wallet adapters
-  verified: "2026-09-01"
+  verified: "2026-12-27"
 contentType: reference
 audiences: [traders, collectors, developers]
 products: [src20, stamps]
@@ -22,6 +22,10 @@ import WalletExplorer from '../../../../components/explainers/WalletExplorer.ast
 import ProductShot from '../../../../components/screens/ProductShot.astro';
 
 您不需要钱包就可以浏览所有内容。想要购买、出售或查看自己的持仓时，再连接钱包。
+
+:::caution[Universe Wallet 目前还不能签名]
+Chrome 版本 2.0.26 可以连接。但当网站请它签名时，您会看到错误，而且不会发送任何内容。凡是需要签名的操作，请使用下面的其他钱包。[目前已开放的功能](https://bitcoinuniverseio.github.io/docs-wallet/assets/support-state/)
+:::
 
 ## 支持的钱包
 
@@ -109,27 +113,26 @@ StampDEX 必须在签名前通过其第一方安全服务对所选输入进行�
 
 </details>
 
-## 各钱包的注意事项
+## 使用须知
 
-**Leather** 已于 2026 年 4 月 18 日停止显示 Stamps 和 SRC-20，但仍可签名。它报告地址时会混合比特币和 Stacks 条目。StampDEX 会过滤掉 Stacks 条目并使用付款地址，绝不使用 ordinals 地址。它的签名会返回已签名但未最终确定的交易，这正是挂单所需的形式。它不会报告账户变更，因此您在 Leather 中切换账户时，StampDEX 无法作出反应。
+| 钱包 | 在这里 |
+| --- | --- |
+| **Universe Wallet** | 可以连接。目前还不能签名，因此不能购买、出售或铸造 |
+| **Leather** | 可以签名，但不再显示 Stamps 和 SRC-20。在 Leather 中切换账户后，请重新连接 |
+| **Xverse** | 只从您的付款地址付款。切换账户后，请重新连接 |
+| **OKX Wallet** | 在这里不能挂单、取消、铸造或管理分发器 |
 
-**Xverse** 将付款地址和 ordinals 地址分开，StampDEX 只从付款地址付款。您在钱包内切换账户时，Xverse 会话会结束，而不会继续使用您离开的那个地址。
+## StampDEX 能看到什么
 
-**OKX Wallet** 只提供通用的比特币签名。挂单、取消、铸造和所有分发器管理功能都对它隐藏，因为这些功能在它上面都无法工作。
+您的地址以及其中的资产。这些信息任何人都可以查询。它永远看不到您的密钥。[您的资产组合](/docs-stampdex/zh-cn/guides/portfolio/)
 
-**Universe Wallet** 是第一方目标钱包，也是唯一内嵌 StampDEX 交易台的钱包。从钱包进入交易台时，您的钱包已经连接好，代币链接会打开对应的 StampDEX 页面。
+如需断开连接，请打开钱包菜单。
 
-## 连接会分享什么
+## 切勿输入恢复短语
 
-只有您的地址，没有别的。StampDEX 从自己的 API 读取该地址的 SRC-20 余额、Stamps、开放订单和活动，这些数据任何人都可以对任何地址查询。请参阅[您的资产组合](/docs-stampdex/zh-cn/guides/portfolio/)。
+这里的任何钱包都不需要您的恢复短语就能交易。如果有页面向您索要，它就是想偷走您的资产。请关闭它。
 
-## 切勿这样做
-
-本页上的任何钱包都不需要您的恢复短语或私钥就能与 StampDEX 配合使用，StampDEX 也绝不会索要这两者。如果任何标签页中的任何页面要求您输入恢复短语或导入种子才能交易，请关闭它。
-
-## 断开连接
-
-请从钱包菜单断开连接。StampDEX 从不持有您的密钥，因此断开连接只是让网站停止读取您的地址。StampDEX 唯一会操作的资金，是 SRC-20 交易进行期间每个挂单专用托管地址中的资金。请参阅[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)。
+在 SRC-20 交易期间，代币会存放在该挂单专用的单独地址中。[您的资金在哪里](/docs-stampdex/zh-cn/concepts/custody/)
 
 ## 相关内容
 
