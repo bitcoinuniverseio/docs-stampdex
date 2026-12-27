@@ -57,6 +57,22 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
   <div class="main-frame"><slot /></div>
 </div>
 
+<script>
+  /* A table wider than the screen scrolls inside its own box. Only while it
+     does, it takes keyboard focus, so the arrow keys can move it. */
+  const boxes = document.querySelectorAll<HTMLElement>(
+    '.sl-markdown-content .sd-scroll, .sl-markdown-content > table',
+  );
+  const update = (box: HTMLElement) => {
+    if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
+    else box.removeAttribute('tabindex');
+  };
+  const observer = new ResizeObserver((entries) =>
+    entries.forEach((entry) => update(entry.target as HTMLElement)),
+  );
+  boxes.forEach((box) => observer.observe(box));
+</script>
+
 <style>
   @layer starlight.core {
     .page {
