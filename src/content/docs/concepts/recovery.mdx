@@ -22,16 +22,16 @@ A second payment does not speed anything up. Sent to another address, it is lost
 needs your recovery phrase.
 :::
 
-Open your order. What does it say?
+Open **Find my trade** in StampDEX. What does it say?
 
-| The order says | What to do |
+| It says | What to do |
 | --- | --- |
-| **Awaiting transfer** | Wait. Bitcoin is confirming your payment. With a low fee this can take hours. |
-| **Settling** | Wait. StampDEX is checking the tokens. |
-| **Awaiting confirmation** | Wait. The tokens are on their way to you. |
-| **Failed** | Read the next part. Your BTC is still there. |
+| **Sending the tokens** | Wait. Bitcoin is confirming your payment. With a low fee this can take hours. |
+| **Processing** | Wait. StampDEX is checking the tokens. |
+| **Confirming delivery** | Wait. The tokens are on their way to you. |
+| **Under review** | Read the next part. Your BTC is still there. |
 
-## Failed
+## Under review
 
 <ProductShot id="failed-order" />
 
@@ -61,7 +61,7 @@ confirm, raise the fee as above.
 
 ## A finished trade is open again
 
-Bitcoin sometimes replaces a block. StampDEX checks trades of the last 24 hours and confirms yours again.
+Bitcoin sometimes replaces a block. StampDEX keeps checking finished trades and waits until yours is confirmed again.
 You do not have to do anything.
 
 ## Found a security problem?
