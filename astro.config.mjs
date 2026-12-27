@@ -138,7 +138,7 @@ export default defineConfig({
           items: [
             { label: 'Bitcoin Stamps', slug: 'concepts/bitcoin-stamps' },
             { label: 'SRC-20', slug: 'concepts/src20' },
-            { label: 'Where your funds are', slug: 'concepts/custody' },
+            { label: 'Where is my money?', slug: 'concepts/custody' },
             { label: 'Order lifecycle', slug: 'concepts/order-lifecycle' },
             { label: 'Settlement lifecycle', slug: 'concepts/settlement-lifecycle' },
             { label: 'Offers', slug: 'concepts/offers' },
@@ -154,7 +154,7 @@ export default defineConfig({
           label: 'Safety and recovery',
           items: [
             { label: 'Safety and trust', slug: 'safety' },
-            { label: 'Recovery', slug: 'concepts/recovery' },
+            { label: 'A trade got stuck', slug: 'concepts/recovery' },
             { label: 'Troubleshooting', slug: 'troubleshooting' },
             { label: 'FAQ', slug: 'faq' },
           ],

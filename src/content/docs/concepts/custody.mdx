@@ -1,6 +1,6 @@
 ---
-title: Where your funds are
-description: A stage-by-stage custody map of a StampDEX trade, showing where the asset is, where the buyer's payment is, where the seller's proceeds are, and what a pending or failed settlement actually means.
+title: Where is my money?
+description: Follow the tokens and the BTC through a StampDEX trade, step by step, also when a trade fails.
 source:
   path: orders module, settlement worker, OrderStatus enum, legal/custodyClaims
   verified: "2026-09-01"
@@ -9,102 +9,59 @@ audiences: [traders, collectors, developers]
 products: [src20, stamps]
 protocols: [src20, stamps, bitcoin]
 difficulty: intro
-estimatedMinutes: 5
+estimatedMinutes: 2
 lifecycle: stable
 releaseStatus: live
 lastReviewedBy: docs-stampdex maintainers
-
 ---
 
 import CustodyExplorer from '../../../components/explainers/CustodyExplorer.astro';
-
-
 import CustodyLedger from '../../../components/CustodyLedger.astro';
 
-This is the page to read before you sign anything. A Bitcoin trade is not instant, and
-during the gap your money is somewhere. Somewhere specific, with an address, not
-"in the system".
-
-## SRC-20: your BTC passes through StampDEX
+A Bitcoin trade takes a while. Tap a step to see who holds what.
 
 <CustodyExplorer />
 
-An SRC-20 trade uses three Bitcoin transactions. The seller signs their part when they
-list, and the tokens stay in their wallet. The buyer pays the exact total to an address
-made for that one listing. That payment moves the seller's tokens into escrow. When the
-tokens are confirmed there, StampDEX sends one last transaction that delivers the tokens
-to the buyer and pays the seller.
+## SRC-20 tokens: StampDEX holds the BTC until delivery
 
-That design means there is a window where your BTC has left your wallet and has not
-reached the seller. The connect wallet window says so under
-**Mainnet · your keys stay in your wallet**. The payment step repeats it next to the
-button: **StampDEX holds your BTC until delivery.**
+1. The seller signs. The tokens stay in the seller's wallet.
+2. The buyer pays to an address made for this one sale. That also moves the tokens there.
+3. StampDEX sends both sides in one transaction: tokens to the buyer, BTC to the seller.
+
+Between step 2 and step 3, your BTC is at that address. StampDEX holds its key, encrypted, for this one
+sale. If the seller moves the tokens away first, the seller is not paid.
+
+<details>
+<summary>Every step in a table</summary>
 
 <CustodyLedger variant="src20" />
 
-### Who holds the escrow keys
+</details>
 
-StampDEX generates the per-listing escrow keys server side and holds them encrypted for
-the length of that trade. They are never sent to a browser. Those escrow addresses are
-the only funds StampDEX ever operates, and they exist for one listing at a time.
+## Bitcoin Stamps: StampDEX never holds your BTC
 
-Your own wallet keys never leave your wallet. Every transaction that spends from your
-address is a PSBT your wallet displays and signs. See
-[Review a PSBT before signing](/docs-stampdex/guides/psbt-review/).
+The seller puts the stamp into a dispenser, like a vending machine on Bitcoin. You pay the dispenser, and
+the stamp comes out in the same transaction.
 
-### What each side risks, plainly
-
-| | The buyer | The seller |
-| --- | --- | --- |
-| Before payment | Nothing committed | Tokens are still in the seller's wallet, the transfer is signed in advance |
-| Payment broadcast, not confirmed | BTC is in the listing escrow, tokens not yet received | Tokens are moving into escrow, no proceeds yet |
-| Delivery broadcast | Tokens are in a Bitcoin transaction | The payment is in that same transaction |
-| Filled | Holds the tokens | Holds the proceeds, less the seller fee |
-| Failed | BTC held in escrow, recoverable | Tokens stayed with the seller, or are held in escrow if they arrived |
-
-The buyer pays first. That is what the escrow is for: the seller is not paid until the
-tokens have arrived and one transaction can deliver both sides. If the seller moved the
-tokens in the meantime, they never arrive, the seller is not paid, and the BTC stays in
-escrow for recovery.
-
-## Bitcoin Stamps: your BTC never passes through StampDEX
-
-A stamp sale is a Counterparty dispenser. The seller opens a dispenser holding the
-stamp. The buyer sends the asking price to the dispenser address in a Bitcoin
-transaction StampDEX composes and the buyer's wallet signs. When that transaction
-confirms, the dispense and the payment happen together.
+<details>
+<summary>Every step in a table</summary>
 
 <CustodyLedger variant="stamps" />
 
-The registry records this directly: for Bitcoin Stamps, StampDEX has no settle
-authority and no reconcile authority on the marketplace surface. There is nothing to
-settle, because the Bitcoin transaction is the settlement. See
-[What you can and cannot do](/docs-stampdex/capabilities/).
+</details>
 
-## The sentence that stops the panic
+## My order is not finished
 
-If an SRC-20 order shows **Awaiting transfer**, **Settling**, or **Failed**, your BTC is
-in the listing's escrow. The seller has not been paid. **Awaiting confirmation** means
-the transaction that brings you the tokens is on its way. You can open the order page, copy the address and the transaction ids, and
-look at them in any block explorer without asking anybody.
+| The order says | Your BTC |
+| --- | --- |
+| **Awaiting transfer**, **Settling** | At the address of this sale. The seller has not been paid. |
+| **Awaiting confirmation** | On the way to the seller, in the transaction that brings you the tokens. |
+| **Failed** | Still at the address of this sale. The seller was not paid. [What to do](/docs-stampdex/concepts/recovery/). |
 
-Failed means the payment confirmed but the expected token balance could not be verified
-in time. The order stops there deliberately rather than releasing money against an
-unverified balance. An operator resolves it. See
-[Recovery](/docs-stampdex/concepts/recovery/).
+The order page shows the address and the transaction IDs. You can look them up in any Bitcoin explorer.
 
-## What StampDEX cannot do to your funds
+## What StampDEX can never do
 
-- It cannot spend from your wallet. It has no key of yours.
-- It cannot change a transaction after your wallet signed it. Change one byte and the
-  signature is void.
-- It cannot move a stamp you own. A stamp only moves when a transaction you signed, or
-  a dispenser you opened, moves it.
-- It cannot make a Bitcoin transaction confirm faster than the fee rate you chose buys.
-
-## Related
-
-- [Order lifecycle](/docs-stampdex/concepts/order-lifecycle/)
-- [Settlement lifecycle](/docs-stampdex/concepts/settlement-lifecycle/)
-- [Recovery](/docs-stampdex/concepts/recovery/)
-- [Safety and trust](/docs-stampdex/safety/)
+- Spend from your wallet. It has no key of yours.
+- Change a transaction after you signed it.
+- Move a stamp you own.
