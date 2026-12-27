@@ -46,11 +46,11 @@ address. That is the whole reason the check exists.
 | Payment claim lease | 10 minutes | Makes a repeated payment confirmation safe rather than duplicating work |
 | Settlement claim lease | 10 minutes | Stops two workers settling the same order |
 | Confirmation depth | 2 blocks by default | How deep the token transfer must be before delivery is sent, and how deep the delivery must be before the order reads Filled. An operator can raise it |
-| Reorg watch window | 24 hours | How far back settled trades are re-checked |
+| Reorg watch | No time limit | Finished SRC-20 trades stay under watch, however old they are |
 
 Background passes run on their own schedule: expired locks are released about every
-minute, stale drafts about every minute, settlement about every two minutes, and the
-reorg watch about every ten.
+minute, stale drafts about every minute, settlement and the reorg watch about every
+two minutes.
 
 ## Confirmation depth
 
@@ -63,7 +63,7 @@ read the chain, it does not assume the best case.
 ## Reorgs
 
 Bitcoin can reorganise. StampDEX records the block hash and height at which a trade
-settled, and re-checks trades settled in the last 24 hours. If the settlement
+settled, and keeps re-checking finished SRC-20 trades. If the settlement
 transaction has left the chain or moved to a different block, the order returns to
 awaiting confirmation and the normal settlement pass drives it again.
 

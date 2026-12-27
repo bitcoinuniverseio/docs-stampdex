@@ -63,7 +63,7 @@ minutes, and works exactly once.
 reviews and signs it. Nothing moves without your signature.
 
 **Reorg.** A chain reorganisation, in which a block that was part of the chain is
-replaced. StampDEX re-checks trades settled in the last 24 hours against it.
+replaced. StampDEX keeps re-checking finished SRC-20 trades against it.
 
 **Sat, sats.** The smallest Bitcoin unit. 100,000,000 sats equal 1 BTC. Listing prices
 here are quoted in sats per token.
